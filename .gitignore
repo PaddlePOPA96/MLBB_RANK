@@ -1,5 +1,6 @@
 .state.json
 .session.json
+.build-key
 .chrome-profile/
 .DS_Store
 node_modules/

@@ -695,13 +695,9 @@ const server = http.createServer(async (req, res) => {
       if (fs.existsSync(builtIndex)) {
         serveFile(res, builtIndex, 'text/html; charset=utf-8', 'no-store');
       } else {
-        serveFile(res, path.join(PUBLIC_DIR, 'dashboard.html'), 'text/html; charset=utf-8', 'no-store');
+        res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end('Dashboard belum di-build. Jalankan npm run build (dengan .build-key / MLBB_BUILD_KEY).');
       }
-      return;
-    }
-
-    if (req.method === 'GET' && pathname === '/dashboard-legacy') {
-      serveFile(res, path.join(PUBLIC_DIR, 'dashboard.html'), 'text/html; charset=utf-8', 'no-store');
       return;
     }
 

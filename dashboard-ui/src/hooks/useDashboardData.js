@@ -88,8 +88,7 @@ export function useLiveSse() {
 
       source.onmessage = (evt) => {
         try {
-          const nextState = JSON.parse(evt.data);
-          queryClient.setQueryData(QUERY_KEYS.state, nextState);
+          queryClient.setQueryData(QUERY_KEYS.state, JSON.parse(evt.data));
         } catch {
           // Ignore malformed event
         }
@@ -97,8 +96,7 @@ export function useLiveSse() {
 
       source.addEventListener('auth', (evt) => {
         try {
-          const nextAuth = JSON.parse(evt.data);
-          queryClient.setQueryData(QUERY_KEYS.auth, nextAuth);
+          queryClient.setQueryData(QUERY_KEYS.auth, JSON.parse(evt.data));
         } catch {
           // Ignore malformed event
         }

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build:raw": "vite build",
+    "build": "node ../scripts/verify-build.js && vite build && node ../scripts/verify-build.js --stamp",
     "preview": "vite preview"
   },
   "dependencies": {
