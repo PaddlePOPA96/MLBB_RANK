@@ -4,8 +4,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Theme } from '@astryxdesign/core/theme';
 import { ToastViewport } from '@astryxdesign/core/Toast';
 import { neutralTheme } from '@astryxdesign/theme-neutral';
-import './index.css';
 import App from './App.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import OverlayPage from './pages/OverlayPage.jsx';
+
+const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+const isOverlay = pathname === '/overlay';
+const isLogin = pathname === '/login';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,7 +22,7 @@ const queryClient = new QueryClient({
   },
 });
 
-function Root() {
+function ThemedApp() {
   const [colorMode, setColorMode] = useState(() => {
     try {
       const saved = localStorage.getItem('mlbb-ui-mode');
@@ -39,15 +44,26 @@ function Root() {
   return (
     <Theme theme={neutralTheme} mode={colorMode}>
       <QueryClientProvider client={queryClient}>
-        <App colorMode={colorMode} onChangeColorMode={setColorMode} />
+        {isLogin ? (
+          <LoginPage colorMode={colorMode} onChangeColorMode={setColorMode} />
+        ) : (
+          <App colorMode={colorMode} onChangeColorMode={setColorMode} />
+        )}
         <ToastViewport />
       </QueryClientProvider>
     </Theme>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Root />
-  </React.StrictMode>
-);
+async function bootstrap() {
+  if (!isOverlay) {
+    await import('./index.css');
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      {isOverlay ? <OverlayPage /> : <ThemedApp />}
+    </React.StrictMode>
+  );
+}
+
+bootstrap();

@@ -4,5 +4,5 @@
 .chrome-profile/
 .DS_Store
 node_modules/
-public/app/
+dist/
 .env*

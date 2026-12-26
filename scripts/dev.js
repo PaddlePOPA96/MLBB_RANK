@@ -9,7 +9,7 @@ const npmCmd = isWin ? 'npm.cmd' : 'npm';
 
 const children = [
   spawn(process.execPath, ['server.js'], { cwd: ROOT, stdio: 'inherit' }),
-  spawn(npmCmd, ['--prefix', 'dashboard-ui', 'run', 'dev'], { cwd: ROOT, stdio: 'inherit' }),
+  spawn(npmCmd, ['exec', '--', 'vite'], { cwd: ROOT, stdio: 'inherit' }),
 ];
 
 let closing = false;

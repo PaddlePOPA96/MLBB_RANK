@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const KEY_FILE = path.join(ROOT, '.build-key');
-const OUT_DIR = path.join(ROOT, 'public', 'app');
+const OUT_DIR = path.join(ROOT, 'dist');
 
 // Salted scrypt hash dari kode build unik lokal (plaintext hanya ada di .build-key / env MLBB_BUILD_KEY)
 const BUILD_KEY_SALT = 'bfd03aaf0043fcbf9d7775964424eef2';

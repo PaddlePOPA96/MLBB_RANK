@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/app/',
+  base: '/',
   build: {
-    outDir: '../public/app',
+    outDir: 'dist',
     emptyOutDir: true,
   },
   server: {
@@ -13,8 +13,6 @@ export default defineConfig({
     proxy: {
       '/api': 'http://127.0.0.1:3456',
       '/icons': 'http://127.0.0.1:3456',
-      '/overlay': 'http://127.0.0.1:3456',
-      '/login': 'http://127.0.0.1:3456',
     },
   },
 });

@@ -12,6 +12,7 @@ const STATE_FILE = path.join(__dirname, '.state.json');
 const SESSION_FILE = path.join(__dirname, '.session.json');
 const SNAPSHOT_FILE = path.join(__dirname, 'data', 'snapshot.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const DIST_DIR = path.join(__dirname, 'dist');
 const ICONS_DIR = path.join(PUBLIC_DIR, 'icons');
 
 const MOONTON_BASE_INFO_URL = 'https://sg-api.mobilelegends.com/base/getBaseInfo';
@@ -280,12 +281,12 @@ function applyAccountRankToOverlay(source = 'Auto-sync Moonton') {
     const prevLevel = state.rankLevel;
     const prev = resolveRank(prevLevel);
     state.rankLevel = nextLevel;
-    const delta = nextLevel - prevLevel;
+    const delta = calcStarDelta(prevLevel, nextLevel);
     if (source === 'Auto-sync Moonton') {
       if (delta > 0) {
         state.wins += delta;
         state.streak = state.streak >= 0 ? state.streak + delta : delta;
-      } else {
+      } else if (delta < 0) {
         const lossDelta = Math.abs(delta);
         state.losses += lossDelta;
         state.streak = state.streak <= 0 ? state.streak - lossDelta : -lossDelta;
@@ -408,15 +409,51 @@ function rankToLevel(rankId, starsInput) {
     : target.start + (stars - target.minStars);
 }
 
+function isPromotionSkippedZero(lvl) {
+  const r = resolveRank(lvl);
+  // Elite..Legend (bigrank 2..6): slot ★0 ada saat turun/kalah, dilewati saat naik divisi karena menang.
+  return r.bigrank >= 2 && r.bigrank <= 6 && r.stars === 0;
+}
+
+function stepRankLevel(startLevel, steps) {
+  let lvl = clamp(Math.trunc(Number(startLevel) || 1), MIN_LEVEL, MAX_LEVEL);
+  const count = Math.trunc(Number(steps) || 0);
+  if (count > 0) {
+    for (let i = 0; i < count && lvl < MAX_LEVEL; i++) {
+      lvl += 1;
+      if (lvl < MAX_LEVEL && isPromotionSkippedZero(lvl)) {
+        lvl += 1;
+      }
+    }
+  } else if (count < 0) {
+    lvl = clamp(lvl + count, MIN_LEVEL, MAX_LEVEL);
+  }
+  return lvl;
+}
+
+function calcStarDelta(fromLevel, toLevel) {
+  const from = clamp(Math.trunc(Number(fromLevel) || 1), MIN_LEVEL, MAX_LEVEL);
+  const to = clamp(Math.trunc(Number(toLevel) || 1), MIN_LEVEL, MAX_LEVEL);
+  if (from === to) return 0;
+  if (to > from) {
+    let stars = 0;
+    for (let l = from + 1; l <= to; l++) {
+      if (!isPromotionSkippedZero(l)) stars += 1;
+    }
+    return Math.max(1, stars);
+  }
+  return to - from;
+}
+
 function getPublicState() {
   const total = state.wins + state.losses;
   const winRate = total > 0 ? Math.round((state.wins / total) * 1000) / 10 : 0;
   const rank = resolveRank(state.rankLevel);
   const startRank = resolveRank(state.startRankLevel);
   const goalRank = resolveRank(state.goalRankLevel);
-  const goalTotal = Math.max(0, state.goalRankLevel - state.startRankLevel);
-  const goalCurrent = state.rankLevel - state.startRankLevel;
-  const goalRemaining = Math.max(0, state.goalRankLevel - state.rankLevel);
+  const goalTotal = state.goalRankLevel > state.startRankLevel ? calcStarDelta(state.startRankLevel, state.goalRankLevel) : 0;
+  const goalCurrent = calcStarDelta(state.startRankLevel, state.rankLevel);
+  const goalRemaining = state.goalRankLevel > state.rankLevel ? calcStarDelta(state.rankLevel, state.goalRankLevel) : 0;
   const goalPct = state.rankLevel >= state.goalRankLevel
     ? 100
     : (goalTotal > 0 ? clamp(Math.round((goalCurrent / goalTotal) * 100), 0, 100) : 0);
@@ -495,8 +532,8 @@ function applyAction(body) {
       const prev = resolveRank(state.rankLevel);
       state.wins += 1;
       state.streak = state.streak >= 0 ? state.streak + 1 : 1;
-      state.rankLevel = clamp(state.rankLevel + deltaStars, MIN_LEVEL, MAX_LEVEL);
-      pushHistory('W', state.rankLevel - prev.raw, body.hero, deltaStars === 2 ? 'Double Star' : (body.note || 'Match Win'), prev);
+      state.rankLevel = stepRankLevel(state.rankLevel, deltaStars);
+      pushHistory('W', calcStarDelta(prev.raw, state.rankLevel), body.hero, deltaStars === 2 ? 'Double Star' : (body.note || 'Match Win'), prev);
       break;
     }
     case 'lose': {
@@ -504,15 +541,15 @@ function applyAction(body) {
       const prev = resolveRank(state.rankLevel);
       state.losses += 1;
       state.streak = state.streak <= 0 ? state.streak - 1 : -1;
-      state.rankLevel = clamp(state.rankLevel - deltaStars, MIN_LEVEL, MAX_LEVEL);
-      pushHistory('L', state.rankLevel - prev.raw, body.hero, deltaStars === 0 ? 'Star Protect' : (body.note || 'Match Lose'), prev);
+      state.rankLevel = stepRankLevel(state.rankLevel, -deltaStars);
+      pushHistory('L', calcStarDelta(prev.raw, state.rankLevel), body.hero, deltaStars === 0 ? 'Star Protect' : (body.note || 'Match Lose'), prev);
       break;
     }
     case 'star': {
       const prev = resolveRank(state.rankLevel);
       const delta = clamp(Math.trunc(Number(body.delta) || 0), -100, 100);
-      state.rankLevel = clamp(state.rankLevel + delta, MIN_LEVEL, MAX_LEVEL);
-      const actualDelta = state.rankLevel - prev.raw;
+      state.rankLevel = stepRankLevel(state.rankLevel, delta);
+      const actualDelta = calcStarDelta(prev.raw, state.rankLevel);
       if (actualDelta !== 0) {
         pushHistory(actualDelta > 0 ? '+' : '-', actualDelta, body.hero, 'Koreksi Bintang', prev);
       }
@@ -533,7 +570,7 @@ function applyAction(body) {
       if (nextLevel === null) return { ok: false, error: 'Rank tidak valid.' };
       const prev = resolveRank(state.rankLevel);
       state.rankLevel = nextLevel;
-      const actualDelta = nextLevel - prev.raw;
+      const actualDelta = calcStarDelta(prev.raw, nextLevel);
       if (actualDelta !== 0) {
         pushHistory(actualDelta > 0 ? '+' : '-', actualDelta, '', 'Set Rank Manual', prev);
       }
@@ -685,27 +722,22 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (req.method === 'GET' && pathname === '/login') {
-      serveFile(res, path.join(PUBLIC_DIR, 'login.html'), 'text/html; charset=utf-8');
-      return;
-    }
-
-    if (req.method === 'GET' && pathname === '/dashboard') {
-      const builtIndex = path.join(PUBLIC_DIR, 'app', 'index.html');
+    if (req.method === 'GET' && (pathname === '/login' || pathname === '/dashboard' || pathname === '/overlay')) {
+      const builtIndex = path.join(DIST_DIR, 'index.html');
       if (fs.existsSync(builtIndex)) {
         serveFile(res, builtIndex, 'text/html; charset=utf-8', 'no-store');
       } else {
         res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
-        res.end('Dashboard belum di-build. Jalankan npm run build (dengan .build-key / MLBB_BUILD_KEY).');
+        res.end('Aplikasi React belum di-build. Jalankan npm run build (dengan .build-key / MLBB_BUILD_KEY).');
       }
       return;
     }
 
-    if (req.method === 'GET' && pathname.startsWith('/app/')) {
-      const appDir = path.join(PUBLIC_DIR, 'app');
-      const rel = pathname.slice('/app/'.length);
-      const target = path.resolve(appDir, rel);
-      if (!target.startsWith(appDir + path.sep)) {
+    if (req.method === 'GET' && pathname.startsWith('/assets/')) {
+      const assetsDir = path.join(DIST_DIR, 'assets');
+      const rel = pathname.slice('/assets/'.length);
+      const target = path.resolve(assetsDir, rel);
+      if (!target.startsWith(assetsDir + path.sep)) {
         res.writeHead(403);
         res.end('Forbidden');
         return;
@@ -714,20 +746,18 @@ const server = http.createServer(async (req, res) => {
       const mimeMap = {
         '.js': 'application/javascript; charset=utf-8',
         '.css': 'text/css; charset=utf-8',
-        '.html': 'text/html; charset=utf-8',
         '.svg': 'image/svg+xml',
         '.png': 'image/png',
         '.jpg': 'image/jpeg',
         '.woff2': 'font/woff2',
         '.json': 'application/json; charset=utf-8',
       };
-      const cacheControl = rel.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-store';
-      serveFile(res, target, mimeMap[ext] || 'application/octet-stream', cacheControl);
+      serveFile(res, target, mimeMap[ext] || 'application/octet-stream', 'public, max-age=31536000, immutable');
       return;
     }
 
-    if (req.method === 'GET' && pathname === '/overlay') {
-      serveFile(res, path.join(PUBLIC_DIR, 'overlay.html'), 'text/html; charset=utf-8');
+    if (req.method === 'GET' && pathname === '/build-meta.json') {
+      serveFile(res, path.join(DIST_DIR, 'build-meta.json'), 'application/json; charset=utf-8', 'no-store');
       return;
     }
 
