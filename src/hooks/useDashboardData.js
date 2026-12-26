@@ -204,7 +204,25 @@ export function useAuthMutations(showToast) {
     onError: (err) => showToast({ body: err.message, type: 'error' }),
   });
 
-  return { refresh, applyRank, toggleSync, logout };
+  const reauthChrome = useMutation({
+    mutationFn: () => apiFetch('/api/auth/login', { method: 'POST' }),
+    onSuccess: (data) => {
+      showToast({
+        body: data.msg || 'Jendela browser dibuka — JWT baru akan tersimpan otomatis.',
+        type: 'info',
+      });
+    },
+    onError: (err) => showToast({ body: err.message, type: 'error' }),
+  });
+
+  return { refresh, applyRank, toggleSync, logout, reauthChrome };
+}
+
+export function getJwtHoursLeft(jwtExp) {
+  if (!jwtExp) return null;
+  const ms = new Date(jwtExp).getTime() - Date.now();
+  if (!Number.isFinite(ms)) return null;
+  return ms / 3_600_000;
 }
 
 export async function copyText(text, showToast, label = 'Tersalin!') {

@@ -62,6 +62,112 @@ body,
   font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Dashboard Background Image (MLBB Dark Blue) */
+/* Dashboard Background Image (MLBB Dark Blue) across full AppShell so SideNav + TopNav blur seamlessly */
+[data-theme='dark'] .astryx-app-shell {
+  background-color: #09101c !important;
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 26, 0.08) 0%, rgba(8, 14, 26, 0.22) 100%),
+    url('/bg/mlbb-dark.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+[data-theme='light'] .astryx-app-shell {
+  background-color: #e9f1f7 !important;
+  background-image:
+    linear-gradient(180deg, rgba(244, 248, 252, 0.62) 0%, rgba(226, 239, 246, 0.46) 100%),
+    url('/bg/mlbb-dark.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+.astryx-app-shell [role='main'],
+.astryx-layout,
+.astryx-layout-header,
+.astryx-top-nav,
+.astryx-side-nav {
+  background: transparent !important;
+}
+
+/* Subtle glass transparency so the dashboard background shines through */
+[data-theme='dark'] .astryx-card[data-variant='default'] {
+  background: rgba(15, 23, 38, 0.54) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: rgba(148, 197, 255, 0.18) !important;
+}
+
+[data-theme='light'] .astryx-card[data-variant='default'] {
+  background: rgba(255, 255, 255, 0.68) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme='dark'] .ml-kpi,
+[data-theme='dark'] .ml-adjust-box,
+[data-theme='dark'] .ml-rank-box {
+  background: rgba(13, 21, 36, 0.48);
+  border-color: rgba(148, 197, 255, 0.16);
+}
+
+[data-theme='light'] .ml-kpi,
+[data-theme='light'] .ml-adjust-box,
+[data-theme='light'] .ml-rank-box {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='dark'] .ml-page-head {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  background: rgba(15, 23, 38, 0.48);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme='light'] .ml-page-head {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Frosted Glass TopNav & SideNav */
+[data-theme='dark'] .astryx-app-shell-header {
+  background: rgba(10, 16, 28, 0.46) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.16) !important;
+}
+
+[data-theme='dark'] .astryx-layout-panel {
+  background: rgba(10, 16, 28, 0.46) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(148, 197, 255, 0.16) !important;
+}
+
+[data-theme='light'] .astryx-app-shell-header {
+  background: rgba(255, 255, 255, 0.56) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme='light'] .astryx-layout-panel {
+  background: rgba(255, 255, 255, 0.52) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
 .ml-page {
   width: 100%;
   display: flex;
@@ -176,6 +282,25 @@ body,
   border: 1px solid var(--ml-border);
 }
 
+/* Navbar Brand Logo */
+.ml-nav-logo-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  text-decoration: none;
+}
+
+.ml-nav-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+[data-theme='light'] .ml-nav-logo {
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.22));
+}
+
 /* Navbar Profile Button */
 .ml-profile-btn {
   display: inline-flex;
@@ -250,8 +375,135 @@ body,
 
 .ml-hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+/* Big Official-Style Hero Portrait Cards (mobilelegends.com/hero style) */
+.ml-hero-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(148, 197, 255, 0.22);
+  background: #0d1526;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ml-hero-poster:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), 0 0 16px rgba(56, 189, 248, 0.24);
+}
+
+.ml-hero-poster.selected {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px #fbbf24, 0 14px 28px rgba(0, 0, 0, 0.4);
+}
+
+.ml-hero-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s ease;
+}
+
+.ml-hero-poster:hover .ml-hero-poster-img {
+  transform: scale(1.06);
+}
+
+.ml-hero-poster-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 22, 0.96) 0%,
+    rgba(6, 11, 22, 0.72) 34%,
+    rgba(6, 11, 22, 0.14) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.ml-hero-poster-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.ml-hero-poster-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 14px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ml-hero-poster-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.ml-hero-poster-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #dbeafe;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+.ml-hero-poster-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.ml-hero-wr-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.ml-hero-wr-pill.hi { background: #15803d; }
+.ml-hero-wr-pill.lo { background: #b91c1c; }
+
+.ml-hero-detail-img {
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid rgba(148, 197, 255, 0.35);
+  background: #0d1526;
+  flex-shrink: 0;
 }
 
 .ml-catalog-grid {

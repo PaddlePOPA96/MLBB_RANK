@@ -3,7 +3,6 @@ import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
-import { Badge } from '@astryxdesign/core/Badge';
 import { Selector } from '@astryxdesign/core/Selector';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
@@ -70,7 +69,7 @@ export default function HeroesTab({ heroesData, onUseHero }) {
         <div>
           <Heading level={1}>Hero &amp; Meta</Heading>
           <Text type="supporting" color="secondary">
-            Snapshot lokal Patch {heroesData?.meta?.gameVersion || '-'} ({heroes.length} hero). Pilih tab role atau klik kartu hero untuk counter &amp; sinergi.
+            Snapshot lokal Patch {heroesData?.meta?.gameVersion || '-'} ({heroes.length} hero). Portrait resmi 500×500 dari Moonton — klik kartu untuk counter &amp; sinergi.
           </Text>
         </div>
       </div>
@@ -79,10 +78,14 @@ export default function HeroesTab({ heroesData, onUseHero }) {
         <Card padding={5}>
           <VStack gap={4}>
             <HStack justify="between" align="center" wrap="wrap" gap={3}>
-              <HStack align="center" gap={3}>
-                <AvatarBox src={selectedHero.icon} name={selectedHero.name} />
+              <HStack align="center" gap={4}>
+                <img
+                  src={selectedHero.portrait || selectedHero.icon}
+                  alt={selectedHero.name}
+                  className="ml-hero-detail-img"
+                />
                 <VStack gap={0.5}>
-                  <Heading level={3}>{selectedHero.name}</Heading>
+                  <Heading level={2}>{selectedHero.name}</Heading>
                   <Text type="supporting" color="secondary">
                     {selectedHero.roles.join(' / ') || '-'} • {selectedHero.lanes.join(' / ') || '-'} • WR {selectedHero.winRate}% • Pick {selectedHero.pickRate}% • Ban {selectedHero.banRate}%
                   </Text>
@@ -166,26 +169,31 @@ export default function HeroesTab({ heroesData, onUseHero }) {
           <button
             key={h.id}
             type="button"
-            className={`ml-hero-card-btn${h.id === selectedId ? ' selected' : ''}`}
+            className={`ml-hero-poster${h.id === selectedId ? ' selected' : ''}`}
             onClick={() => setSelectedId(h.id)}
           >
-            <Card padding={4}>
-              <VStack gap={3}>
-                <HStack align="center" gap={3}>
-                  <AvatarBox src={h.icon} name={h.name} />
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div className="ml-hero-name">{h.name}</div>
-                    <Text type="supporting" color="secondary" display="block">{h.roles.join(' / ') || '-'}</Text>
-                    <Text type="supporting" color="secondary" display="block">{h.lanes.join(' • ') || '-'}</Text>
-                  </div>
-                </HStack>
-                <HStack justify="between" align="center" wrap="wrap" gap={2}>
-                  <Badge variant={h.winRate >= 50 ? 'success' : 'error'} label={`WR ${h.winRate}%`} />
-                  <Text type="supporting" color="secondary">Pick {h.pickRate}%</Text>
-                  <Text type="supporting" color="secondary">Ban {h.banRate}%</Text>
-                </HStack>
-              </VStack>
-            </Card>
+            <img
+              src={h.portrait || h.icon}
+              alt={h.name}
+              loading="lazy"
+              className="ml-hero-poster-img"
+            />
+            <div className="ml-hero-poster-scrim" aria-hidden="true" />
+            <div className="ml-hero-poster-top">
+              <span className={`ml-hero-wr-pill ${h.winRate >= 50 ? 'hi' : 'lo'}`}>
+                WR {h.winRate}%
+              </span>
+            </div>
+            <div className="ml-hero-poster-body">
+              <div className="ml-hero-poster-name">{h.name}</div>
+              <div className="ml-hero-poster-meta">
+                {h.roles.join(' / ') || '-'}{h.lanes?.length ? ` • ${h.lanes.join(', ')}` : ''}
+              </div>
+              <div className="ml-hero-poster-stats">
+                <span>Pick {h.pickRate}%</span>
+                <span>Ban {h.banRate}%</span>
+              </div>
+            </div>
           </button>
         ))}
       </div>

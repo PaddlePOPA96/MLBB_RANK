@@ -761,6 +761,17 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (req.method === 'GET' && pathname.startsWith('/bg/')) {
+      const fname = path.basename(pathname);
+      if (fname !== 'mlbb-dark.png' && fname !== 'mlbb-logo.png') {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      serveFile(res, path.join(PUBLIC_DIR, 'bg', fname), 'image/png', 'public, max-age=604800');
+      return;
+    }
+
     if (req.method === 'GET' && pathname.startsWith('/icons/')) {
       const fname = path.basename(pathname);
       if (!ALLOWED_ICONS.has(fname)) {

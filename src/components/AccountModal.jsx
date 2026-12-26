@@ -10,7 +10,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { Heading } from '@astryxdesign/core/Heading';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import AvatarBox from './AvatarBox.jsx';
-import { formatTime } from '../hooks/useDashboardData.js';
+import { formatTime, getJwtHoursLeft } from '../hooks/useDashboardData.js';
 
 export default function AccountModal({ isOpen, onOpenChange, auth, state, authMutations }) {
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
@@ -19,10 +19,19 @@ export default function AccountModal({ isOpen, onOpenChange, auth, state, authMu
   const p = authData.profile || {};
   const r = p.rank || {};
   const hr = p.historyRank || {};
+  const hoursLeft = getJwtHoursLeft(authData.jwtExp);
+  const jwtExpiringSoon = hoursLeft !== null && hoursLeft < 24;
+  const remainingLabel = hoursLeft === null
+    ? ''
+    : hoursLeft <= 0
+      ? 'sudah berakhir'
+      : hoursLeft < 24
+        ? `sisa ~${Math.max(1, Math.round(hoursLeft))} jam`
+        : `sisa ~${Math.round(hoursLeft / 24)} hari`;
 
   return (
     <>
-      <Dialog isOpen={isOpen} onOpenChange={onOpenChange} width={540} padding={5}>
+      <Dialog isOpen={isOpen} onOpenChange={onOpenChange} width={600} padding={5}>
         <DialogHeader
           title="Pengaturan Akun Moonton"
           subtitle="Koneksi langsung ke sg-api.mobilelegends.com/base/getBaseInfo"
@@ -47,6 +56,14 @@ export default function AccountModal({ isOpen, onOpenChange, auth, state, authMu
             <>
               {authData.error && (
                 <Banner status="error" title="Kendala Sinkronisasi" description={authData.error} />
+              )}
+
+              {jwtExpiringSoon && (
+                <Banner
+                  status="warning"
+                  title={`JWT hampir habis (${remainingLabel})`}
+                  description="Klik Perpanjang JWT (Browser) untuk mengambil token baru otomatis lewat profil persisten (.chrome-profile)."
+                />
               )}
 
               <HStack align="center" justify="between" gap={4} wrap="wrap">
@@ -89,7 +106,7 @@ export default function AccountModal({ isOpen, onOpenChange, auth, state, authMu
                   <div className="ml-adjust-title">Sesi JWT Berakhir</div>
                   <Text weight="semibold">
                     {authData.jwtExp
-                      ? new Date(authData.jwtExp).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+                      ? `${new Date(authData.jwtExp).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}${remainingLabel ? ` (${remainingLabel})` : ''}`
                       : '—'}
                   </Text>
                 </div>
@@ -116,7 +133,13 @@ export default function AccountModal({ isOpen, onOpenChange, auth, state, authMu
                 />
                 <HStack gap={2} wrap="wrap">
                   <Button
-                    label="Refresh Moonton"
+                    label="Refresh JWT (Browser)"
+                    variant="secondary"
+                    isLoading={authMutations.reauthChrome.isPending}
+                    onClick={() => authMutations.reauthChrome.mutate()}
+                  />
+                  <Button
+                    label="Refresh Data"
                     variant="secondary"
                     isLoading={authMutations.refresh.isPending}
                     onClick={() => authMutations.refresh.mutate()}

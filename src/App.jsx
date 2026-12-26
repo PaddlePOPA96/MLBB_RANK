@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { AppShell } from '@astryxdesign/core/AppShell';
-import { TopNav, TopNavHeading } from '@astryxdesign/core/TopNav';
+import { TopNav } from '@astryxdesign/core/TopNav';
 import { SideNav, SideNavHeading } from '@astryxdesign/core/SideNav';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
 import { Divider } from '@astryxdesign/core/Divider';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { VStack } from '@astryxdesign/core/Layout';
 import { useToast } from '@astryxdesign/core/Toast';
-import { useActionMutation, useAuthMutations, useDashboardQueries, useLiveSse } from './hooks/useDashboardData.js';
+import { getJwtHoursLeft, useActionMutation, useAuthMutations, useDashboardQueries, useLiveSse } from './hooks/useDashboardData.js';
 import ProfileButton from './components/ProfileButton.jsx';
 import AccountModal from './components/AccountModal.jsx';
 import RankTab from './tabs/RankTab.jsx';
@@ -36,7 +38,7 @@ const NAV_SECTIONS = [
   },
 ];
 
-export default function App({ colorMode = 'light', onChangeColorMode }) {
+export default function App({ colorMode = 'dark', onChangeColorMode }) {
   const showToast = useToast();
   const [tab, setTab] = useState('rank');
   const [activeHero, setActiveHero] = useState('');
@@ -50,7 +52,19 @@ export default function App({ colorMode = 'light', onChangeColorMode }) {
 
   const topNav = (
     <TopNav
-      heading={<TopNavHeading heading="MLBB Rank Tracker" subheading="Direct Moonton API" />}
+      heading={
+        <a
+          href="/dashboard"
+          className="ml-nav-logo-link"
+          aria-label="Mobile Legends: Bang Bang"
+          onClick={(e) => {
+            e.preventDefault();
+            setTab('rank');
+          }}
+        >
+          <img src="/bg/mlbb-logo.png" alt="Mobile Legends: Bang Bang" className="ml-nav-logo" />
+        </a>
+      }
       endContent={<ProfileButton auth={auth.data} onOpen={() => setAccountOpen(true)} />}
     />
   );
@@ -58,7 +72,6 @@ export default function App({ colorMode = 'light', onChangeColorMode }) {
   const sideNav = (
     <SideNav
       collapsible
-      header={<SideNavHeading heading="Menu Utama" subheading={colorMode === 'dark' ? 'Night Mode' : 'Light Mode'} />}
       footer={
         <VStack gap={2} style={{ padding: '8px 12px 14px' }}>
           <Divider />
@@ -98,6 +111,10 @@ export default function App({ colorMode = 'light', onChangeColorMode }) {
   );
 
   const isLoading = state.isLoading || ranks.isLoading;
+  const jwtHoursLeft = auth.data?.loggedIn ? getJwtHoursLeft(auth.data?.jwtExp) : null;
+  const showJwtWarning = Boolean(
+    auth.data?.sessionExpired || (jwtHoursLeft !== null && jwtHoursLeft < 24)
+  );
 
   return (
     <>
@@ -107,7 +124,27 @@ export default function App({ colorMode = 'light', onChangeColorMode }) {
             <Spinner />
           </VStack>
         ) : (
-          <>
+          <VStack gap={4}>
+            {showJwtWarning && (
+              <Banner
+                status={auth.data?.sessionExpired ? 'error' : 'warning'}
+                title={
+                  auth.data?.sessionExpired
+                    ? 'Sesi JWT Moonton sudah berakhir'
+                    : `Sesi JWT akan habis dalam ~${Math.max(1, Math.round(jwtHoursLeft || 0))} jam`
+                }
+                description="Klik Perpanjang JWT untuk membuka browser persisten (.chrome-profile) dan menangkap token baru secara otomatis."
+                endContent={
+                  <Button
+                    label="Perpanjang JWT"
+                    variant="primary"
+                    size="sm"
+                    isLoading={authMutations.reauthChrome.isPending}
+                    onClick={() => authMutations.reauthChrome.mutate()}
+                  />
+                }
+              />
+            )}
             {tab === 'rank' && (
               <RankTab
                 state={state.data}
@@ -134,7 +171,7 @@ export default function App({ colorMode = 'light', onChangeColorMode }) {
             )}
             {tab === 'academy' && <AcademyTab academyData={academy.data} />}
             {tab === 'esports' && <EsportsTab esportsData={esports.data} />}
-          </>
+          </VStack>
         )}
       </AppShell>
 

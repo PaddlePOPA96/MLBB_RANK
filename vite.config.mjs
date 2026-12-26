@@ -13,6 +13,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://127.0.0.1:3456',
       '/icons': 'http://127.0.0.1:3456',
+      '/bg': 'http://127.0.0.1:3456',
     },
   },
 });

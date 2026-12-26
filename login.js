@@ -7,14 +7,19 @@
  * Atau via tombol : dashboard → "Login Moonton" → POST /api/auth/login
  */
 const puppeteer = require('puppeteer-core');
+const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 
 const SERVER_HOST = process.env.SERVER_HOST || '127.0.0.1';
 const SERVER_PORT = Number(process.env.PORT) || 3456;
-const CHROME_PATH =
-  process.env.CHROME_PATH ||
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const BROWSER_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+].filter(Boolean);
+const CHROME_PATH = BROWSER_CANDIDATES.find((p) => fs.existsSync(p)) || BROWSER_CANDIDATES[0];
 const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 const LOGIN_URL = process.env.LOGIN_URL || 'https://www.mobilelegends.com/';
 const TIMEOUT_MS = Number(process.env.LOGIN_TIMEOUT_MS) || 300_000; // 5 menit
