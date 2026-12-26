@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLBB Local Suite — Dashboard</title>
+  <style>
+    :root {
+      --bg: #0a0d13;
+      --sidebar: #0e131c;
+      --surface: #131926;
+      --surface-2: #192132;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef2ff;
+      --muted: #8b96b2;
+      --gold: #f5b942;
+      --gold-hover: #ffca5c;
+      --win: #22c55e;
+      --win-soft: rgba(34, 197, 94, 0.14);
+      --lose: #ef4444;
+      --lose-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; height: auto !important; border-right: 0 !important; border-bottom: 1px solid var(--border); }
+      .nav { flex-direction: row !important; overflow-x: auto; padding-bottom: 6px; }
+      .nav-btn { white-space: nowrap; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand {
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--win);
+      box-shadow: 0 0 8px var(--win);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-group-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #64708a;
+      text-transform: uppercase;
+      padding: 10px 10px 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.04); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(245, 185, 66, 0.13);
+      color: var(--gold);
+      border-color: rgba(245, 185, 66, 0.28);
+    }
+
+    .nav-ico { width: 18px; text-align: center; font-size: 0.95rem; }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding: 12px 8px 0;
+      font-size: 0.72rem;
+      color: #6f7a94;
+      line-height: 1.45;
+    }
+
+    .local-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--win-soft);
+      color: #86efac;
+      font-weight: 700;
+      font-size: 0.68rem;
+      margin-bottom: 5px;
+    }
+
+    /* Main Content */
+    main {
+      padding: 24px 28px 48px;
+      width: 100%;
+    }
+
+    .tab-pane { display: none; gap: 16px; flex-direction: column; }
+    .tab-pane.active { display: flex; }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-head h1 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+    /* Rank Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rank-hero { display: flex; align-items: center; gap: 16px; }
+
+    .rank-icon-box {
+      width: 116px;
+      height: 116px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .rank-icon-box img { width: 102px; height: 102px; object-fit: contain; }
+    .rank-name { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .star-line {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wl-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .wl-chip { text-align: center; min-width: 52px; }
+    .wl-chip .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); }
+    .wl-chip .num { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .wl-chip.w .num { color: #4ade80; }
+    .wl-chip.l .num { color: #f87171; }
+    .wl-chip.wr .num { color: var(--text); font-size: 1.08rem; }
+    .wl-sep { width: 1px; height: 30px; background: var(--border); }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .streak-pill.win { background: var(--win-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.3); }
+    .streak-pill.lose { background: var(--lose-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+
+    .goal-bar-wrap {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .goal-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 650; margin-bottom: 6px; }
+    .goal-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #fb923c); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Buttons & Forms */
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, filter 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn-win { background: linear-gradient(135deg, #22c55e, #16a34a); color: #052010; padding: 13px 16px; font-size: 0.98rem; }
+    .btn-lose { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; padding: 13px 16px; font-size: 0.98rem; }
+    .btn-win:hover, .btn-lose:hover { filter: brightness(1.08); }
+    .btn-win-soft { background: var(--win-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.28); }
+    .btn-lose-soft { background: var(--lose-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.28); }
+    .btn-gold { background: var(--gold); color: #161208; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #222b40; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .adjust-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .adjust-box .title { font-size: 0.76rem; font-weight: 650; color: var(--muted); }
+    .adjust-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--gold); }
+
+    .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .row > .grow { flex: 1; min-width: 160px; }
+
+    .switch-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      margin: 0;
+    }
+    .switch input { width: 17px; height: 17px; accent-color: var(--gold); }
+
+    /* Overlay Preview */
+    .preview-stage {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background-color: #161b26;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      overflow: hidden;
+      height: 200px;
+    }
+    .preview-stage iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+
+    /* History Chips & Tables */
+    .chip-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .res-chip {
+      width: 28px; height: 28px; border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .res-chip.W { background: var(--win-soft); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .res-chip.L { background: var(--lose-soft); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap { overflow-x: auto; }
+
+    /* Pills / Subtabs */
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .subtab {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .subtab.active { background: var(--gold); color: #161208; border-color: var(--gold); }
+
+    /* Hero Cards & Avatar */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .hero-card:hover { border-color: rgba(245, 185, 66, 0.45); background: #1e283c; }
+    .hero-card.selected { border-color: var(--gold); background: rgba(245, 185, 66, 0.1); }
+
+    .avatar {
+      width: 60px; height: 60px; border-radius: 12px;
+      object-fit: cover; background: #0f1420;
+      border: 1px solid var(--border); flex-shrink: 0;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.95rem; color: var(--gold);
+    }
+    .avatar.sm { width: 40px; height: 40px; border-radius: 10px; font-size: 0.82rem; }
+
+    .hero-meta { min-width: 0; flex: 1; }
+    .hero-meta .nm { font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-meta .rl { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-meta .st { font-size: 0.74rem; margin-top: 3px; font-variant-numeric: tabular-nums; display: flex; gap: 8px; }
+    .wr-hi { color: #4ade80; font-weight: 700; }
+    .wr-lo { color: #f87171; font-weight: 700; }
+
+    .rel-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .rel-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px 5px 6px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .rel-pill:hover { border-color: var(--gold); }
+
+    /* Item / Emblem / Spell grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .catalog-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .catalog-card .avatar { object-fit: contain; padding: 3px; }
+    .catalog-card .ct { font-weight: 700; font-size: 0.86rem; }
+    .catalog-card .cd { font-size: 0.74rem; color: var(--muted); margin-top: 3px; line-height: 1.38; }
+
+    /* Stream Deck URLs */
+    .sd-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .sd-row .sd-lbl { width: 150px; font-weight: 700; font-size: 0.84rem; }
+    .sd-row code { flex: 1; min-width: 200px; font-size: 0.78rem; color: #93c5fd; word-break: break-all; }
+
+    kbd {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.76rem; font-weight: 700; font-family: ui-monospace, monospace;
+    }
+
+    .alert {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.84rem; line-height: 1.4; display: none;
+    }
+    .alert.show { display: block; }
+    .alert.ok { background: var(--win-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .alert.err { background: var(--lose-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .alert.info { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-tile .k { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .stat-tile .v { font-size: 1.05rem; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 700px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .mvp-tag {
+      display: inline-block; padding: 2px 6px; border-radius: 6px;
+      background: rgba(245, 185, 66, 0.18); color: var(--gold);
+      font-size: 0.68rem; font-weight: 800; margin-left: 6px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) { .theme-grid { grid-template-columns: 1fr; } }
+
+    .theme-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+    .theme-card:hover { border-color: rgba(245, 185, 66, 0.48); }
+    .theme-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35); }
+
+    .theme-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-bottom: 1px solid var(--border);
+      font-size: 0.84rem; font-weight: 700;
+    }
+    .theme-head .tag {
+      font-size: 0.7rem; font-weight: 700; color: var(--muted);
+    }
+    .theme-card.active .theme-head .tag { color: var(--gold); }
+
+    .theme-preview {
+      height: 184px;
+      background-color: #161b26;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      position: relative;
+    }
+    .theme-preview iframe {
+      width: 100%; height: 100%; border: 0; background: transparent;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: #1e293b; color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 14px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 600;
+      opacity: 0; transform: translateY(8px);
+      pointer-events: none; transition: all 0.2s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title"><span class="brand-dot"></span>MLBB Local Suite</div>
+      <div class="brand-sub" id="sidebarPatch">Patch — • Offline Ready</div>
+    </div>
+
+    <nav class="nav" aria-label="Menu Dashboard">
+      <div class="nav-group-label">Live Stream</div>
+      <button class="nav-btn active" data-tab="rank"><span class="nav-ico">&#9733;</span>Rank &amp; W/L</button>
+      <button class="nav-btn" data-tab="history"><span class="nav-ico">&#128203;</span>Riwayat Sesi</button>
+      <button class="nav-btn" data-tab="overlay"><span class="nav-ico">&#127916;</span>Target &amp; Overlay</button>
+      <button class="nav-btn" data-tab="streamdeck"><span class="nav-ico">&#9889;</span>Stream Deck &amp; Hotkey</button>
+
+      <div class="nav-group-label">Akun MLBB (Opsional)</div>
+      <button class="nav-btn" data-tab="account"><span class="nav-ico">&#128100;</span>Akun Saya (Direct)</button>
+
+      <div class="nav-group-label">Database Lokal</div>
+      <button class="nav-btn" data-tab="heroes"><span class="nav-ico">&#9876;</span>Hero &amp; Meta</button>
+      <button class="nav-btn" data-tab="academy"><span class="nav-ico">&#128218;</span>Item, Emblem &amp; Spell</button>
+      <button class="nav-btn" data-tab="esports"><span class="nav-ico">&#127942;</span>Esports (MPL)</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="local-badge">DIRECT LOKAL</span>
+      <div>Mode lokal tanpa login tetap aktif.<br>Sync opsional langsung ke Moonton.<br>Game data &copy; Moonton.</div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- TAB: Rank & W/L -->
+    <section id="tab-rank" class="tab-pane active">
+      <div class="page-head">
+        <div>
+          <h1>Rank &amp; Win / Lose</h1>
+          <p>Kontrol bintang, W/L, dan streak secara real-time ke overlay OBS.</p>
+        </div>
+        <span id="autoSyncBadge" class="streak-pill hidden" style="margin:0;border-color:rgba(245,185,66,0.45);color:var(--gold);background:rgba(245,185,66,0.12);">Auto-sync Aktif (1 mnt)</span>
+      </div>
+
+      <div class="card">
+        <div class="hero">
+          <div class="rank-hero">
+            <div class="rank-icon-box"><img id="rankIcon" src="/icons/mythic.png" alt="Rank Icon"></div>
+            <div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                <span id="rankName" class="rank-name">—</span>
+                <span id="streakPill" class="streak-pill">Streak 0</span>
+              </div>
+              <div class="star-line">
+                <span>&#9733;</span><span id="rankStars">0</span><span class="muted">bintang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-summary">
+            <div class="wl-chip w"><div class="lbl">WIN</div><div id="winCount" class="num">0</div></div>
+            <div class="wl-sep"></div>
+            <div class="wl-chip l"><div class="lbl">LOSE</div><div id="loseCount" class="num">0</div></div>
+            <div class="wl-sep"></div>
+            <div class="wl-chip wr"><div class="lbl">WR</div><div id="winRate" class="num">0%</div></div>
+          </div>
+        </div>
+
+        <div id="goalBarCard" class="goal-bar-wrap">
+          <div class="goal-meta">
+            <span id="goalBarLabel">Road to Glory</span>
+            <span id="goalBarNumbers">0 / 50 &#9733; (0%)</span>
+          </div>
+          <div class="goal-track"><div id="goalBarFill" class="goal-fill" style="width:0%"></div></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="activeHeroInput">Hero Dipakai (opsional, untuk log riwayat sesi)</label>
+          <input id="activeHeroInput" type="text" list="heroDatalist" placeholder="Contoh: Fanny, Ling, Chou...">
+          <datalist id="heroDatalist"></datalist>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <button id="winBtn" class="btn-win" type="button">WIN &nbsp;(+1 W, +1 &#9733;)</button>
+          <button id="loseBtn" class="btn-lose" type="button">LOSE &nbsp;(+1 L, -1 &#9733;)</button>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <button id="winDoubleBtn" class="btn-win-soft" type="button">WIN Double Star &nbsp;(+1 W, +2 &#9733;)</button>
+          <button id="loseProtectBtn" class="btn-lose-soft" type="button">LOSE Star Protect &nbsp;(+1 L, 0 &#9733;)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Kontrol Manual</span>
+          <button id="resetWlBtn" class="btn-secondary btn-sm" type="button">Reset W/L</button>
+        </h2>
+        <div class="grid-3">
+          <div class="adjust-box">
+            <div class="title">Bintang (tanpa ubah W/L)</div>
+            <div class="adjust-btns">
+              <button id="starMinusBtn" class="btn-secondary" type="button">-1 &#9733;</button>
+              <button id="starPlusBtn" class="btn-secondary" type="button">+1 &#9733;</button>
+            </div>
+          </div>
+          <div class="adjust-box">
+            <div class="title">Win (tanpa ubah &#9733;)</div>
+            <div class="adjust-btns">
+              <button id="winMinusBtn" class="btn-secondary" type="button">-1 W</button>
+              <button id="winPlusBtn" class="btn-secondary" type="button">+1 W</button>
+            </div>
+          </div>
+          <div class="adjust-box">
+            <div class="title">Lose (tanpa ubah &#9733;)</div>
+            <div class="adjust-btns">
+              <button id="loseMinusBtn" class="btn-secondary" type="button">-1 L</button>
+              <button id="losePlusBtn" class="btn-secondary" type="button">+1 L</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Atur Rank Awal / Manual</span>
+          <span class="muted">Menimpa rank &amp; mematikan Auto-sync</span>
+        </h2>
+        <div class="row">
+          <div class="grow">
+            <label for="rankSelect">Tier Rank</label>
+            <select id="rankSelect"></select>
+          </div>
+          <div style="width:120px;">
+            <label for="starInput" id="starInputLabel">Bintang</label>
+            <input id="starInput" type="number" min="0" value="0" inputmode="numeric">
+          </div>
+          <button id="applyRankBtn" class="btn-gold" type="button">Terapkan</button>
+        </div>
+        <label class="switch" style="margin-top:10px;font-size:0.82rem;font-weight:600;color:var(--muted);">
+          <input id="setAsStartCheck" type="checkbox">
+          <span>Sekalian jadikan titik awal progress target</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB: Riwayat Sesi -->
+    <section id="tab-history" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Riwayat Sesi Live</h1>
+          <p>Catatan lokal pertandingan yang kamu tekan dari dashboard / Stream Deck.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="clearHistoryBtn" class="btn-secondary btn-sm" type="button">Hapus Log</button>
+          <button id="resetSessionBtn" class="btn-lose-soft btn-sm" type="button">Reset Sesi Penuh</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Trend Terbaru</span>
+          <span id="historySummary" class="muted">0 match</span>
+        </h2>
+        <div id="chipStrip" class="chip-strip"></div>
+      </div>
+
+      <div class="card">
+        <h2>Log Pertandingan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jam</th>
+                <th>Hasil</th>
+                <th>Hero</th>
+                <th>Bintang</th>
+                <th>Rank Sesudah</th>
+                <th>Catatan</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Target & Overlay -->
+    <section id="tab-overlay" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Target Bintang &amp; Overlay OBS</h1>
+          <p>Atur komponen yang tampil di OBS Browser Source secara langsung.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Target Rank &amp; Bintang (Goal)</span>
+          <button id="setStartCurrentBtn" class="btn-secondary btn-sm" type="button">Set Awal = Rank Sekarang</button>
+        </h2>
+        <div class="row" style="margin-bottom:10px;">
+          <div class="grow">
+            <label for="goalLabelInput">Judul Target</label>
+            <input id="goalLabelInput" type="text" maxlength="32" placeholder="Road to Glory">
+          </div>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <label for="goalRankSelect">Target Rank</label>
+            <select id="goalRankSelect"></select>
+          </div>
+          <div style="width:140px;">
+            <label for="goalStarsInput" id="goalStarInputLabel">Target Bintang</label>
+            <input id="goalStarsInput" type="number" min="0" max="9999" value="50" inputmode="numeric">
+          </div>
+          <button id="saveGoalBtn" class="btn-gold" type="button">Simpan</button>
+        </div>
+        <div id="goalStartInfo" class="muted" style="margin-top:10px;">Titik awal: —</div>
+        <div class="subtabs" style="margin-top:10px;">
+          <button class="subtab" type="button" data-preset-label="Road to Legend I" data-preset-rank="legend-1" data-preset-stars="5">Legend I 5&#9733;</button>
+          <button class="subtab" type="button" data-preset-label="Road to Mythic" data-preset-rank="mythic" data-preset-stars="0">Mythic 0&#9733;</button>
+          <button class="subtab" type="button" data-preset-label="Road to Honor" data-preset-rank="honor" data-preset-stars="25">Honor 25&#9733;</button>
+          <button class="subtab" type="button" data-preset-label="Road to Glory" data-preset-rank="glory" data-preset-stars="50">Glory 50&#9733;</button>
+          <button class="subtab" type="button" data-preset-label="Road to Immortal" data-preset-rank="immortal" data-preset-stars="100">Immortal 100&#9733;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Pilih Tema Overlay (5 Design)</span>
+          <span class="muted">Klik kartu untuk mengaktifkan</span>
+        </h2>
+        <div id="themeGrid" class="theme-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Tampilan &amp; URL Overlay</span>
+          <span class="muted">Rekomendasi: 560 &times; 150 px</span>
+        </h2>
+        <div class="switch-list">
+          <label class="switch"><input id="toggleWl" type="checkbox" checked> Tampilkan Win / Lose (W / L)</label>
+          <label class="switch"><input id="toggleStreak" type="checkbox"> Tampilkan Win / Lose Streak</label>
+          <label class="switch"><input id="toggleGoal" type="checkbox"> Tampilkan Progress Target Bintang</label>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <label for="overlayUrl">URL Browser Source OBS</label>
+            <input id="overlayUrl" type="text" readonly>
+          </div>
+          <button id="copyUrlBtn" class="btn-secondary" type="button">Copy URL</button>
+          <button id="openOverlayBtn" class="btn-secondary" type="button">Buka</button>
+        </div>
+        <div class="preview-stage">
+          <iframe id="mainPreviewFrame" src="/overlay?preview=1" title="Preview Overlay"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Stream Deck & Hotkey -->
+    <section id="tab-streamdeck" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Stream Deck &amp; Hotkey</h1>
+          <p>Trigger lokal lewat URL HTTP GET (Website / API plugin Stream Deck) atau keyboard.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>URL Lokal untuk Stream Deck</h2>
+        <div id="sdList" style="display:grid;gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Shortcut Keyboard (saat tab Dashboard aktif)</h2>
+        <div class="grid-2" style="font-size:0.86rem;">
+          <div class="adjust-box"><div><kbd>Alt</kbd> + <kbd>W</kbd> &nbsp;WIN (+1 W, +1 &#9733;)</div></div>
+          <div class="adjust-box"><div><kbd>Alt</kbd> + <kbd>L</kbd> &nbsp;LOSE (+1 L, -1 &#9733;)</div></div>
+          <div class="adjust-box"><div><kbd>Alt</kbd> + <kbd>D</kbd> &nbsp;WIN Double Star (+1 W, +2 &#9733;)</div></div>
+          <div class="adjust-box"><div><kbd>Alt</kbd> + <kbd>P</kbd> &nbsp;LOSE Star Protect (+1 L, 0 &#9733;)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Akun Saya (Direct Moonton) -->
+    <section id="tab-account" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Akun Saya (Direct Moonton)</h1>
+          <p>Opsional — tarik profil &amp; rank asli langsung dari <code>sg-api.mobilelegends.com/base/getBaseInfo</code> (tanpa proxy pihak ketiga).</p>
+        </div>
+        <span id="authBadge" class="streak-pill" style="margin:0;">Belum Terhubung</span>
+      </div>
+
+      <!-- Belum login (diarahkan ke halaman login) -->
+      <div id="authLoginCard" class="card">
+        <h2>Belum Terhubung ke Moonton</h2>
+        <div class="alert show info" style="margin-top:0;">
+          Login dilakukan di halaman depan. Buka halaman login untuk menghubungkan akun Moonton (roleId + server + kode verifikasi).
+        </div>
+        <a href="/login" class="btn-gold" style="display:inline-block;text-align:center;padding:11px 16px;border-radius:10px;font-weight:700;color:#0a0d13;">&#128274; Buka Halaman Login</a>
+      </div>
+
+      <!-- Logged-in View -->
+      <div id="authProfileWrap" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div class="hero">
+            <div class="rank-hero">
+              <div class="rank-icon-box"><img id="acctRankIcon" src="/icons/mythic.png" alt="Account Rank"></div>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <div id="acctAvatarSlot"></div>
+                  <div>
+                    <div id="acctName" style="font-size:1.15rem;font-weight:800;">—</div>
+                    <div id="acctSub" class="muted">—</div>
+                  </div>
+                </div>
+                <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span id="acctRankName" style="font-size:1.25rem;font-weight:800;">—</span>
+                  <span style="color:var(--gold);font-weight:800;font-size:1.15rem;">&#9733; <span id="acctRankStars">0</span></span>
+                  <span id="acctRawLevel" class="muted"></span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:220px;">
+              <label class="switch" style="justify-content:flex-start;">
+                <input id="acctSyncToggle" type="checkbox">
+                <span>Auto-sync Rank ke Overlay (1 mnt)</span>
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="acctApplyRankBtn" class="btn-gold btn-sm" type="button">Pakai Rank Akun</button>
+                <button id="acctRefreshBtn" class="btn-secondary btn-sm" type="button">Refresh</button>
+                <button id="acctLogoutBtn" class="btn-lose-soft btn-sm" type="button">Hapus Sesi</button>
+              </div>
+              <div id="acctLastSync" class="muted">Belum disinkronkan</div>
+            </div>
+          </div>
+          <div id="acctAlert" class="alert"></div>
+        </div>
+
+        <div class="card">
+          <h2>Detail Sesi &amp; Rank Tertinggi</h2>
+          <div class="grid-2">
+            <div class="stat-tile"><div class="k">Rank Tertinggi (History)</div><div id="stHistoryRank" class="v">—</div></div>
+            <div class="stat-tile"><div class="k">Masa Aktif JWT Lokal</div><div id="stJwtExp" class="v">—</div></div>
+          </div>
+          <p class="muted" style="margin-top:10px;">Sumber langsung: <code>https://sg-api.mobilelegends.com/base/getBaseInfo</code>. Match history &amp; statistik overall sudah tidak disediakan lewat API web Moonton, jadi W/L dicatat lokal di dashboard / Stream Deck.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Hero & Meta -->
+    <section id="tab-heroes" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Hero, Meta &amp; Counter</h1>
+          <p id="heroMetaSub">Snapshot lokal — klik hero untuk lihat counter &amp; sinergi.</p>
+        </div>
+      </div>
+
+      <div id="heroDetailCard" class="card hidden"></div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:12px;">
+          <div class="grow">
+            <label for="heroSearch">Cari Hero</label>
+            <input id="heroSearch" type="text" placeholder="Cari nama hero...">
+          </div>
+          <div style="width:160px;">
+            <label for="heroRoleFilter">Role</label>
+            <select id="heroRoleFilter">
+              <option value="">Semua Role</option>
+              <option value="Tank">Tank</option>
+              <option value="Fighter">Fighter</option>
+              <option value="Assassin">Assassin</option>
+              <option value="Mage">Mage</option>
+              <option value="Marksman">Marksman</option>
+              <option value="Support">Support</option>
+            </select>
+          </div>
+          <div style="width:160px;">
+            <label for="heroSort">Urutkan</label>
+            <select id="heroSort">
+              <option value="winRate">Win Rate Tertinggi</option>
+              <option value="banRate">Ban Rate Tertinggi</option>
+              <option value="pickRate">Pick Rate Tertinggi</option>
+              <option value="name">Nama A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div id="heroGrid" class="hero-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Item, Emblem & Spell -->
+    <section id="tab-academy" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Item, Emblem &amp; Battle Spell</h1>
+          <p id="academyMetaSub">Snapshot lokal — tanpa request keluar.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+          <div class="subtabs" id="academyTabs">
+            <button class="subtab active" data-acad="equipment" type="button">Items</button>
+            <button class="subtab" data-acad="emblems" type="button">Emblems</button>
+            <button class="subtab" data-acad="spells" type="button">Battle Spells</button>
+          </div>
+          <div style="width:240px;">
+            <input id="academySearch" type="text" placeholder="Cari item / emblem / spell...">
+          </div>
+        </div>
+        <div id="academyGrid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Esports MPL -->
+    <section id="tab-esports" class="tab-pane">
+      <div class="page-head">
+        <div>
+          <h1>Esports Klasemen (MPL)</h1>
+          <p>Snapshot lokal klasemen MPL Indonesia, Philippines, Malaysia &amp; Cambodia.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtabs" id="mplTabs" style="margin-bottom:14px;">
+          <button class="subtab active" data-league="id" type="button">MPL ID</button>
+          <button class="subtab" data-league="ph" type="button">MPL PH</button>
+          <button class="subtab" data-league="my" type="button">MPL MY</button>
+          <button class="subtab" data-league="kh" type="button">MPL KH</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tim</th>
+                <th class="num">Match W-L</th>
+                <th class="num">Game W-L</th>
+                <th class="num">Net</th>
+                <th class="num">Poin</th>
+              </tr>
+            </thead>
+            <tbody id="mplBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const origin = window.location.origin;
+    const overlayUrl = `${origin}/overlay`;
+    $('overlayUrl').value = overlayUrl;
+
+    let ranksList = [];
+    let heroesList = [];
+    let heroById = new Map();
+    let academyData = { equipment: [], emblems: [], spells: [] };
+    let esportsData = { id: [], ph: [], my: [], kh: [] };
+    let activeAcad = 'equipment';
+    let activeLeague = 'id';
+    let selectedHeroId = null;
+    let currentTheme = 'esports';
+    let toastTimer = null;
+
+    const OVERLAY_THEMES = [
+      { id: 'esports', name: 'Esports Glass', desc: 'Pill gelap frosted & glow tier' },
+      { id: 'pixel',   name: 'Retro 8-Bit Pixel', desc: 'RPG arcade frame & scanlines' },
+      { id: 'minimal', name: 'Clean Minimal', desc: 'Tanpa box berat, editorial tipis' },
+      { id: 'cyber',   name: 'Cyber Sci-Fi HUD', desc: 'Sudut chamfered & neon cyan' },
+      { id: 'royal',   name: 'Royal Gold', desc: 'Crest emas klasik ala MLBB' },
+    ];
+
+    let lastState = null;
+
+    function syncPreviews(s) {
+      if (!s) return;
+      const msg = { type: 'mlbb-state', state: s };
+      const frames = document.querySelectorAll('.theme-preview iframe, #mainPreviewFrame');
+      frames.forEach((f) => {
+        try {
+          f.contentWindow?.postMessage(msg, window.location.origin);
+        } catch {
+          // Ignore unready frame
+        }
+      });
+    }
+
+    function renderThemePicker() {
+      const grid = $('themeGrid');
+      if (!grid) return;
+      if (grid.children.length === 0) {
+        for (const t of OVERLAY_THEMES) {
+          const card = document.createElement('div');
+          card.className = 'theme-card';
+          card.dataset.themeId = t.id;
+          card.innerHTML = `<div class="theme-head"><span>${t.name}</span><span class="tag">${t.desc}</span></div><div class="theme-preview"><iframe src="/overlay?theme=${t.id}&preview=1" title="${t.name}"></iframe></div>`;
+          card.querySelector('iframe').addEventListener('load', () => {
+            if (lastState) syncPreviews(lastState);
+          });
+          card.addEventListener('click', () => sendAction({ type: 'set-theme', theme: t.id }, `Tema overlay: ${t.name}`));
+          grid.appendChild(card);
+        }
+      }
+      grid.querySelectorAll('.theme-card').forEach((card) => {
+        const active = card.dataset.themeId === currentTheme;
+        card.classList.toggle('active', active);
+        const tag = card.querySelector('.tag');
+        const info = OVERLAY_THEMES.find((x) => x.id === card.dataset.themeId);
+        if (tag && info) tag.textContent = active ? 'Aktif' : info.desc;
+      });
+    }
+
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    async function copyText(text, label = 'Tersalin!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(label);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast(label);
+      }
+    }
+
+    function createAvatar(src, name, sm = false) {
+      const wrap = document.createElement('div');
+      wrap.className = `avatar${sm ? ' sm' : ''}`;
+      const initials = (name || '?').slice(0, 2).toUpperCase();
+      if (!src) {
+        wrap.textContent = initials;
+        return wrap;
+      }
+      const img = document.createElement('img');
+      img.className = `avatar${sm ? ' sm' : ''}`;
+      img.src = src;
+      img.alt = name || '';
+      img.loading = 'lazy';
+      img.onerror = () => {
+        img.replaceWith(wrap);
+        wrap.textContent = initials;
+      };
+      return img;
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
+    }
+    document.querySelectorAll('.nav-btn').forEach((b) => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+
+    // State rendering
+    function updateBoundsFor(selectId, inputId, labelId) {
+      const sel = ranksList.find((r) => r.id === $(selectId).value);
+      if (!sel) return;
+      $(inputId).min = String(sel.minStars);
+      $(inputId).max = String(sel.maxStars);
+      $(labelId).textContent = sel.id === 'immortal'
+        ? `Bintang (${sel.minStars}+)`
+        : `Bintang (${sel.minStars}-${sel.maxStars})`;
+      const cur = Number($(inputId).value);
+      if (!Number.isFinite(cur) || cur < sel.minStars) $(inputId).value = String(sel.minStars);
+      if (cur > sel.maxStars) $(inputId).value = String(sel.maxStars);
+    }
+
+    function updateStarBounds() {
+      updateBoundsFor('rankSelect', 'starInput', 'starInputLabel');
+    }
+
+    function updateGoalStarBounds() {
+      updateBoundsFor('goalRankSelect', 'goalStarsInput', 'goalStarInputLabel');
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '-';
+      return new Date(iso).toLocaleTimeString('id-ID', { hour12: false });
+    }
+
+    function renderState(s) {
+      if (!s || !s.rank) return;
+      lastState = s;
+      const r = s.rank;
+      $('rankIcon').src = r.icon;
+      $('rankName').textContent = r.name;
+      $('rankStars').textContent = String(r.stars);
+      $('winCount').textContent = String(s.wins ?? 0);
+      $('loseCount').textContent = String(s.losses ?? 0);
+      $('winRate').textContent = `${s.winRate ?? 0}%`;
+
+      const sp = $('streakPill');
+      const st = s.streak || 0;
+      if (st > 0) {
+        sp.className = 'streak-pill win';
+        sp.textContent = `Win Streak ${st}`;
+      } else if (st < 0) {
+        sp.className = 'streak-pill lose';
+        sp.textContent = `Lose Streak ${Math.abs(st)}`;
+      } else {
+        sp.className = 'streak-pill';
+        sp.textContent = 'Streak 0';
+      }
+
+      const gr = s.goalRank;
+      const sr = s.startRank;
+      const targetText = gr ? `${gr.name} ★${gr.stars}` : `${s.goalStars ?? 50} ★`;
+      const remText = s.goalRemaining === 0
+        ? 'Tercapai!'
+        : `kurang ${s.goalRemaining ?? 0}★ • ${s.goalPct ?? 0}%`;
+      $('goalBarLabel').textContent = `${s.goalLabel || 'Road to Glory'} → ${targetText}`;
+      $('goalBarNumbers').textContent = remText;
+      $('goalBarFill').style.width = `${s.goalPct ?? 0}%`;
+      if (sr && gr) {
+        $('goalStartInfo').textContent = `Titik awal: ${sr.name} ★${sr.stars} → Target: ${gr.name} ★${gr.stars} (${s.goalCurrent ?? 0}/${s.goalTotal ?? 0}★, ${remText})`;
+      }
+
+      if (document.activeElement !== $('goalLabelInput')) $('goalLabelInput').value = s.goalLabel || 'Road to Glory';
+      if (ranksList.length > 0 && gr && document.activeElement !== $('goalRankSelect') && document.activeElement !== $('goalStarsInput')) {
+        $('goalRankSelect').value = gr.id;
+        updateGoalStarBounds();
+        $('goalStarsInput').value = String(gr.stars);
+      }
+
+      const syncOn = s.syncRankToOverlay === true;
+      $('autoSyncBadge').classList.toggle('hidden', !syncOn);
+      if ($('acctSyncToggle')) $('acctSyncToggle').checked = syncOn;
+
+      $('toggleWl').checked = s.showWL !== false;
+      $('toggleStreak').checked = s.showStreak === true;
+      $('toggleGoal').checked = s.showGoal === true;
+
+      if (s.theme) {
+        currentTheme = s.theme;
+        renderThemePicker();
+      }
+
+      if (ranksList.length > 0 && document.activeElement !== $('rankSelect') && document.activeElement !== $('starInput')) {
+        $('rankSelect').value = r.id;
+        updateStarBounds();
+        $('starInput').value = String(r.stars);
+      }
+
+      syncPreviews(s);
+      renderHistory(s.history || []);
+    }
+
+    function renderHistory(items) {
+      $('historySummary').textContent = `${items.length} match tercatat`;
+      const strip = $('chipStrip');
+      strip.innerHTML = '';
+      if (items.length === 0) {
+        strip.innerHTML = '<span class="muted">Belum ada riwayat pertandingan di sesi ini.</span>';
+      } else {
+        for (const it of items.slice(0, 20)) {
+          const c = document.createElement('div');
+          c.className = `res-chip ${it.result}`;
+          c.textContent = it.result;
+          c.title = `${it.result} ${it.hero ? `(${it.hero}) ` : ''}→ ${it.rankName} ★${it.starsAfter}`;
+          strip.appendChild(c);
+        }
+      }
+
+      const body = $('historyBody');
+      body.innerHTML = '';
+      if (items.length === 0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td colspan="7" class="muted" style="text-align:center;padding:18px;">Belum ada data.</td>';
+        body.appendChild(tr);
+        return;
+      }
+
+      for (const it of items) {
+        const tr = document.createElement('tr');
+        const dStr = it.deltaStars > 0 ? `+${it.deltaStars}★` : `${it.deltaStars}★`;
+        const cTime = document.createElement('td'); cTime.textContent = formatTime(it.ts);
+        const cRes = document.createElement('td');
+        cRes.innerHTML = `<span class="res-chip ${it.result}" style="width:24px;height:24px;font-size:0.72rem;display:inline-grid;">${it.result}</span>`;
+        const cHero = document.createElement('td'); cHero.textContent = it.hero || '—';
+        const cDelta = document.createElement('td'); cDelta.textContent = dStr;
+        cDelta.style.color = it.deltaStars > 0 ? '#4ade80' : it.deltaStars < 0 ? '#f87171' : '#94a3b8';
+        cDelta.style.fontWeight = '700';
+        const cAfter = document.createElement('td'); cAfter.textContent = `${it.rankName} ★${it.starsAfter}`;
+        const cNote = document.createElement('td'); cNote.className = 'muted'; cNote.textContent = it.note || '—';
+        const cDel = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-secondary btn-sm';
+        delBtn.textContent = '×';
+        delBtn.title = 'Hapus log';
+        delBtn.onclick = () => sendAction({ type: 'delete-history', id: it.id });
+        cDel.appendChild(delBtn);
+        tr.append(cTime, cRes, cHero, cDelta, cAfter, cNote, cDel);
+        body.appendChild(tr);
+      }
+    }
+
+    async function sendAction(payload, msg) {
+      try {
+        const res = await fetch('/api/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          toast(data.error || 'Gagal memperbarui state');
+          return;
+        }
+        renderState(data.state);
+        if (data.autoSyncDisabled) {
+          toast('Rank diperbarui (Auto-sync dimatikan agar tidak tertimpa)');
+        } else if (msg) {
+          toast(msg);
+        }
+      } catch (err) {
+        toast(`Error: ${err.message}`);
+      }
+    }
+
+    // Stream Deck list
+    function renderStreamDeck() {
+      const entries = [
+        ['WIN (+1 W, +1★)', `${origin}/api/sd/win`],
+        ['WIN Double Star (+2★)', `${origin}/api/sd/win?stars=2`],
+        ['LOSE (+1 L, -1★)', `${origin}/api/sd/lose`],
+        ['LOSE Star Protect (0★)', `${origin}/api/sd/lose?stars=0`],
+        ['Bintang +1', `${origin}/api/sd/star?delta=1`],
+        ['Bintang -1', `${origin}/api/sd/star?delta=-1`],
+        ['Reset W/L', `${origin}/api/sd/reset-wl`],
+      ];
+      const box = $('sdList');
+      box.innerHTML = '';
+      for (const [label, url] of entries) {
+        const row = document.createElement('div');
+        row.className = 'sd-row';
+        const lbl = document.createElement('span'); lbl.className = 'sd-lbl'; lbl.textContent = label;
+        const code = document.createElement('code'); code.textContent = url;
+        const btn = document.createElement('button');
+        btn.className = 'btn-secondary btn-sm';
+        btn.textContent = 'Copy';
+        btn.onclick = () => copyText(url, `URL ${label} tersalin`);
+        row.append(lbl, code, btn);
+        box.appendChild(row);
+      }
+    }
+
+    // Heroes tab
+    function renderHeroDetail(hero) {
+      const card = $('heroDetailCard');
+      if (!hero) {
+        card.classList.add('hidden');
+        return;
+      }
+      selectedHeroId = hero.id;
+      card.classList.remove('hidden');
+      card.innerHTML = '';
+
+      const top = document.createElement('div');
+      top.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;';
+      const left = document.createElement('div');
+      left.style.cssText = 'display:flex;align-items:center;gap:12px;';
+      left.appendChild(createAvatar(hero.icon, hero.name));
+      const meta = document.createElement('div');
+      const hTitle = document.createElement('div');
+      hTitle.style.cssText = 'font-size:1.15rem;font-weight:800;';
+      hTitle.textContent = hero.name;
+      const hSub = document.createElement('div');
+      hSub.className = 'muted';
+      hSub.textContent = `${hero.roles.join(' / ') || '-'} • ${hero.lanes.join(' / ') || '-'} • WR ${hero.winRate}% • Pick ${hero.pickRate}% • Ban ${hero.banRate}%`;
+      meta.append(hTitle, hSub);
+      left.appendChild(meta);
+
+      const useBtn = document.createElement('button');
+      useBtn.className = 'btn-gold btn-sm';
+      useBtn.textContent = 'Pakai untuk Sesi';
+      useBtn.onclick = () => {
+        $('activeHeroInput').value = hero.name;
+        switchTab('rank');
+        toast(`Hero aktif: ${hero.name}`);
+      };
+      top.append(left, useBtn);
+      card.appendChild(top);
+
+      const sections = [
+        ['Strong Against', hero.strongIds.map((id) => ({ h: heroById.get(id), extra: '' }))],
+        ['Weak Against (Counter)', hero.weakIds.map((id) => ({ h: heroById.get(id), extra: '' }))],
+        ['Sinergi Terbaik', (hero.synergyTop || []).map((s) => ({ h: heroById.get(s.id), extra: s.deltaWr ? `+${s.deltaWr}%` : '' }))],
+      ];
+
+      const grid = document.createElement('div');
+      grid.className = 'grid-3';
+      for (const [title, list] of sections) {
+        const box = document.createElement('div');
+        box.className = 'adjust-box';
+        const t = document.createElement('div'); t.className = 'title'; t.textContent = title;
+        box.appendChild(t);
+        const grp = document.createElement('div'); grp.className = 'rel-group';
+        const valid = list.filter((x) => x.h);
+        if (valid.length === 0) {
+          const empty = document.createElement('span'); empty.className = 'muted'; empty.textContent = 'Tidak ada data';
+          grp.appendChild(empty);
+        } else {
+          for (const { h, extra } of valid) {
+            const p = document.createElement('span');
+            p.className = 'rel-pill';
+            p.appendChild(createAvatar(h.icon, h.name, true));
+            const txt = document.createElement('span');
+            txt.textContent = extra ? `${h.name} (${extra})` : h.name;
+            p.appendChild(txt);
+            p.onclick = () => { renderHeroDetail(h); renderHeroes(); };
+            grp.appendChild(p);
+          }
+        }
+        box.appendChild(grp);
+        grid.appendChild(box);
+      }
+      card.appendChild(grid);
+    }
+
+    function renderHeroes() {
+      const q = $('heroSearch').value.trim().toLowerCase();
+      const role = $('heroRoleFilter').value;
+      const sort = $('heroSort').value;
+
+      let list = heroesList.filter((h) => {
+        if (q && !h.name.toLowerCase().includes(q)) return false;
+        if (role && !h.roles.includes(role)) return false;
+        return true;
+      });
+
+      list = [...list].sort((a, b) => {
+        if (sort === 'name') return a.name.localeCompare(b.name);
+        return (b[sort] || 0) - (a[sort] || 0);
+      });
+
+      const grid = $('heroGrid');
+      grid.innerHTML = '';
+      for (const h of list) {
+        const c = document.createElement('div');
+        c.className = `hero-card${h.id === selectedHeroId ? ' selected' : ''}`;
+        c.appendChild(createAvatar(h.icon, h.name));
+        const m = document.createElement('div'); m.className = 'hero-meta';
+        const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = h.name;
+        const rl = document.createElement('div'); rl.className = 'rl'; rl.textContent = `${h.roles.join(', ') || '-'} • ${h.lanes.join(', ') || '-'}`;
+        const st = document.createElement('div'); st.className = 'st';
+        const wr = document.createElement('span');
+        wr.className = h.winRate >= 50 ? 'wr-hi' : 'wr-lo';
+        wr.textContent = `WR ${h.winRate}%`;
+        const bn = document.createElement('span'); bn.className = 'muted'; bn.textContent = `Ban ${h.banRate}%`;
+        st.append(wr, bn);
+        m.append(nm, rl, st);
+        c.appendChild(m);
+        c.onclick = () => { renderHeroDetail(h); renderHeroes(); };
+        grid.appendChild(c);
+      }
+    }
+
+    // Academy tab
+    function renderAcademy() {
+      const q = $('academySearch').value.trim().toLowerCase();
+      const grid = $('academyGrid');
+      grid.innerHTML = '';
+      const list = (academyData[activeAcad] || []).filter((it) => {
+        if (!q) return true;
+        return (it.name || '').toLowerCase().includes(q) || (it.desc || it.shortDesc || '').toLowerCase().includes(q);
+      });
+      for (const it of list) {
+        const c = document.createElement('div');
+        c.className = 'catalog-card';
+        c.appendChild(createAvatar(it.icon, it.name));
+        const body = document.createElement('div');
+        body.style.minWidth = '0';
+        const t = document.createElement('div'); t.className = 'ct';
+        t.textContent = it.tier ? `${it.name} (Tier ${it.tier})` : it.name;
+        body.appendChild(t);
+        const descText = it.desc || it.shortDesc || '';
+        if (descText) {
+          const d = document.createElement('div'); d.className = 'cd';
+          d.textContent = descText.length > 130 ? `${descText.slice(0, 128)}...` : descText;
+          body.appendChild(d);
+        }
+        c.appendChild(body);
+        grid.appendChild(c);
+      }
+    }
+
+    // Esports tab
+    function renderEsports() {
+      const body = $('mplBody');
+      body.innerHTML = '';
+      const rows = esportsData[activeLeague] || [];
+      if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center;padding:18px;">Tidak ada data klasemen.</td></tr>';
+        return;
+      }
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        const cRank = document.createElement('td'); cRank.textContent = String(r.rank ?? '-'); cRank.style.fontWeight = '800';
+        const cTeam = document.createElement('td');
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;align-items:center;gap:10px;';
+        wrap.appendChild(createAvatar(r.logo, r.name, true));
+        const nm = document.createElement('span');
+        nm.style.fontWeight = '700';
+        nm.textContent = r.fullName && r.fullName !== r.name ? `${r.fullName} (${r.name})` : r.name;
+        wrap.appendChild(nm);
+        cTeam.appendChild(wrap);
+        const cM = document.createElement('td'); cM.className = 'num'; cM.textContent = `${r.matchWin}-${r.matchLose}`;
+        const cG = document.createElement('td'); cG.className = 'num'; cG.textContent = `${r.gameWin}-${r.gameLose}`;
+        const cN = document.createElement('td'); cN.className = 'num';
+        cN.textContent = r.netGameWin > 0 ? `+${r.netGameWin}` : String(r.netGameWin);
+        cN.style.color = r.netGameWin > 0 ? '#4ade80' : r.netGameWin < 0 ? '#f87171' : 'inherit';
+        const cP = document.createElement('td'); cP.className = 'num'; cP.style.fontWeight = '800'; cP.textContent = String(r.matchPoint);
+        tr.append(cRank, cTeam, cM, cG, cN, cP);
+        body.appendChild(tr);
+      }
+    }
+
+    // Event bindings
+    const curHero = () => $('activeHeroInput').value.trim();
+    $('winBtn').addEventListener('click', () => sendAction({ type: 'win', deltaStars: 1, hero: curHero() }));
+    $('loseBtn').addEventListener('click', () => sendAction({ type: 'lose', deltaStars: 1, hero: curHero() }));
+    $('winDoubleBtn').addEventListener('click', () => sendAction({ type: 'win', deltaStars: 2, hero: curHero() }));
+    $('loseProtectBtn').addEventListener('click', () => sendAction({ type: 'lose', deltaStars: 0, hero: curHero() }));
+
+    $('starMinusBtn').addEventListener('click', () => sendAction({ type: 'star', delta: -1 }));
+    $('starPlusBtn').addEventListener('click', () => sendAction({ type: 'star', delta: 1 }));
+    $('winMinusBtn').addEventListener('click', () => sendAction({ type: 'win-only', delta: -1 }));
+    $('winPlusBtn').addEventListener('click', () => sendAction({ type: 'win-only', delta: 1 }));
+    $('loseMinusBtn').addEventListener('click', () => sendAction({ type: 'lose-only', delta: -1 }));
+    $('losePlusBtn').addEventListener('click', () => sendAction({ type: 'lose-only', delta: 1 }));
+
+    $('resetWlBtn').addEventListener('click', () => {
+      if (confirm('Reset W/L dan streak ke 0?')) sendAction({ type: 'reset-wl' }, 'W/L direset');
+    });
+    $('clearHistoryBtn').addEventListener('click', () => {
+      if (confirm('Hapus semua log riwayat sesi?')) sendAction({ type: 'clear-history' }, 'Log dihapus');
+    });
+    $('resetSessionBtn').addEventListener('click', () => {
+      if (confirm('Reset W/L, streak, dan seluruh riwayat sesi? (Rank tetap)')) sendAction({ type: 'reset-session' }, 'Sesi direset');
+    });
+
+    $('rankSelect').addEventListener('change', updateStarBounds);
+    $('goalRankSelect').addEventListener('change', updateGoalStarBounds);
+    $('applyRankBtn').addEventListener('click', () => {
+      sendAction({
+        type: 'set-rank',
+        rankId: $('rankSelect').value,
+        stars: Number($('starInput').value),
+        setAsStart: $('setAsStartCheck').checked,
+      }, 'Rank diperbarui');
+    });
+
+    $('setStartCurrentBtn').addEventListener('click', () => {
+      sendAction({ type: 'set-start-rank', useCurrent: true }, 'Titik awal diset ke rank sekarang');
+    });
+
+    $('saveGoalBtn').addEventListener('click', () => {
+      sendAction({
+        type: 'set-goal',
+        goalLabel: $('goalLabelInput').value,
+        goalRankId: $('goalRankSelect').value,
+        goalStars: Number($('goalStarsInput').value),
+      }, 'Target disimpan');
+    });
+    document.querySelectorAll('[data-preset-rank]').forEach((b) => {
+      b.addEventListener('click', () => {
+        sendAction({
+          type: 'set-goal',
+          goalLabel: b.dataset.presetLabel,
+          goalRankId: b.dataset.presetRank,
+          goalStars: Number(b.dataset.presetStars),
+        }, 'Target diperbarui');
+      });
+    });
+
+    ['toggleWl', 'toggleStreak', 'toggleGoal'].forEach((id) => {
+      $(id).addEventListener('change', () => {
+        sendAction({
+          type: 'toggle-options',
+          showWL: $('toggleWl').checked,
+          showStreak: $('toggleStreak').checked,
+          showGoal: $('toggleGoal').checked,
+        });
+      });
+    });
+
+    $('copyUrlBtn').addEventListener('click', () => copyText(overlayUrl, 'URL Overlay tersalin!'));
+    $('openOverlayBtn').addEventListener('click', () => window.open('/overlay', '_blank', 'noopener'));
+
+    $('heroSearch').addEventListener('input', renderHeroes);
+    $('heroRoleFilter').addEventListener('change', renderHeroes);
+    $('heroSort').addEventListener('change', renderHeroes);
+
+    document.querySelectorAll('#academyTabs .subtab').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeAcad = b.dataset.acad;
+        document.querySelectorAll('#academyTabs .subtab').forEach((x) => x.classList.toggle('active', x === b));
+        renderAcademy();
+      });
+    });
+    $('academySearch').addEventListener('input', renderAcademy);
+
+    document.querySelectorAll('#mplTabs .subtab').forEach((b) => {
+      b.addEventListener('click', () => {
+        activeLeague = b.dataset.league;
+        document.querySelectorAll('#mplTabs .subtab').forEach((x) => x.classList.toggle('active', x === b));
+        renderEsports();
+      });
+    });
+
+    // --- Optional Direct Moonton Account Logic ---
+    function showAlert(el, msg, kind = 'info') {
+      if (!msg) {
+        el.className = 'alert';
+        el.textContent = '';
+        return;
+      }
+      el.className = `alert show ${kind}`;
+      el.textContent = msg;
+    }
+
+    function renderAuth(a) {
+      if (!a) return;
+      const loggedIn = Boolean(a.loggedIn);
+      const badge = $('authBadge');
+      badge.className = `streak-pill${loggedIn ? ' win' : (a.error ? ' lose' : '')}`;
+      badge.textContent = loggedIn ? 'Terhubung (Direct)' : (a.sessionExpired ? 'Sesi Berakhir' : 'Belum Terhubung');
+
+      $('authLoginCard').classList.toggle('hidden', loggedIn);
+      $('authProfileWrap').classList.toggle('hidden', !loggedIn);
+
+      if (!loggedIn) {
+        return;
+      }
+
+      const p = a.profile || {};
+      const r = p.rank || {};
+      const hr = p.historyRank || {};
+      $('acctName').textContent = p.name || '—';
+      const subParts = [`ID ${p.roleId || a.roleId || '-'} (${p.zoneId || a.zoneId || '-'})`];
+      if (p.level) subParts.push(`Lv. ${p.level}`);
+      if (p.country) subParts.push(p.country);
+      $('acctSub').textContent = subParts.join(' • ');
+
+      const slot = $('acctAvatarSlot');
+      const avatarKey = `${p.avatar || ''}|${p.name || 'ML'}`;
+      if (slot.dataset.avatarKey !== avatarKey) {
+        slot.dataset.avatarKey = avatarKey;
+        slot.innerHTML = '';
+        slot.appendChild(createAvatar(p.avatar, p.name || 'ML'));
+      }
+
+      if (r.icon) $('acctRankIcon').src = r.icon;
+      $('acctRankName').textContent = r.name || '—';
+      $('acctRankStars').textContent = r.stars !== undefined && r.stars !== null ? String(r.stars) : '?';
+      $('acctRawLevel').textContent = r.raw !== undefined && r.raw !== null ? `(raw rank_level: ${r.raw})` : '';
+
+      $('acctSyncToggle').checked = Boolean(a.syncRankToOverlay);
+      $('acctLastSync').textContent = a.lastSynced ? `Terakhir sync: ${formatTime(a.lastSynced)}` : 'Belum disinkronkan';
+      showAlert($('acctAlert'), a.error || '', a.error ? 'err' : 'info');
+
+      $('stHistoryRank').textContent = hr.name ? `${hr.name} (★${hr.stars ?? '?'}) [raw: ${hr.raw ?? '-'}]` : '—';
+      $('stJwtExp').textContent = a.jwtExp
+        ? new Date(a.jwtExp).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+        : '—';
+    }
+
+    async function loadAuthStatus() {
+      try {
+        renderAuth(await (await fetch('/api/auth/status')).json());
+      } catch {
+        // Ignore
+      }
+    }
+
+    $('acctRefreshBtn').addEventListener('click', async () => {
+      $('acctRefreshBtn').disabled = true;
+      try {
+        const res = await fetch('/api/auth/refresh', { method: 'POST' });
+        const data = await res.json();
+        if (data.auth) renderAuth(data.auth);
+        if (data.ok) toast('Data akun diperbarui');
+      } finally {
+        $('acctRefreshBtn').disabled = false;
+      }
+    });
+
+    $('acctApplyRankBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/auth/apply-rank', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        if (data.state) renderState(data.state);
+        toast('Rank akun disalin ke overlay!');
+      } else {
+        showAlert($('acctAlert'), data.error || 'Gagal menyalin rank.', 'err');
+      }
+    });
+
+    $('acctSyncToggle').addEventListener('change', async (e) => {
+      const res = await fetch('/api/auth/sync-toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: e.target.checked }),
+      });
+      const data = await res.json();
+      if (data.auth) renderAuth(data.auth);
+      if (data.state) renderState(data.state);
+      toast(e.target.checked ? 'Auto-sync rank aktif' : 'Auto-sync rank dimatikan');
+    });
+
+    $('acctLogoutBtn').addEventListener('click', async () => {
+      if (!confirm('Hapus .session.json dari komputer ini? (Untuk mencabut sesi di sisi Moonton, klik Logout juga di mobilelegends.com.)')) return;
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      const data = await res.json();
+      if (data.auth) renderAuth(data.auth);
+      toast('Sesi lokal dihapus');
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (!e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'w') { e.preventDefault(); sendAction({ type: 'win', deltaStars: 1, hero: curHero() }, 'Hotkey: WIN'); }
+      if (k === 'l') { e.preventDefault(); sendAction({ type: 'lose', deltaStars: 1, hero: curHero() }, 'Hotkey: LOSE'); }
+      if (k === 'd') { e.preventDefault(); sendAction({ type: 'win', deltaStars: 2, hero: curHero() }, 'Hotkey: WIN Double ★'); }
+      if (k === 'p') { e.preventDefault(); sendAction({ type: 'lose', deltaStars: 0, hero: curHero() }, 'Hotkey: LOSE Protect'); }
+    });
+
+    async function init() {
+      renderStreamDeck();
+      const [ranksRes, stateRes, heroesRes, acadRes, espRes] = await Promise.all([
+        fetch('/api/ranks'),
+        fetch('/api/state'),
+        fetch('/api/data/heroes'),
+        fetch('/api/data/academy'),
+        fetch('/api/data/esports'),
+      ]);
+
+      ranksList = (await ranksRes.json()).items || [];
+      $('rankSelect').innerHTML = '';
+      $('goalRankSelect').innerHTML = '';
+      for (const r of ranksList) {
+        const label = r.id === 'immortal'
+          ? `${r.name} (${r.minStars}+ ★)`
+          : `${r.name} (${r.minStars}-${r.maxStars} ★)`;
+        for (const id of ['rankSelect', 'goalRankSelect']) {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = label;
+          $(id).appendChild(opt);
+        }
+      }
+
+      const hJson = await heroesRes.json();
+      heroesList = hJson.items || [];
+      heroById = new Map(heroesList.map((h) => [h.id, h]));
+      const patch = hJson.meta?.gameVersion || '-';
+      $('sidebarPatch').textContent = `Patch ${patch} • Offline Ready`;
+      $('heroMetaSub').textContent = `Snapshot lokal (${heroesList.length} hero, Patch ${patch}) — klik hero untuk counter & sinergi.`;
+      const dl = $('heroDatalist');
+      dl.innerHTML = '';
+      for (const h of heroesList) {
+        const opt = document.createElement('option');
+        opt.value = h.name;
+        dl.appendChild(opt);
+      }
+
+      academyData = await acadRes.json();
+      $('academyMetaSub').textContent = `Snapshot lokal — ${academyData.equipment.length} item, ${academyData.emblems.length} emblem, ${academyData.spells.length} spell.`;
+      esportsData = (await espRes.json()).leagues || { id: [], ph: [], my: [], kh: [] };
+
+      renderState(await stateRes.json());
+      renderThemePicker();
+      renderHeroes();
+      renderAcademy();
+      renderEsports();
+      loadAuthStatus();
+    }
+
+    let activeEventSource = null;
+    let reconnectTimer = null;
+    function connectEvents() {
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+      }
+      if (activeEventSource) {
+        activeEventSource.close();
+        activeEventSource = null;
+      }
+      const es = new EventSource('/api/events');
+      activeEventSource = es;
+      es.onmessage = (evt) => {
+        try {
+          renderState(JSON.parse(evt.data));
+        } catch {
+          // Ignore malformed event
+        }
+      };
+      es.addEventListener('auth', (evt) => {
+        try {
+          renderAuth(JSON.parse(evt.data));
+        } catch {
+          // Ignore malformed event
+        }
+      });
+      es.onerror = () => {
+        if (activeEventSource === es) activeEventSource = null;
+        es.close();
+        if (!reconnectTimer) {
+          reconnectTimer = setTimeout(() => {
+            reconnectTimer = null;
+            connectEvents();
+          }, 2000);
+        }
+      };
+    }
+
+    init().then(() => {
+      connectEvents();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          loadAuthStatus();
+          if (!activeEventSource || activeEventSource.readyState === EventSource.CLOSED) {
+            connectEvents();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

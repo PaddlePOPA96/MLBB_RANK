@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLBB Rank Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    /* Tier accent variables */
+    .badge {
+      --glow: rgba(245, 185, 66, 0.45);
+      --accent: #facc15;
+      --border: rgba(255, 255, 255, 0.16);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .badge.tier-warrior     { --glow: rgba(180, 130, 90, 0.48);  --accent: #e0a97a; }
+    .badge.tier-elite       { --glow: rgba(148, 163, 184, 0.48); --accent: #cbd5e1; }
+    .badge.tier-master      { --glow: rgba(234, 179, 8, 0.48);   --accent: #facc15; }
+    .badge.tier-grandmaster { --glow: rgba(56, 189, 248, 0.5);   --accent: #7dd3fc; }
+    .badge.tier-epic        { --glow: rgba(52, 211, 153, 0.5);   --accent: #6ee7b7; }
+    .badge.tier-legend      { --glow: rgba(251, 191, 36, 0.56);  --accent: #fde047; --border: rgba(251, 191, 36, 0.42); }
+    .badge.tier-mythic      { --glow: rgba(192, 132, 252, 0.58); --accent: #e9d5ff; --border: rgba(192, 132, 252, 0.45); }
+    .badge.tier-honor       { --glow: rgba(96, 165, 250, 0.62);  --accent: #93c5fd; --border: rgba(96, 165, 250, 0.48); }
+    .badge.tier-glory       { --glow: rgba(251, 113, 133, 0.62); --accent: #fda4af; --border: rgba(251, 146, 60, 0.52); }
+    .badge.tier-immortal    { --glow: rgba(244, 114, 182, 0.66); --accent: #fde68a; --border: rgba(244, 114, 182, 0.55); }
+
+    .icon-wrap {
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon-wrap img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rank-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.36rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .star-svg { width: 21px; height: 21px; fill: #facc15; flex-shrink: 0; }
+    .star-pixel { display: none; width: 20px; height: 20px; flex-shrink: 0; }
+
+    .streak-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .streak-tag.win { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .streak-tag.lose { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .divider { width: 1px; height: 42px; background: rgba(255, 255, 255, 0.16); flex-shrink: 0; position: relative; z-index: 1; }
+
+    .wl-box {
+      display: flex; align-items: center; gap: 12px;
+      padding-right: 4px; font-variant-numeric: tabular-nums;
+      position: relative; z-index: 1;
+    }
+    .wl-item { display: flex; flex-direction: column; align-items: center; min-width: 28px; line-height: 1.05; }
+    .wl-lbl { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.85; }
+    .wl-val { font-size: 1.32rem; font-weight: 800; margin-top: 2px; }
+    .wl-item.win .wl-lbl, .wl-item.win .wl-val { color: #4ade80; }
+    .wl-item.lose .wl-lbl, .wl-item.lose .wl-val { color: #f87171; }
+
+    .goal-pill {
+      width: 100%;
+      min-width: 240px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #eef2ff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .goal-track { flex: 1; height: 6px; overflow: hidden; }
+    .goal-fill { height: 100%; transition: width 0.3s ease; }
+
+    .ornament { display: none; }
+    .hidden { display: none !important; }
+
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .pop { animation: pop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* ======================================================
+       THEME 1: ESPORTS GLASS (default)
+       ====================================================== */
+    body.theme-esports .badge {
+      padding: 10px 22px 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(14, 19, 30, 0.9), rgba(22, 30, 48, 0.82));
+      border: 1.5px solid var(--border);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.48),
+        0 0 24px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    body.theme-esports .icon-wrap { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
+    body.theme-esports .rank-name,
+    body.theme-esports .stars,
+    body.theme-esports .wl-val { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
+    body.theme-esports .star-svg { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.72)); }
+    body.theme-esports .goal-pill {
+      border-radius: 999px;
+      background: rgba(14, 19, 30, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+    }
+    body.theme-esports .goal-track { border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+    body.theme-esports .goal-fill { border-radius: 999px; background: linear-gradient(90deg, #facc15, #fb923c); }
+
+    /* ======================================================
+       THEME 2: RETRO 8-BIT PIXEL (SNES / Arcade RPG Frame)
+       ====================================================== */
+    body.theme-pixel {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+    body.theme-pixel .badge {
+      padding: 10px 18px 10px 10px;
+      border-radius: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        #161b33;
+      /* Stepped RPG inner bevel (not neobrutalism offset shadow) */
+      border: 2px solid #f2c94c;
+      outline: 3px solid #0b0d1b;
+      box-shadow:
+        inset 0 2px 0 #ffe999,
+        inset 2px 0 0 #ffe999,
+        inset 0 -2px 0 #8a6412,
+        inset -2px 0 0 #8a6412,
+        0 0 0 5px #2e3866,
+        0 0 0 7px #0b0d1b;
+      gap: 12px;
+    }
+    body.theme-pixel .icon-wrap {
+      width: 68px;
+      height: 68px;
+      background: #0e1224;
+      border: 2px solid #495796;
+      box-shadow: inset 0 2px 0 #070914, inset 0 -2px 0 #26305a;
+      padding: 4px;
+    }
+    body.theme-pixel .icon-wrap img {
+      width: 56px;
+      height: 56px;
+      image-rendering: pixelated;
+    }
+    body.theme-pixel .rank-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fff6d6;
+      text-shadow: 2px 2px 0 #090b16;
+    }
+    body.theme-pixel .stars {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #ffd84d;
+      text-shadow: 2px 2px 0 #090b16;
+      letter-spacing: 0.04em;
+    }
+    body.theme-pixel .star-svg { display: none; }
+    body.theme-pixel .star-pixel { display: block; }
+    body.theme-pixel .streak-tag {
+      border-radius: 0;
+      border-width: 2px;
+      font-size: 0.68rem;
+      text-shadow: 1px 1px 0 #090b16;
+    }
+    body.theme-pixel .divider {
+      width: 2px;
+      height: 40px;
+      background: #495796;
+    }
+    body.theme-pixel .wl-lbl { font-size: 0.64rem; color: #9fb0f5; }
+    body.theme-pixel .wl-val { font-size: 1.22rem; text-shadow: 2px 2px 0 #090b16; }
+    body.theme-pixel .wl-item.win .wl-val { color: #5ef27c; }
+    body.theme-pixel .wl-item.lose .wl-val { color: #ff6b6b; }
+    body.theme-pixel .goal-pill {
+      margin-top: 4px;
+      border-radius: 0;
+      background: #161b33;
+      border: 2px solid #f2c94c;
+      box-shadow: inset 0 -2px 0 #8a6412, 0 0 0 2px #0b0d1b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.66rem;
+    }
+    body.theme-pixel .goal-track {
+      height: 10px;
+      background: #0a0d1d;
+      border: 2px solid #495796;
+      border-radius: 0;
+    }
+    body.theme-pixel .goal-fill {
+      background: repeating-linear-gradient(
+        90deg,
+        #5ef27c 0px,
+        #5ef27c 8px,
+        #229e3f 8px,
+        #229e3f 10px
+      );
+      border-radius: 0;
+    }
+
+    /* ======================================================
+       THEME 3: CLEAN MINIMAL EDITORIAL (no heavy box)
+       ====================================================== */
+    body.theme-minimal .badge {
+      padding: 6px 14px 6px 4px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      gap: 12px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+    body.theme-minimal .icon-wrap {
+      width: 74px;
+      height: 74px;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.65));
+    }
+    body.theme-minimal .icon-wrap img { width: 74px; height: 74px; }
+    body.theme-minimal .rank-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    body.theme-minimal .stars {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      letter-spacing: -0.02em;
+    }
+    body.theme-minimal .star-svg { width: 17px; height: 17px; fill: var(--accent); opacity: 0.95; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7)); }
+    body.theme-minimal .divider {
+      height: 30px;
+      background: rgba(255, 255, 255, 0.26);
+    }
+    body.theme-minimal .wl-item { flex-direction: row; gap: 4px; align-items: baseline; min-width: auto; }
+    body.theme-minimal .wl-box { gap: 10px; }
+    body.theme-minimal .wl-lbl { font-size: 0.72rem; letter-spacing: 0.04em; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+    body.theme-minimal .wl-val { font-size: 1.18rem; font-weight: 600; margin-top: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+    body.theme-minimal .streak-tag { background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); }
+    body.theme-minimal .goal-pill {
+      background: transparent;
+      padding: 2px 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    body.theme-minimal .goal-track { height: 2px; background: rgba(255, 255, 255, 0.28); }
+    body.theme-minimal .goal-fill { background: #ffffff; }
+
+    /* ======================================================
+       THEME 4: CYBER SCI-FI HUD (Chamfered Tech Frame)
+       ====================================================== */
+    body.theme-cyber {
+      font-family: ui-sans-serif, "Segoe UI", system-ui, sans-serif;
+    }
+    body.theme-cyber .badge {
+      padding: 10px 26px 10px 14px;
+      background:
+        linear-gradient(125deg, rgba(6, 18, 28, 0.92), rgba(10, 26, 40, 0.84));
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      box-shadow: inset 0 0 26px rgba(34, 211, 238, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    body.theme-cyber .badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #22d3ee, rgba(34, 211, 238, 0.2) 45%, #a855f7 85%, #22d3ee);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      pointer-events: none;
+    }
+    body.theme-cyber .badge::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 18px; width: 42px; height: 2px;
+      background: #22d3ee;
+      box-shadow: 0 0 10px #22d3ee;
+      pointer-events: none;
+    }
+    body.theme-cyber .wrap {
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(34, 211, 238, 0.28));
+    }
+    body.theme-cyber .icon-wrap {
+      width: 74px; height: 74px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 72%);
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+    }
+    body.theme-cyber .rank-name {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e0f9ff;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+    }
+    body.theme-cyber .stars {
+      font-size: 1.32rem;
+      color: #67e8f9;
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+      letter-spacing: 0.04em;
+    }
+    body.theme-cyber .star-svg { fill: #22d3ee; filter: drop-shadow(0 0 6px #22d3ee); }
+    body.theme-cyber .divider {
+      width: 1px; height: 42px;
+      background: linear-gradient(180deg, transparent, #22d3ee, transparent);
+    }
+    body.theme-cyber .wl-lbl { color: rgba(165, 243, 252, 0.72); letter-spacing: 0.12em; }
+    body.theme-cyber .wl-item.win .wl-val { color: #34d399; text-shadow: 0 0 10px rgba(52, 211, 153, 0.55); }
+    body.theme-cyber .wl-item.lose .wl-val { color: #fb7185; text-shadow: 0 0 10px rgba(251, 113, 133, 0.55); }
+    body.theme-cyber .streak-tag { border-radius: 3px; }
+    body.theme-cyber .goal-pill {
+      background: rgba(6, 18, 28, 0.9);
+      border-left: 2px solid #22d3ee;
+      border-right: 2px solid #a855f7;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      padding: 5px 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cffafe;
+    }
+    body.theme-cyber .goal-track {
+      height: 5px;
+      background: rgba(34, 211, 238, 0.16);
+      transform: skewX(-20deg);
+    }
+    body.theme-cyber .goal-fill {
+      background: linear-gradient(90deg, #22d3ee, #a855f7);
+      box-shadow: 0 0 8px #22d3ee;
+    }
+
+    /* ======================================================
+       THEME 5: ROYAL GOLD (Classic MLBB Crest Aesthetic)
+       ====================================================== */
+    body.theme-royal .badge {
+      padding: 11px 26px 11px 16px;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 46px 50%, rgba(245, 197, 99, 0.24), transparent 58%),
+        linear-gradient(180deg, #1b1730 0%, #100e20 100%);
+      border: 1.5px solid #d4a64a;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 232, 168, 0.5),
+        inset 0 0 0 3px rgba(212, 166, 74, 0.18),
+        0 0 22px rgba(212, 166, 74, 0.28);
+    }
+    body.theme-royal .ornament {
+      display: block;
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: linear-gradient(135deg, #ffe7a3, #c9922b);
+      transform: rotate(45deg);
+      box-shadow: 0 0 6px rgba(245, 197, 99, 0.65);
+    }
+    body.theme-royal .ornament.tl { top: -5px; left: 16px; }
+    body.theme-royal .ornament.br { bottom: -5px; right: 16px; }
+    body.theme-royal .icon-wrap {
+      filter: drop-shadow(0 0 12px rgba(245, 197, 99, 0.45));
+    }
+    body.theme-royal .rank-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #fff4d2 0%, #e4b653 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+    }
+    body.theme-royal .stars {
+      font-size: 1.32rem;
+      color: #fde68a;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    body.theme-royal .star-svg {
+      fill: #f5c563;
+      filter: drop-shadow(0 0 6px rgba(245, 197, 99, 0.75));
+    }
+    body.theme-royal .divider {
+      width: 1px; height: 44px;
+      background: linear-gradient(180deg, transparent, rgba(212, 166, 74, 0.75), transparent);
+    }
+    body.theme-royal .wl-lbl {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #d6b66f;
+      letter-spacing: 0.1em;
+    }
+    body.theme-royal .wl-val { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+    body.theme-royal .wl-item.win .wl-val { color: #7ee7a6; }
+    body.theme-royal .wl-item.lose .wl-val { color: #f69696; }
+    body.theme-royal .streak-tag { border-radius: 6px; }
+    body.theme-royal .goal-pill {
+      border-radius: 8px;
+      background: linear-gradient(180deg, #1b1730 0%, #100e20 100%);
+      border: 1px solid rgba(212, 166, 74, 0.65);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f8e5b0;
+      letter-spacing: 0.04em;
+    }
+    body.theme-royal .goal-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 166, 74, 0.35);
+    }
+    body.theme-royal .goal-fill {
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c9922b, #ffe7a3, #d4a64a);
+    }
+  </style>
+</head>
+<body class="theme-esports">
+  <div class="wrap">
+    <div id="badge" class="badge tier-mythic">
+      <span class="ornament tl" aria-hidden="true"></span>
+      <span class="ornament br" aria-hidden="true"></span>
+      <div class="icon-wrap">
+        <img id="icon" src="/icons/mythic.png" alt="Rank Icon">
+      </div>
+      <div class="info">
+        <div id="rankName" class="rank-name">Mythic</div>
+        <div class="stars-row">
+          <div class="stars">
+            <svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/>
+            </svg>
+            <svg class="star-pixel" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="5" y="0" width="1" height="2" fill="#ffe999"/>
+              <rect x="4" y="2" width="3" height="2" fill="#ffd84d"/>
+              <rect x="0" y="4" width="11" height="1" fill="#ffd84d"/>
+              <rect x="1" y="5" width="9" height="1" fill="#ffd84d"/>
+              <rect x="2" y="6" width="7" height="1" fill="#f2b824"/>
+              <rect x="3" y="7" width="5" height="1" fill="#f2b824"/>
+              <rect x="2" y="8" width="2" height="1" fill="#e09a12"/>
+              <rect x="7" y="8" width="2" height="1" fill="#e09a12"/>
+              <rect x="1" y="9" width="2" height="1" fill="#c97e0a"/>
+              <rect x="8" y="9" width="2" height="1" fill="#c97e0a"/>
+            </svg>
+            <span id="starCount">0</span>
+          </div>
+          <span id="streakTag" class="streak-tag hidden"></span>
+        </div>
+      </div>
+      <div id="wlDivider" class="divider"></div>
+      <div id="wlBox" class="wl-box">
+        <div class="wl-item win"><span class="wl-lbl">W</span><span id="winVal" class="wl-val">0</span></div>
+        <div class="wl-item lose"><span class="wl-lbl">L</span><span id="loseVal" class="wl-val">0</span></div>
+      </div>
+    </div>
+
+    <div id="goalPill" class="goal-pill hidden">
+      <span id="goalLabel">Road to Glory</span>
+      <div class="goal-track"><div id="goalFill" class="goal-fill" style="width:0%"></div></div>
+      <span id="goalNums">0/50&#9733;</span>
+    </div>
+  </div>
+
+  <script>
+    const VALID_THEMES = new Set(['esports', 'pixel', 'minimal', 'cyber', 'royal']);
+    const params = new URLSearchParams(window.location.search);
+    const queryTheme = params.get('theme');
+    const lockedTheme = VALID_THEMES.has(queryTheme) ? queryTheme : null;
+    const isPreview = params.get('preview') === '1';
+
+    const badgeEl = document.getElementById('badge');
+    const iconEl = document.getElementById('icon');
+    const rankNameEl = document.getElementById('rankName');
+    const starCountEl = document.getElementById('starCount');
+    const streakTagEl = document.getElementById('streakTag');
+    const wlDividerEl = document.getElementById('wlDivider');
+    const wlBoxEl = document.getElementById('wlBox');
+    const winValEl = document.getElementById('winVal');
+    const loseValEl = document.getElementById('loseVal');
+    const goalPillEl = document.getElementById('goalPill');
+    const goalLabelEl = document.getElementById('goalLabel');
+    const goalFillEl = document.getElementById('goalFill');
+    const goalNumsEl = document.getElementById('goalNums');
+
+    let prevKey = '';
+
+    if (lockedTheme) {
+      document.body.className = `theme-${lockedTheme}`;
+    }
+
+    function render(state) {
+      if (!state || !state.rank) return;
+      const r = state.rank;
+
+      const theme = lockedTheme || (VALID_THEMES.has(state.theme) ? state.theme : 'esports');
+      document.body.className = `theme-${theme}`;
+
+      badgeEl.className = `badge tier-${r.tierClass || 'mythic'}`;
+      if (iconEl.getAttribute('src') !== r.icon) iconEl.src = r.icon;
+      rankNameEl.textContent = r.name;
+      starCountEl.textContent = String(r.stars);
+
+      const showWL = state.showWL !== false;
+      wlDividerEl.classList.toggle('hidden', !showWL);
+      wlBoxEl.classList.toggle('hidden', !showWL);
+      winValEl.textContent = String(state.wins ?? 0);
+      loseValEl.textContent = String(state.losses ?? 0);
+
+      const st = state.streak || 0;
+      if (state.showStreak && st !== 0) {
+        streakTagEl.className = `streak-tag ${st > 0 ? 'win' : 'lose'}`;
+        streakTagEl.textContent = st > 0 ? `${st}W` : `${Math.abs(st)}L`;
+      } else {
+        streakTagEl.className = 'streak-tag hidden';
+      }
+
+      if (state.showGoal) {
+        goalPillEl.classList.remove('hidden');
+        goalLabelEl.textContent = state.goalLabel || 'Road to Glory';
+        goalFillEl.style.width = `${state.goalPct ?? 0}%`;
+        const g = state.goalRank;
+        goalNumsEl.textContent = g ? `${g.name} ★${g.stars}` : `${state.goalCurrent ?? 0}/${state.goalStars ?? 50}★`;
+      } else {
+        goalPillEl.classList.add('hidden');
+      }
+
+      const nextKey = `${r.id}|${r.stars}|${state.wins}|${state.losses}`;
+      if (prevKey && prevKey !== nextKey) {
+        badgeEl.classList.remove('pop');
+        void badgeEl.offsetWidth;
+        badgeEl.classList.add('pop');
+      }
+      prevKey = nextKey;
+    }
+
+    async function init() {
+      try {
+        render(await (await fetch('/api/state')).json());
+      } catch {
+        // SSE retries
+      }
+    }
+
+    function connect() {
+      const es = new EventSource('/api/events');
+      es.onmessage = (evt) => {
+        try {
+          render(JSON.parse(evt.data));
+        } catch {
+          // Ignore malformed event
+        }
+      };
+      es.onerror = () => {
+        es.close();
+        setTimeout(connect, 2000);
+      };
+    }
+
+    init();
+    if (isPreview) {
+      // Preview mode inside dashboard avoids extra HTTP/1.1 SSE connections
+      // (browsers cap persistent connections at 6 per origin).
+      window.addEventListener('message', (evt) => {
+        if (evt.origin !== window.location.origin) return;
+        if (evt.data && evt.data.type === 'mlbb-state' && evt.data.state) {
+          render(evt.data.state);
+        }
+      });
+    } else {
+      connect();
+    }
+  </script>
+</body>
+</html>

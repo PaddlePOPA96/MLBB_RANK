@@ -1,0 +1,22 @@
+# MLBB Local Suite — Project Notes
+
+- **Direct Moonton API only (no third-party auth proxies):**
+  - Profile & rank endpoint: `POST https://sg-api.mobilelegends.com/base/getBaseInfo`
+  - Required headers: `authorization: <jwt>`, `x-token: <jwt>`, `x-actid: 2669607`, `x-appid: 2669606`, `x-lang: en`, `origin: https://www.mobilelegends.com`, `referer: https://www.mobilelegends.com/`, `content-type: application/x-www-form-urlencoded;charset=UTF-8`
+  - Do NOT add or suggest third-party auth proxies.
+- **Login flow (no DevTools, no slider bypass):**
+  - `login.js` uses `puppeteer-core` with `headless: false` and `.chrome-profile/`.
+  - Opens a visible Chrome window to `https://www.mobilelegends.com/`; user logs in and completes verification normally; `login.js` captures the JWT from network headers / storage and posts it to `POST /api/auth/set-token`.
+  - Session is stored locally in `.session.json` (`0600`, gitignored). Never echo JWTs in chat or send them to the browser/overlay.
+- **Testing & state safety:**
+  - Never delete or overwrite real `.state.json` or `.session.json` during tests — always run smoke tests in an isolated temp directory.
+  - Note: `server.js` holds `state` and `session` in memory; restart `node server.js` after deleting state/session files or changing `data/snapshot.json`.
+- **Rank & goal conventions:**
+  - `RANKS` maps `rank_level` continuously from `1..9999` (e.g. `111` = Legend V ★5, `136+` = Mythic `rank_level - 136` stars).
+  - Goal progress uses `startRankLevel` and `goalRankLevel` across all tiers (Warrior–Immortal).
+  - Overlay goal format: `<Rank Name> ★<stars>` (e.g. `Legend V ★4`).
+  - Manual `set-rank` disables `syncRankToOverlay` so 30s polling does not overwrite it.
+- **UI & assets:**
+  - Dashboard (`public/dashboard.html`) is full-width (no `max-width` centered column on `main`) with large icons (`116px` rank box, `60px` avatars).
+  - 10 local rank icons live in `public/icons/*.png`; 5 overlay themes live in `public/overlay.html` (`?preview=1` uses `postMessage` instead of SSE to avoid Chrome's 6-connection limit).
+  - `data/snapshot.json` contains 12 fixed Battle Spells and 180 cleaned equipment items (no `(removed)` / empty icons).

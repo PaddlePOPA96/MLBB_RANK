@@ -1,0 +1,7 @@
+.state.json
+.session.json
+.chrome-profile/
+.DS_Store
+node_modules/
+public/app/
+.env*

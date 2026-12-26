@@ -1,0 +1,8575 @@
+{
+  "meta": {
+    "gameVersion": "2.1.18",
+    "syncedAt": "2026-12-26T03:35:01.019276+00:00",
+    "source": "Rone Arena API (snapshot lokal)"
+  },
+  "heroes": [
+    {
+      "id": 109,
+      "name": "Aamon",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 48.66,
+      "pickRate": 0.69,
+      "banRate": 2.13,
+      "strongIds": [
+        115,
+        91,
+        0
+      ],
+      "weakIds": [
+        2,
+        117,
+        0
+      ],
+      "assistIds": [
+        14,
+        112,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 123,
+          "deltaWr": 3.35
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.89
+        },
+        {
+          "id": 12,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.21
+        },
+        {
+          "id": 65,
+          "deltaWr": 2.19
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Akai",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 50.1,
+      "pickRate": 0.29,
+      "banRate": 0.68,
+      "strongIds": [
+        15,
+        46,
+        0
+      ],
+      "weakIds": [
+        5,
+        48,
+        0
+      ],
+      "assistIds": [
+        3,
+        15,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 3.84
+        },
+        {
+          "id": 79,
+          "deltaWr": 2.57
+        },
+        {
+          "id": 121,
+          "deltaWr": 2.3
+        },
+        {
+          "id": 111,
+          "deltaWr": 2.11
+        },
+        {
+          "id": 66,
+          "deltaWr": 2.11
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Aldous",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb32187d08f14779585a8be53b83f01.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 53,
+      "pickRate": 0.61,
+      "banRate": 0.92,
+      "strongIds": [
+        16,
+        67,
+        0,
+        0
+      ],
+      "weakIds": [
+        58,
+        85,
+        0,
+        0
+      ],
+      "assistIds": [
+        2,
+        12,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 59,
+          "deltaWr": 3.37
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.9
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.45
+        },
+        {
+          "id": 51,
+          "deltaWr": 2.45
+        },
+        {
+          "id": 70,
+          "deltaWr": 2.18
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Alice",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png",
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 50.64,
+      "pickRate": 0.74,
+      "banRate": 12.54,
+      "strongIds": [
+        91,
+        61,
+        0
+      ],
+      "weakIds": [
+        87,
+        58,
+        0
+      ],
+      "assistIds": [
+        2,
+        85,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 124,
+          "deltaWr": 4.7
+        },
+        {
+          "id": 76,
+          "deltaWr": 4.02
+        },
+        {
+          "id": 6,
+          "deltaWr": 3.5
+        },
+        {
+          "id": 104,
+          "deltaWr": 3.39
+        },
+        {
+          "id": 78,
+          "deltaWr": 3.35
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Alpha",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 47.24,
+      "pickRate": 1.11,
+      "banRate": 0.5,
+      "strongIds": [
+        18,
+        121,
+        0,
+        0
+      ],
+      "weakIds": [
+        26,
+        56,
+        0,
+        0
+      ],
+      "assistIds": [
+        38,
+        63,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 106,
+          "deltaWr": 3.03
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.66
+        },
+        {
+          "id": 20,
+          "deltaWr": 2.58
+        },
+        {
+          "id": 22,
+          "deltaWr": 2.55
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.38
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Alucard",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f51b6906e08897aa02330d65b0deeac.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 49.51,
+      "pickRate": 0.44,
+      "banRate": 0.24,
+      "strongIds": [
+        42,
+        109,
+        0
+      ],
+      "weakIds": [
+        10,
+        32,
+        0
+      ],
+      "assistIds": [
+        41,
+        115,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 102,
+          "deltaWr": 3.13
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.83
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.43
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.27
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.08
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Angela",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 50.31,
+      "pickRate": 1.72,
+      "banRate": 12.65,
+      "strongIds": [
+        59,
+        70,
+        0,
+        0
+      ],
+      "weakIds": [
+        84,
+        42,
+        0,
+        0
+      ],
+      "assistIds": [
+        47,
+        109,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 4,
+          "deltaWr": 5.26
+        },
+        {
+          "id": 132,
+          "deltaWr": 4.17
+        },
+        {
+          "id": 2,
+          "deltaWr": 3.62
+        },
+        {
+          "id": 76,
+          "deltaWr": 3.4
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.84
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Argus",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0bd96658e5b8ec578226ea1622bd7231.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 57.89,
+      "pickRate": 0.71,
+      "banRate": 3.1,
+      "strongIds": [
+        23,
+        36,
+        0,
+        0
+      ],
+      "weakIds": [
+        41,
+        6,
+        0,
+        0
+      ],
+      "assistIds": [
+        55,
+        14,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 40,
+          "deltaWr": 3.11
+        },
+        {
+          "id": 68,
+          "deltaWr": 2.44
+        },
+        {
+          "id": 80,
+          "deltaWr": 2.3
+        },
+        {
+          "id": 51,
+          "deltaWr": 2.21
+        },
+        {
+          "id": 88,
+          "deltaWr": 2.2
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Arlott",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f666faa5ec6be5353f10dcd1d8997a42.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 48.6,
+      "pickRate": 0.52,
+      "banRate": 0.84,
+      "strongIds": [
+        27,
+        16,
+        0
+      ],
+      "weakIds": [
+        72,
+        117
+      ],
+      "assistIds": [
+        41,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 83,
+          "deltaWr": 3.48
+        },
+        {
+          "id": 123,
+          "deltaWr": 2.45
+        },
+        {
+          "id": 107,
+          "deltaWr": 2.23
+        },
+        {
+          "id": 14,
+          "deltaWr": 2.19
+        },
+        {
+          "id": 71,
+          "deltaWr": 2.15
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Atlas",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 51.04,
+      "pickRate": 0.63,
+      "banRate": 3.4,
+      "strongIds": [
+        38,
+        15,
+        0,
+        0
+      ],
+      "weakIds": [
+        57,
+        31,
+        0,
+        0
+      ],
+      "assistIds": [
+        66,
+        121,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 18,
+          "deltaWr": 3.52
+        },
+        {
+          "id": 15,
+          "deltaWr": 3.32
+        },
+        {
+          "id": 94,
+          "deltaWr": 3.19
+        },
+        {
+          "id": 34,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 109,
+          "deltaWr": 2.69
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Aulus",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 53.2,
+      "pickRate": 0.36,
+      "banRate": 2.08,
+      "strongIds": [
+        60,
+        1,
+        23
+      ],
+      "weakIds": [
+        10,
+        114,
+        8
+      ],
+      "assistIds": [
+        55,
+        112,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 3.72
+        },
+        {
+          "id": 20,
+          "deltaWr": 3.06
+        },
+        {
+          "id": 74,
+          "deltaWr": 2.85
+        },
+        {
+          "id": 29,
+          "deltaWr": 2.82
+        },
+        {
+          "id": 88,
+          "deltaWr": 2.56
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Aurora",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 48.31,
+      "pickRate": 0.73,
+      "banRate": 0.35,
+      "strongIds": [
+        67,
+        72,
+        82,
+        0
+      ],
+      "weakIds": [
+        84,
+        75,
+        80,
+        0
+      ],
+      "assistIds": [
+        121,
+        22,
+        40
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 7.31
+        },
+        {
+          "id": 124,
+          "deltaWr": 3.28
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.5
+        },
+        {
+          "id": 114,
+          "deltaWr": 1.53
+        },
+        {
+          "id": 22,
+          "deltaWr": 1.38
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Badang",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Roam",
+        "Exp Lane"
+      ],
+      "winRate": 50.32,
+      "pickRate": 1.31,
+      "banRate": 3.85,
+      "strongIds": [
+        18,
+        46,
+        0,
+        0
+      ],
+      "weakIds": [
+        89,
+        84,
+        0,
+        0
+      ],
+      "assistIds": [
+        6,
+        96,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 17,
+          "deltaWr": 2.15
+        },
+        {
+          "id": 27,
+          "deltaWr": 1.87
+        },
+        {
+          "id": 125,
+          "deltaWr": 1.5
+        },
+        {
+          "id": 118,
+          "deltaWr": 1.29
+        },
+        {
+          "id": 94,
+          "deltaWr": 1.24
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Balmond",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 43.96,
+      "pickRate": 0.54,
+      "banRate": 0.31,
+      "strongIds": [
+        18,
+        15,
+        0
+      ],
+      "weakIds": [
+        53,
+        43,
+        0
+      ],
+      "assistIds": [
+        55,
+        14,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 3,
+          "deltaWr": 3.29
+        },
+        {
+          "id": 99,
+          "deltaWr": 3.1
+        },
+        {
+          "id": 127,
+          "deltaWr": 2.77
+        },
+        {
+          "id": 117,
+          "deltaWr": 2.51
+        },
+        {
+          "id": 79,
+          "deltaWr": 2.44
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Bane",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+      "roles": [
+        "Fighter",
+        "Mage"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 53.02,
+      "pickRate": 0.34,
+      "banRate": 0.25,
+      "strongIds": [
+        49,
+        70
+      ],
+      "weakIds": [
+        66,
+        115
+      ],
+      "assistIds": [
+        6,
+        96
+      ],
+      "synergyTop": [
+        {
+          "id": 106,
+          "deltaWr": 3.43
+        },
+        {
+          "id": 78,
+          "deltaWr": 2.22
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.09
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.09
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Barats",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 49.98,
+      "pickRate": 0.31,
+      "banRate": 0.55,
+      "strongIds": [
+        70,
+        20,
+        0,
+        0
+      ],
+      "weakIds": [
+        9,
+        31,
+        0,
+        0
+      ],
+      "assistIds": [
+        102,
+        55,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 45,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 90,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 39,
+          "deltaWr": 3
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.67
+        },
+        {
+          "id": 15,
+          "deltaWr": 2.54
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Baxia",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Jungle",
+        "Roam"
+      ],
+      "winRate": 46.85,
+      "pickRate": 0.09,
+      "banRate": 0.13,
+      "strongIds": [
+        61,
+        90,
+        0,
+        0
+      ],
+      "weakIds": [
+        40,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        72,
+        28,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 130,
+          "deltaWr": 3.27
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.94
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.83
+        },
+        {
+          "id": 71,
+          "deltaWr": 2.82
+        },
+        {
+          "id": 31,
+          "deltaWr": 2.61
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Beatrix",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.2,
+      "pickRate": 0.63,
+      "banRate": 0.47,
+      "strongIds": [
+        49,
+        70,
+        0,
+        0
+      ],
+      "weakIds": [
+        15,
+        84,
+        0,
+        0
+      ],
+      "assistIds": [
+        78,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 5.03
+        },
+        {
+          "id": 87,
+          "deltaWr": 3.37
+        },
+        {
+          "id": 111,
+          "deltaWr": 2.94
+        },
+        {
+          "id": 60,
+          "deltaWr": 2.64
+        },
+        {
+          "id": 70,
+          "deltaWr": 2.64
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Belerick",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 52,
+      "pickRate": 1.66,
+      "banRate": 48.09,
+      "strongIds": [
+        47,
+        84,
+        0,
+        0
+      ],
+      "weakIds": [
+        57,
+        115,
+        0,
+        0
+      ],
+      "assistIds": [
+        107,
+        1,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 1,
+          "deltaWr": 3.81
+        },
+        {
+          "id": 32,
+          "deltaWr": 2.36
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.29
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.28
+        },
+        {
+          "id": 114,
+          "deltaWr": 2.07
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "name": "Benedetta",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 52.23,
+      "pickRate": 0.44,
+      "banRate": 0.46,
+      "strongIds": [
+        54,
+        80,
+        0,
+        0
+      ],
+      "weakIds": [
+        74,
+        106,
+        0,
+        0
+      ],
+      "assistIds": [
+        32,
+        41,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 28,
+          "deltaWr": 4.34
+        },
+        {
+          "id": 83,
+          "deltaWr": 4.18
+        },
+        {
+          "id": 90,
+          "deltaWr": 3.42
+        },
+        {
+          "id": 57,
+          "deltaWr": 3.02
+        },
+        {
+          "id": 23,
+          "deltaWr": 3.01
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Brody",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.51,
+      "pickRate": 0.7,
+      "banRate": 0.83,
+      "strongIds": [
+        109,
+        113,
+        0,
+        0
+      ],
+      "weakIds": [
+        58,
+        89,
+        0,
+        0
+      ],
+      "assistIds": [
+        49,
+        74,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 8,
+          "deltaWr": 3.73
+        },
+        {
+          "id": 43,
+          "deltaWr": 3.29
+        },
+        {
+          "id": 70,
+          "deltaWr": 2.82
+        },
+        {
+          "id": 24,
+          "deltaWr": 2.62
+        },
+        {
+          "id": 118,
+          "deltaWr": 2.37
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bruno",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a733ac5b7d1f97093e82940af6f5008.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 56.22,
+      "pickRate": 0.97,
+      "banRate": 2.57,
+      "strongIds": [
+        60,
+        1
+      ],
+      "weakIds": [
+        41,
+        117
+      ],
+      "assistIds": [
+        10,
+        78
+      ],
+      "synergyTop": [
+        {
+          "id": 88,
+          "deltaWr": 3.3
+        },
+        {
+          "id": 84,
+          "deltaWr": 3.06
+        },
+        {
+          "id": 89,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.93
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.76
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Carmilla",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png",
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 53.15,
+      "pickRate": 1.23,
+      "banRate": 19.58,
+      "strongIds": [
+        85,
+        37,
+        0,
+        0
+      ],
+      "weakIds": [
+        60,
+        89,
+        0,
+        0
+      ],
+      "assistIds": [
+        91,
+        36,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 124,
+          "deltaWr": 3
+        },
+        {
+          "id": 94,
+          "deltaWr": 2.27
+        },
+        {
+          "id": 32,
+          "deltaWr": 2.24
+        },
+        {
+          "id": 35,
+          "deltaWr": 2.13
+        },
+        {
+          "id": 34,
+          "deltaWr": 1.97
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Cecilion",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 49.86,
+      "pickRate": 0.52,
+      "banRate": 0.11,
+      "strongIds": [
+        2,
+        82,
+        0,
+        0
+      ],
+      "weakIds": [
+        84,
+        17,
+        0,
+        0
+      ],
+      "assistIds": [
+        92,
+        19,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 5.32
+        },
+        {
+          "id": 101,
+          "deltaWr": 1.87
+        },
+        {
+          "id": 111,
+          "deltaWr": 1.72
+        },
+        {
+          "id": 117,
+          "deltaWr": 1.69
+        },
+        {
+          "id": 9,
+          "deltaWr": 1.67
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Chang'e",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 47.66,
+      "pickRate": 0.52,
+      "banRate": 0.19,
+      "strongIds": [
+        15,
+        46,
+        0,
+        0
+      ],
+      "weakIds": [
+        69,
+        42,
+        0,
+        0
+      ],
+      "assistIds": [
+        41,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 3.32
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.46
+        },
+        {
+          "id": 52,
+          "deltaWr": 1.89
+        },
+        {
+          "id": 119,
+          "deltaWr": 1.67
+        },
+        {
+          "id": 28,
+          "deltaWr": 1.58
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "name": "Chip",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_79224d297f14377ad2eda8543432330d.png",
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 47.7,
+      "pickRate": 0.04,
+      "banRate": 0.27,
+      "strongIds": [
+        38,
+        18,
+        121
+      ],
+      "weakIds": [
+        99,
+        6
+      ],
+      "assistIds": [
+        28,
+        60,
+        75
+      ],
+      "synergyTop": [
+        {
+          "id": 69,
+          "deltaWr": 3.71
+        },
+        {
+          "id": 78,
+          "deltaWr": 3.43
+        },
+        {
+          "id": 102,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.99
+        },
+        {
+          "id": 110,
+          "deltaWr": 2.84
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Chou",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Roam"
+      ],
+      "winRate": 45.14,
+      "pickRate": 1.07,
+      "banRate": 3.19,
+      "strongIds": [
+        82,
+        28
+      ],
+      "weakIds": [
+        53,
+        52
+      ],
+      "assistIds": [
+        55,
+        14
+      ],
+      "synergyTop": [
+        {
+          "id": 83,
+          "deltaWr": 3.27
+        },
+        {
+          "id": 101,
+          "deltaWr": 2.44
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.38
+        },
+        {
+          "id": 24,
+          "deltaWr": 2.15
+        },
+        {
+          "id": 105,
+          "deltaWr": 2.01
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Cici",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 48.13,
+      "pickRate": 0.43,
+      "banRate": 0.77,
+      "strongIds": [
+        117,
+        19,
+        0
+      ],
+      "weakIds": [
+        3,
+        62
+      ],
+      "assistIds": [
+        55,
+        112,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 72,
+          "deltaWr": 4.55
+        },
+        {
+          "id": 2,
+          "deltaWr": 3.27
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.27
+        },
+        {
+          "id": 87,
+          "deltaWr": 3.2
+        },
+        {
+          "id": 117,
+          "deltaWr": 2.84
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Claude",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 49.09,
+      "pickRate": 0.69,
+      "banRate": 0.18,
+      "strongIds": [
+        38,
+        112,
+        0,
+        0
+      ],
+      "weakIds": [
+        15,
+        10,
+        0,
+        0
+      ],
+      "assistIds": [
+        55,
+        76,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 61,
+          "deltaWr": 2.7
+        },
+        {
+          "id": 121,
+          "deltaWr": 2.43
+        },
+        {
+          "id": 67,
+          "deltaWr": 2.24
+        },
+        {
+          "id": 32,
+          "deltaWr": 2.21
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.04
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Clint",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.46,
+      "pickRate": 0.7,
+      "banRate": 0.51,
+      "strongIds": [
+        31,
+        1
+      ],
+      "weakIds": [
+        114,
+        40
+      ],
+      "assistIds": [
+        14,
+        55
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 5.75
+        },
+        {
+          "id": 8,
+          "deltaWr": 3.38
+        },
+        {
+          "id": 83,
+          "deltaWr": 1.85
+        },
+        {
+          "id": 12,
+          "deltaWr": 1.75
+        },
+        {
+          "id": 24,
+          "deltaWr": 1.73
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Cyclops",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 51.66,
+      "pickRate": 0.62,
+      "banRate": 0.3,
+      "strongIds": [
+        82,
+        28,
+        0,
+        0
+      ],
+      "weakIds": [
+        47,
+        7,
+        25,
+        0
+      ],
+      "assistIds": [
+        70,
+        74,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 4.59
+        },
+        {
+          "id": 84,
+          "deltaWr": 2.92
+        },
+        {
+          "id": 102,
+          "deltaWr": 2.55
+        },
+        {
+          "id": 118,
+          "deltaWr": 2.52
+        },
+        {
+          "id": 48,
+          "deltaWr": 2.37
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Diggie",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 56.23,
+      "pickRate": 0.19,
+      "banRate": 5.46,
+      "strongIds": [
+        93,
+        20,
+        0,
+        0
+      ],
+      "weakIds": [
+        84,
+        109,
+        0,
+        0
+      ],
+      "assistIds": [
+        18,
+        1,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 101,
+          "deltaWr": 5.16
+        },
+        {
+          "id": 29,
+          "deltaWr": 3.91
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.84
+        },
+        {
+          "id": 80,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 130,
+          "deltaWr": 2.89
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "name": "Dori",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 48.41,
+      "pickRate": 0.73,
+      "banRate": 28.15,
+      "strongIds": [
+        23,
+        121,
+        52
+      ],
+      "weakIds": [
+        25,
+        3
+      ],
+      "assistIds": [
+        6,
+        19
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 3.51
+        },
+        {
+          "id": 20,
+          "deltaWr": 3.45
+        },
+        {
+          "id": 88,
+          "deltaWr": 2.43
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.28
+        },
+        {
+          "id": 132,
+          "deltaWr": 1.95
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Dyrroth",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ec13b59871b2862d773beac2d69fa3e.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 46.6,
+      "pickRate": 1.45,
+      "banRate": 1.19,
+      "strongIds": [
+        23,
+        60,
+        0,
+        0
+      ],
+      "weakIds": [
+        38,
+        70,
+        0,
+        0
+      ],
+      "assistIds": [
+        10,
+        62,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 59,
+          "deltaWr": 3.56
+        },
+        {
+          "id": 81,
+          "deltaWr": 3.25
+        },
+        {
+          "id": 31,
+          "deltaWr": 2.34
+        },
+        {
+          "id": 22,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 12,
+          "deltaWr": 2
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Edith",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_daab57918de01a6d5bb2ed6f45808a7e.png",
+      "roles": [
+        "Tank",
+        "Marksman"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 53.52,
+      "pickRate": 0.26,
+      "banRate": 0.15,
+      "strongIds": [
+        16,
+        108,
+        0
+      ],
+      "weakIds": [
+        60,
+        89,
+        0
+      ],
+      "assistIds": [
+        19,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 73,
+          "deltaWr": 3.52
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.47
+        },
+        {
+          "id": 90,
+          "deltaWr": 3.43
+        },
+        {
+          "id": 46,
+          "deltaWr": 3.09
+        },
+        {
+          "id": 76,
+          "deltaWr": 2.86
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Esmeralda",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png",
+      "roles": [
+        "Tank",
+        "Mage"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 48.66,
+      "pickRate": 0.86,
+      "banRate": 2.49,
+      "strongIds": [
+        9,
+        20,
+        0,
+        0
+      ],
+      "weakIds": [
+        40,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        93,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 4.54
+        },
+        {
+          "id": 102,
+          "deltaWr": 3.94
+        },
+        {
+          "id": 132,
+          "deltaWr": 3.71
+        },
+        {
+          "id": 113,
+          "deltaWr": 3.43
+        },
+        {
+          "id": 64,
+          "deltaWr": 3.25
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Estes",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 52.09,
+      "pickRate": 0.59,
+      "banRate": 43.33,
+      "strongIds": [
+        57,
+        4,
+        0,
+        0
+      ],
+      "weakIds": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "assistIds": [
+        53,
+        60,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 76,
+          "deltaWr": 5.26
+        },
+        {
+          "id": 123,
+          "deltaWr": 4.11
+        },
+        {
+          "id": 48,
+          "deltaWr": 3.89
+        },
+        {
+          "id": 33,
+          "deltaWr": 3.84
+        },
+        {
+          "id": 132,
+          "deltaWr": 3.76
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Eudora",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 49.85,
+      "pickRate": 1.69,
+      "banRate": 24.52,
+      "strongIds": [
+        131,
+        31
+      ],
+      "weakIds": [
+        21,
+        75
+      ],
+      "assistIds": [
+        48,
+        6
+      ],
+      "synergyTop": [
+        {
+          "id": 16,
+          "deltaWr": 2.78
+        },
+        {
+          "id": 43,
+          "deltaWr": 2.52
+        },
+        {
+          "id": 118,
+          "deltaWr": 2.28
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.26
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.05
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Fanny",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 43.86,
+      "pickRate": 0.61,
+      "banRate": 2,
+      "strongIds": [
+        40,
+        43
+      ],
+      "weakIds": [
+        62,
+        78
+      ],
+      "assistIds": [
+        19,
+        41
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 3.63
+        },
+        {
+          "id": 79,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 87,
+          "deltaWr": 3.08
+        },
+        {
+          "id": 93,
+          "deltaWr": 3.03
+        },
+        {
+          "id": 101,
+          "deltaWr": 3.02
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Faramis",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png",
+      "roles": [
+        "Support",
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane",
+        "Roam"
+      ],
+      "winRate": 50.33,
+      "pickRate": 0.07,
+      "banRate": 0.26,
+      "strongIds": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "weakIds": [
+        119,
+        52,
+        0,
+        0
+      ],
+      "assistIds": [
+        67,
+        58,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 6.51
+        },
+        {
+          "id": 89,
+          "deltaWr": 5.31
+        },
+        {
+          "id": 39,
+          "deltaWr": 3.45
+        },
+        {
+          "id": 27,
+          "deltaWr": 3.4
+        },
+        {
+          "id": 94,
+          "deltaWr": 3.03
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Floryn",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 56.37,
+      "pickRate": 0.93,
+      "banRate": 14.63,
+      "strongIds": [
+        59,
+        20,
+        0
+      ],
+      "weakIds": [
+        8,
+        3,
+        0
+      ],
+      "assistIds": [
+        82,
+        72,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 132,
+          "deltaWr": 4.28
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.52
+        },
+        {
+          "id": 83,
+          "deltaWr": 3.49
+        },
+        {
+          "id": 84,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.21
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Franco",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 43.69,
+      "pickRate": 1.21,
+      "banRate": 3.46,
+      "strongIds": [
+        66,
+        34,
+        18
+      ],
+      "weakIds": [
+        89,
+        17,
+        77
+      ],
+      "assistIds": [
+        66,
+        8,
+        100
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 2.67
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.65
+        },
+        {
+          "id": 55,
+          "deltaWr": 2.48
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.13
+        },
+        {
+          "id": 34,
+          "deltaWr": 1.93
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Fredrinn",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 51.45,
+      "pickRate": 0.48,
+      "banRate": 1.46,
+      "strongIds": [
+        66,
+        15,
+        0
+      ],
+      "weakIds": [
+        40,
+        53
+      ],
+      "assistIds": [
+        55,
+        112,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 3.25
+        },
+        {
+          "id": 7,
+          "deltaWr": 3.18
+        },
+        {
+          "id": 81,
+          "deltaWr": 2.58
+        },
+        {
+          "id": 20,
+          "deltaWr": 2.31
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.29
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Freya",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 49.48,
+      "pickRate": 0.85,
+      "banRate": 9.11,
+      "strongIds": [
+        53,
+        121
+      ],
+      "weakIds": [
+        106,
+        130
+      ],
+      "assistIds": [
+        70,
+        41
+      ],
+      "synergyTop": [
+        {
+          "id": 88,
+          "deltaWr": 4.62
+        },
+        {
+          "id": 101,
+          "deltaWr": 3.48
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.82
+        },
+        {
+          "id": 102,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 84,
+          "deltaWr": 2.54
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Gatotkaca",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "lanes": [
+        "Roam",
+        "Exp Lane"
+      ],
+      "winRate": 44.1,
+      "pickRate": 0.48,
+      "banRate": 0.25,
+      "strongIds": [
+        18,
+        94,
+        0,
+        0
+      ],
+      "weakIds": [
+        48,
+        89,
+        0,
+        0
+      ],
+      "assistIds": [
+        25,
+        66,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 46,
+          "deltaWr": 2.85
+        },
+        {
+          "id": 1,
+          "deltaWr": 2.4
+        },
+        {
+          "id": 7,
+          "deltaWr": 2.4
+        },
+        {
+          "id": 134,
+          "deltaWr": 2.19
+        },
+        {
+          "id": 22,
+          "deltaWr": 2
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Gloo",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam",
+        "Exp Lane"
+      ],
+      "winRate": 51.83,
+      "pickRate": 0.56,
+      "banRate": 22.04,
+      "strongIds": [
+        91,
+        61,
+        0,
+        0
+      ],
+      "weakIds": [
+        40,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        15,
+        3,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 109,
+          "deltaWr": 5.03
+        },
+        {
+          "id": 32,
+          "deltaWr": 3.72
+        },
+        {
+          "id": 54,
+          "deltaWr": 2.99
+        },
+        {
+          "id": 53,
+          "deltaWr": 2.89
+        },
+        {
+          "id": 49,
+          "deltaWr": 2.81
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Gord",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 52.02,
+      "pickRate": 0.51,
+      "banRate": 0.36,
+      "strongIds": [
+        99,
+        117
+      ],
+      "weakIds": [
+        17,
+        47
+      ],
+      "assistIds": [
+        49,
+        70
+      ],
+      "synergyTop": [
+        {
+          "id": 99,
+          "deltaWr": 3.39
+        },
+        {
+          "id": 101,
+          "deltaWr": 3.04
+        },
+        {
+          "id": 4,
+          "deltaWr": 2.56
+        },
+        {
+          "id": 106,
+          "deltaWr": 2.44
+        },
+        {
+          "id": 111,
+          "deltaWr": 2.35
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Granger",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 43.04,
+      "pickRate": 1.38,
+      "banRate": 1.71,
+      "strongIds": [
+        61,
+        91,
+        0,
+        0
+      ],
+      "weakIds": [
+        3,
+        21,
+        0,
+        0
+      ],
+      "assistIds": [
+        10,
+        62,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 8,
+          "deltaWr": 5.59
+        },
+        {
+          "id": 48,
+          "deltaWr": 2.24
+        },
+        {
+          "id": 107,
+          "deltaWr": 2.16
+        },
+        {
+          "id": 14,
+          "deltaWr": 2.03
+        },
+        {
+          "id": 37,
+          "deltaWr": 2.02
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Grock",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 46.7,
+      "pickRate": 0.34,
+      "banRate": 0.56,
+      "strongIds": [
+        23,
+        18
+      ],
+      "weakIds": [
+        71,
+        42
+      ],
+      "assistIds": [
+        46,
+        52
+      ],
+      "synergyTop": [
+        {
+          "id": 18,
+          "deltaWr": 1.86
+        },
+        {
+          "id": 46,
+          "deltaWr": 1.79
+        },
+        {
+          "id": 113,
+          "deltaWr": 1.78
+        },
+        {
+          "id": 9,
+          "deltaWr": 1.76
+        },
+        {
+          "id": 32,
+          "deltaWr": 1.44
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Guinevere",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_901bdd5d4432a2c0290dfc71df615a5a.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 53.36,
+      "pickRate": 1.34,
+      "banRate": 5.24,
+      "strongIds": [
+        16,
+        90,
+        0,
+        0
+      ],
+      "weakIds": [
+        77,
+        26,
+        0,
+        0
+      ],
+      "assistIds": [
+        10,
+        49,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 40,
+          "deltaWr": 2.2
+        },
+        {
+          "id": 81,
+          "deltaWr": 2.15
+        },
+        {
+          "id": 35,
+          "deltaWr": 2.15
+        },
+        {
+          "id": 86,
+          "deltaWr": 1.83
+        },
+        {
+          "id": 68,
+          "deltaWr": 1.82
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Gusion",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle",
+        "Mid Lane"
+      ],
+      "winRate": 48.67,
+      "pickRate": 1.16,
+      "banRate": 2.52,
+      "strongIds": [
+        18,
+        60,
+        0,
+        0
+      ],
+      "weakIds": [
+        10,
+        62,
+        0,
+        0
+      ],
+      "assistIds": [
+        38,
+        52,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 101,
+          "deltaWr": 2.8
+        },
+        {
+          "id": 109,
+          "deltaWr": 2.22
+        },
+        {
+          "id": 57,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 83,
+          "deltaWr": 1.97
+        },
+        {
+          "id": 24,
+          "deltaWr": 1.96
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Hanabi",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 51.88,
+      "pickRate": 2.4,
+      "banRate": 2.8,
+      "strongIds": [
+        6,
+        70,
+        0,
+        0
+      ],
+      "weakIds": [
+        47,
+        16,
+        0,
+        0
+      ],
+      "assistIds": [
+        92,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 3,
+          "deltaWr": 2.73
+        },
+        {
+          "id": 94,
+          "deltaWr": 2.64
+        },
+        {
+          "id": 128,
+          "deltaWr": 2.46
+        },
+        {
+          "id": 99,
+          "deltaWr": 2.26
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.19
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Hanzo",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2d28d2fcb060726fa27553920ca1a33.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 49.8,
+      "pickRate": 0.33,
+      "banRate": 2.81,
+      "strongIds": [
+        18,
+        121,
+        125
+      ],
+      "weakIds": [
+        17,
+        47,
+        120
+      ],
+      "assistIds": [
+        36,
+        70,
+        6
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 3.97
+        },
+        {
+          "id": 121,
+          "deltaWr": 3.43
+        },
+        {
+          "id": 20,
+          "deltaWr": 2.95
+        },
+        {
+          "id": 11,
+          "deltaWr": 2.78
+        },
+        {
+          "id": 18,
+          "deltaWr": 2.61
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Harith",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d228a823b477fdf6c458c829c2e62bcf.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 48.99,
+      "pickRate": 0.14,
+      "banRate": 0.05,
+      "strongIds": [
+        70,
+        32,
+        0,
+        0
+      ],
+      "weakIds": [
+        119,
+        52,
+        0,
+        0
+      ],
+      "assistIds": [
+        74,
+        19,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 3.62
+        },
+        {
+          "id": 8,
+          "deltaWr": 3.31
+        },
+        {
+          "id": 64,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 126,
+          "deltaWr": 3.02
+        },
+        {
+          "id": 37,
+          "deltaWr": 2.93
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Harley",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "lanes": [
+        "Jungle",
+        "Mid Lane"
+      ],
+      "winRate": 47.55,
+      "pickRate": 0.77,
+      "banRate": 1.75,
+      "strongIds": [
+        91,
+        121,
+        0,
+        0
+      ],
+      "weakIds": [
+        20,
+        59,
+        0,
+        0
+      ],
+      "assistIds": [
+        9,
+        78,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 4,
+          "deltaWr": 2.6
+        },
+        {
+          "id": 57,
+          "deltaWr": 2.29
+        },
+        {
+          "id": 114,
+          "deltaWr": 2.11
+        },
+        {
+          "id": 118,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 125,
+          "deltaWr": 1.77
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Hayabusa",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 48.33,
+      "pickRate": 0.78,
+      "banRate": 1.25,
+      "strongIds": [
+        61,
+        91
+      ],
+      "weakIds": [
+        10,
+        62
+      ],
+      "assistIds": [
+        37,
+        28
+      ],
+      "synergyTop": [
+        {
+          "id": 109,
+          "deltaWr": 3.05
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.44
+        },
+        {
+          "id": 125,
+          "deltaWr": 2.42
+        },
+        {
+          "id": 101,
+          "deltaWr": 2.05
+        },
+        {
+          "id": 96,
+          "deltaWr": 1.83
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Helcurt",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle",
+        "Roam"
+      ],
+      "winRate": 46.7,
+      "pickRate": 0.65,
+      "banRate": 3.76,
+      "strongIds": [
+        18,
+        61,
+        66,
+        0
+      ],
+      "weakIds": [
+        117,
+        70,
+        41,
+        0
+      ],
+      "assistIds": [
+        6,
+        81,
+        82
+      ],
+      "synergyTop": [
+        {
+          "id": 57,
+          "deltaWr": 3.04
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.68
+        },
+        {
+          "id": 23,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 115,
+          "deltaWr": 2.59
+        },
+        {
+          "id": 69,
+          "deltaWr": 2.53
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Hilda",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "lanes": [
+        "Roam",
+        "Exp Lane"
+      ],
+      "winRate": 49.78,
+      "pickRate": 0.59,
+      "banRate": 10.4,
+      "strongIds": [
+        16,
+        18,
+        0,
+        0
+      ],
+      "weakIds": [
+        72,
+        59,
+        0,
+        0
+      ],
+      "assistIds": [
+        14,
+        10,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 79,
+          "deltaWr": 3.3
+        },
+        {
+          "id": 48,
+          "deltaWr": 3.19
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 66,
+          "deltaWr": 2.5
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.27
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "name": "Hirara",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 52.55,
+      "pickRate": 0.72,
+      "banRate": 61.88,
+      "strongIds": [
+        52,
+        121,
+        113,
+        56
+      ],
+      "weakIds": [
+        3,
+        24
+      ],
+      "assistIds": [
+        55,
+        19
+      ],
+      "synergyTop": [
+        {
+          "id": 113,
+          "deltaWr": 2.98
+        },
+        {
+          "id": 8,
+          "deltaWr": 2.42
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.27
+        },
+        {
+          "id": 109,
+          "deltaWr": 2.12
+        },
+        {
+          "id": 52,
+          "deltaWr": 1.98
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Hylos",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 49.48,
+      "pickRate": 0.24,
+      "banRate": 0.16,
+      "strongIds": [
+        18,
+        23,
+        0,
+        0
+      ],
+      "weakIds": [
+        40,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        82,
+        74,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 113,
+          "deltaWr": 2.74
+        },
+        {
+          "id": 18,
+          "deltaWr": 2.24
+        },
+        {
+          "id": 66,
+          "deltaWr": 2.2
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.01
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Irithel",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 52.65,
+      "pickRate": 0.41,
+      "banRate": 0.22,
+      "strongIds": [
+        1,
+        28,
+        0,
+        0
+      ],
+      "weakIds": [
+        77,
+        90,
+        0,
+        0
+      ],
+      "assistIds": [
+        57,
+        49,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 97,
+          "deltaWr": 2.73
+        },
+        {
+          "id": 69,
+          "deltaWr": 2.51
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.49
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.46
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.36
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Ixia",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 49.1,
+      "pickRate": 0.78,
+      "banRate": 0.64,
+      "strongIds": [
+        117,
+        11,
+        0
+      ],
+      "weakIds": [
+        3,
+        109
+      ],
+      "assistIds": [
+        117,
+        11,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 5.17
+        },
+        {
+          "id": 20,
+          "deltaWr": 3.81
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.9
+        },
+        {
+          "id": 7,
+          "deltaWr": 2.88
+        },
+        {
+          "id": 81,
+          "deltaWr": 2.37
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Jawhead",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Roam"
+      ],
+      "winRate": 49.74,
+      "pickRate": 0.5,
+      "banRate": 0.55,
+      "strongIds": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "weakIds": [
+        111,
+        72,
+        0,
+        0
+      ],
+      "assistIds": [
+        46,
+        70,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 17,
+          "deltaWr": 2.04
+        },
+        {
+          "id": 113,
+          "deltaWr": 1.8
+        },
+        {
+          "id": 101,
+          "deltaWr": 1.69
+        },
+        {
+          "id": 96,
+          "deltaWr": 1.55
+        },
+        {
+          "id": 16,
+          "deltaWr": 1.54
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Johnson",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85ff988c6660b4d04f8dd3d40df988bb.png",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 48.89,
+      "pickRate": 0.82,
+      "banRate": 1.71,
+      "strongIds": [
+        7,
+        16,
+        0,
+        0
+      ],
+      "weakIds": [
+        73,
+        25,
+        0,
+        0
+      ],
+      "assistIds": [
+        46,
+        75,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 18,
+          "deltaWr": 3.17
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.22
+        },
+        {
+          "id": 101,
+          "deltaWr": 2.14
+        },
+        {
+          "id": 16,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 10,
+          "deltaWr": 2.06
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Joy",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 50.9,
+      "pickRate": 0.27,
+      "banRate": 0.92,
+      "strongIds": [
+        115,
+        38,
+        0
+      ],
+      "weakIds": [
+        74,
+        78
+      ],
+      "assistIds": [
+        55,
+        49,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 27,
+          "deltaWr": 4.46
+        },
+        {
+          "id": 96,
+          "deltaWr": 3.68
+        },
+        {
+          "id": 101,
+          "deltaWr": 3.42
+        },
+        {
+          "id": 93,
+          "deltaWr": 2.57
+        },
+        {
+          "id": 60,
+          "deltaWr": 2.56
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Julian",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 48.76,
+      "pickRate": 0.62,
+      "banRate": 0.56,
+      "strongIds": [
+        91,
+        64,
+        0
+      ],
+      "weakIds": [
+        118,
+        73
+      ],
+      "assistIds": [
+        55,
+        48,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 106,
+          "deltaWr": 2.39
+        },
+        {
+          "id": 81,
+          "deltaWr": 2.32
+        },
+        {
+          "id": 4,
+          "deltaWr": 2.16
+        },
+        {
+          "id": 59,
+          "deltaWr": 1.82
+        },
+        {
+          "id": 110,
+          "deltaWr": 1.77
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Kadita",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 51.47,
+      "pickRate": 0.93,
+      "banRate": 1.63,
+      "strongIds": [
+        36,
+        15,
+        0,
+        0
+      ],
+      "weakIds": [
+        13,
+        105,
+        0,
+        0
+      ],
+      "assistIds": [
+        93,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 5.35
+        },
+        {
+          "id": 32,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 121,
+          "deltaWr": 2.43
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.4
+        },
+        {
+          "id": 74,
+          "deltaWr": 2.05
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Kagura",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 51.82,
+      "pickRate": 0.61,
+      "banRate": 0.81,
+      "strongIds": [
+        18,
+        15
+      ],
+      "weakIds": [
+        118,
+        58
+      ],
+      "assistIds": [
+        93,
+        6
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 4.13
+        },
+        {
+          "id": 57,
+          "deltaWr": 2.3
+        },
+        {
+          "id": 60,
+          "deltaWr": 2.18
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.12
+        },
+        {
+          "id": 24,
+          "deltaWr": 1.99
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Kaja",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 52.23,
+      "pickRate": 0.68,
+      "banRate": 13.18,
+      "strongIds": [
+        18,
+        121,
+        38
+      ],
+      "weakIds": [
+        25,
+        30,
+        126
+      ],
+      "assistIds": [
+        46,
+        52,
+        121
+      ],
+      "synergyTop": [
+        {
+          "id": 57,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 9,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.59
+        },
+        {
+          "id": 44,
+          "deltaWr": 2.5
+        },
+        {
+          "id": 87,
+          "deltaWr": 2.1
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "name": "Kalea",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f3d4649e301c76daf20bd8811f3095c.png",
+      "roles": [
+        "Support",
+        "Fighter"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 50.32,
+      "pickRate": 0.52,
+      "banRate": 7.14,
+      "strongIds": [
+        18,
+        61
+      ],
+      "weakIds": [
+        48,
+        19
+      ],
+      "assistIds": [
+        15,
+        42,
+        13
+      ],
+      "synergyTop": [
+        {
+          "id": 17,
+          "deltaWr": 2.74
+        },
+        {
+          "id": 101,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.6
+        },
+        {
+          "id": 120,
+          "deltaWr": 2.09
+        },
+        {
+          "id": 20,
+          "deltaWr": 2.03
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Karina",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 48.56,
+      "pickRate": 0.92,
+      "banRate": 8.79,
+      "strongIds": [
+        18,
+        60,
+        0
+      ],
+      "weakIds": [
+        9,
+        78,
+        0
+      ],
+      "assistIds": [
+        6,
+        76,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 4.3
+        },
+        {
+          "id": 51,
+          "deltaWr": 3.12
+        },
+        {
+          "id": 71,
+          "deltaWr": 3.07
+        },
+        {
+          "id": 84,
+          "deltaWr": 3.03
+        },
+        {
+          "id": 77,
+          "deltaWr": 2.66
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Karrie",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.7,
+      "pickRate": 0.78,
+      "banRate": 1.03,
+      "strongIds": [
+        6,
+        117,
+        0,
+        0
+      ],
+      "weakIds": [
+        115,
+        18,
+        5,
+        0
+      ],
+      "assistIds": [
+        3,
+        109,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 4,
+          "deltaWr": 4.37
+        },
+        {
+          "id": 87,
+          "deltaWr": 3.71
+        },
+        {
+          "id": 81,
+          "deltaWr": 3.18
+        },
+        {
+          "id": 35,
+          "deltaWr": 3.08
+        },
+        {
+          "id": 117,
+          "deltaWr": 3.08
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Khaleed",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Roam",
+        "Exp Lane"
+      ],
+      "winRate": 51.09,
+      "pickRate": 0.11,
+      "banRate": 0.11,
+      "strongIds": [
+        33,
+        115,
+        0,
+        0
+      ],
+      "weakIds": [
+        83,
+        26,
+        0,
+        0
+      ],
+      "assistIds": [
+        39,
+        8,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 76,
+          "deltaWr": 3.45
+        },
+        {
+          "id": 66,
+          "deltaWr": 2.95
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.58
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.06
+        },
+        {
+          "id": 51,
+          "deltaWr": 1.94
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Khufra",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 56.63,
+      "pickRate": 0.46,
+      "banRate": 3.83,
+      "strongIds": [
+        118,
+        47,
+        0,
+        0
+      ],
+      "weakIds": [
+        117,
+        104,
+        0,
+        0
+      ],
+      "assistIds": [
+        15,
+        52,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 90,
+          "deltaWr": 2.9
+        },
+        {
+          "id": 102,
+          "deltaWr": 2.83
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.65
+        },
+        {
+          "id": 7,
+          "deltaWr": 2.55
+        },
+        {
+          "id": 80,
+          "deltaWr": 2.54
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Kimmy",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png",
+      "roles": [
+        "Marksman",
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane",
+        "Gold Lane"
+      ],
+      "winRate": 47.77,
+      "pickRate": 0.59,
+      "banRate": 0.34,
+      "strongIds": [
+        79,
+        91
+      ],
+      "weakIds": [
+        3,
+        47
+      ],
+      "assistIds": [
+        77,
+        29
+      ],
+      "synergyTop": [
+        {
+          "id": 113,
+          "deltaWr": 2.92
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.91
+        },
+        {
+          "id": 69,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 49,
+          "deltaWr": 2.62
+        },
+        {
+          "id": 93,
+          "deltaWr": 2.18
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Lancelot",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 46.79,
+      "pickRate": 0.9,
+      "banRate": 1.42,
+      "strongIds": [
+        91,
+        52,
+        0,
+        0
+      ],
+      "weakIds": [
+        74,
+        106,
+        0,
+        0
+      ],
+      "assistIds": [
+        93,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 93,
+          "deltaWr": 2.9
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.37
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.24
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.22
+        },
+        {
+          "id": 87,
+          "deltaWr": 2.09
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Lapu-Lapu",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 50.28,
+      "pickRate": 0.49,
+      "banRate": 0.41,
+      "strongIds": [
+        18,
+        15,
+        0,
+        0
+      ],
+      "weakIds": [
+        53,
+        31,
+        0,
+        0
+      ],
+      "assistIds": [
+        6,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 93,
+          "deltaWr": 2.84
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.67
+        },
+        {
+          "id": 60,
+          "deltaWr": 2.51
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 45,
+          "deltaWr": 2.08
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Layla",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 48.34,
+      "pickRate": 1.19,
+      "banRate": 0.9,
+      "strongIds": [
+        6,
+        70
+      ],
+      "weakIds": [
+        8,
+        84
+      ],
+      "assistIds": [
+        74,
+        70
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 2.93
+        },
+        {
+          "id": 125,
+          "deltaWr": 2.83
+        },
+        {
+          "id": 106,
+          "deltaWr": 2.71
+        },
+        {
+          "id": 76,
+          "deltaWr": 2.33
+        },
+        {
+          "id": 12,
+          "deltaWr": 2
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Leomord",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_554cdf13a7587fe08c5deed60132c61c.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 50.37,
+      "pickRate": 0.21,
+      "banRate": 0.38,
+      "strongIds": [
+        46,
+        52,
+        101,
+        91
+      ],
+      "weakIds": [
+        106,
+        10,
+        9,
+        5
+      ],
+      "assistIds": [
+        52,
+        38,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 15,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 88,
+          "deltaWr": 2.98
+        },
+        {
+          "id": 24,
+          "deltaWr": 2.56
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.5
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.09
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Lesley",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 48.68,
+      "pickRate": 2.18,
+      "banRate": 8.64,
+      "strongIds": [
+        41,
+        117,
+        0,
+        0
+      ],
+      "weakIds": [
+        84,
+        47,
+        0,
+        0
+      ],
+      "assistIds": [
+        19,
+        87,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 65,
+          "deltaWr": 3.31
+        },
+        {
+          "id": 41,
+          "deltaWr": 3.11
+        },
+        {
+          "id": 12,
+          "deltaWr": 2.97
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.73
+        },
+        {
+          "id": 70,
+          "deltaWr": 2.58
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Ling",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 53.85,
+      "pickRate": 0.71,
+      "banRate": 0.73,
+      "strongIds": [
+        18,
+        60,
+        0,
+        0
+      ],
+      "weakIds": [
+        15,
+        54,
+        0,
+        0
+      ],
+      "assistIds": [
+        55,
+        78,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 69,
+          "deltaWr": 3.64
+        },
+        {
+          "id": 28,
+          "deltaWr": 3.45
+        },
+        {
+          "id": 83,
+          "deltaWr": 3.44
+        },
+        {
+          "id": 104,
+          "deltaWr": 3.35
+        },
+        {
+          "id": 93,
+          "deltaWr": 3.13
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Lolita",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 55.44,
+      "pickRate": 0.07,
+      "banRate": 0.16,
+      "strongIds": [
+        71,
+        33
+      ],
+      "weakIds": [
+        84,
+        103
+      ],
+      "assistIds": [
+        60,
+        18
+      ],
+      "synergyTop": [
+        {
+          "id": 33,
+          "deltaWr": 9.89
+        },
+        {
+          "id": 111,
+          "deltaWr": 6.57
+        },
+        {
+          "id": 11,
+          "deltaWr": 6.54
+        },
+        {
+          "id": 61,
+          "deltaWr": 5.23
+        },
+        {
+          "id": 54,
+          "deltaWr": 4.86
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "name": "Lukas",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63040edd0cf15b815fcbbb8b2d08d7f7.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 52.34,
+      "pickRate": 0.79,
+      "banRate": 14.44,
+      "strongIds": [
+        60,
+        121
+      ],
+      "weakIds": [
+        17,
+        57,
+        116
+      ],
+      "assistIds": [
+        93,
+        6,
+        41
+      ],
+      "synergyTop": [
+        {
+          "id": 84,
+          "deltaWr": 2.69
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.66
+        },
+        {
+          "id": 24,
+          "deltaWr": 2.17
+        },
+        {
+          "id": 89,
+          "deltaWr": 1.87
+        },
+        {
+          "id": 51,
+          "deltaWr": 1.86
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Lunox",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e162688afdcaf3f6498af30badfe31c5.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 51.87,
+      "pickRate": 0.67,
+      "banRate": 1.61,
+      "strongIds": [
+        101,
+        86,
+        0,
+        0
+      ],
+      "weakIds": [
+        122,
+        84,
+        0,
+        0
+      ],
+      "assistIds": [
+        10,
+        19,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 89,
+          "deltaWr": 3.89
+        },
+        {
+          "id": 81,
+          "deltaWr": 3.73
+        },
+        {
+          "id": 104,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 62,
+          "deltaWr": 2.96
+        },
+        {
+          "id": 4,
+          "deltaWr": 2.71
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Luo Yi",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 47.54,
+      "pickRate": 0.12,
+      "banRate": 0.05,
+      "strongIds": [
+        15,
+        23,
+        0,
+        0
+      ],
+      "weakIds": [
+        59,
+        117,
+        0,
+        0
+      ],
+      "assistIds": [
+        109,
+        8,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 3.98
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.85
+        },
+        {
+          "id": 106,
+          "deltaWr": 2.84
+        },
+        {
+          "id": 7,
+          "deltaWr": 2.71
+        },
+        {
+          "id": 111,
+          "deltaWr": 2.63
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Lylia",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_706573f138055c3df3df94948b4f26bd.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 48.74,
+      "pickRate": 0.48,
+      "banRate": 0.29,
+      "strongIds": [
+        92,
+        49,
+        0,
+        0
+      ],
+      "weakIds": [
+        122,
+        84,
+        0,
+        0
+      ],
+      "assistIds": [
+        19,
+        10,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 99,
+          "deltaWr": 2.5
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.04
+        },
+        {
+          "id": 60,
+          "deltaWr": 2.02
+        },
+        {
+          "id": 32,
+          "deltaWr": 1.94
+        },
+        {
+          "id": 48,
+          "deltaWr": 1.78
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "name": "Marcel",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df7603c292198bf4aa7b551d401ea5c1.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 56.19,
+      "pickRate": 0.27,
+      "banRate": 40.54,
+      "strongIds": [
+        18,
+        38
+      ],
+      "weakIds": [
+        84,
+        83
+      ],
+      "assistIds": [
+        60,
+        121
+      ],
+      "synergyTop": [
+        {
+          "id": 93,
+          "deltaWr": 5.74
+        },
+        {
+          "id": 27,
+          "deltaWr": 3.94
+        },
+        {
+          "id": 76,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 2,
+          "deltaWr": 2.98
+        },
+        {
+          "id": 70,
+          "deltaWr": 2.87
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Martis",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 46.88,
+      "pickRate": 0.64,
+      "banRate": 0.41,
+      "strongIds": [
+        18,
+        46,
+        0,
+        0
+      ],
+      "weakIds": [
+        72,
+        117,
+        0,
+        0
+      ],
+      "assistIds": [
+        28,
+        98,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 101,
+          "deltaWr": 4.62
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 78,
+          "deltaWr": 2.41
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 20,
+          "deltaWr": 1.78
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Masha",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 54.23,
+      "pickRate": 0.2,
+      "banRate": 5.47,
+      "strongIds": [
+        15,
+        75,
+        0,
+        0
+      ],
+      "weakIds": [
+        17,
+        65,
+        0,
+        0
+      ],
+      "assistIds": [
+        93,
+        19,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 123,
+          "deltaWr": 4.12
+        },
+        {
+          "id": 15,
+          "deltaWr": 2.72
+        },
+        {
+          "id": 52,
+          "deltaWr": 2.69
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.69
+        },
+        {
+          "id": 32,
+          "deltaWr": 2.67
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Mathilda",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png",
+      "roles": [
+        "Support",
+        "Assassin"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 47.52,
+      "pickRate": 0.2,
+      "banRate": 0.74,
+      "strongIds": [
+        23,
+        66,
+        0,
+        0
+      ],
+      "weakIds": [
+        10,
+        74,
+        0,
+        0
+      ],
+      "assistIds": [
+        3,
+        15,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 4.75
+        },
+        {
+          "id": 83,
+          "deltaWr": 3.93
+        },
+        {
+          "id": 97,
+          "deltaWr": 3.79
+        },
+        {
+          "id": 28,
+          "deltaWr": 3.33
+        },
+        {
+          "id": 57,
+          "deltaWr": 3.08
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Melissa",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 53.34,
+      "pickRate": 0.54,
+      "banRate": 0.81,
+      "strongIds": [
+        27,
+        16,
+        0
+      ],
+      "weakIds": [
+        115,
+        5,
+        0
+      ],
+      "assistIds": [
+        6,
+        19,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 4.52
+        },
+        {
+          "id": 84,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 124,
+          "deltaWr": 3.16
+        },
+        {
+          "id": 7,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 131,
+          "deltaWr": 2.33
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Minotaur",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png",
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 55.14,
+      "pickRate": 0.87,
+      "banRate": 7.16,
+      "strongIds": [
+        103,
+        116
+      ],
+      "weakIds": [
+        18,
+        53
+      ],
+      "assistIds": [
+        79,
+        114
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 4
+        },
+        {
+          "id": 33,
+          "deltaWr": 2.76
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.21
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.09
+        },
+        {
+          "id": 102,
+          "deltaWr": 1.96
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Minsitthar",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 53.63,
+      "pickRate": 0.65,
+      "banRate": 3.24,
+      "strongIds": [
+        97,
+        120,
+        0,
+        0
+      ],
+      "weakIds": [
+        16,
+        108,
+        0,
+        0
+      ],
+      "assistIds": [
+        114,
+        60,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 106,
+          "deltaWr": 4.38
+        },
+        {
+          "id": 110,
+          "deltaWr": 3.62
+        },
+        {
+          "id": 22,
+          "deltaWr": 3.57
+        },
+        {
+          "id": 73,
+          "deltaWr": 3.27
+        },
+        {
+          "id": 127,
+          "deltaWr": 3.01
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Miya",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 48.52,
+      "pickRate": 2.09,
+      "banRate": 2.35,
+      "strongIds": [
+        3,
+        15,
+        27
+      ],
+      "weakIds": [
+        52,
+        101,
+        0
+      ],
+      "assistIds": [
+        6,
+        70,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 3,
+          "deltaWr": 2.92
+        },
+        {
+          "id": 48,
+          "deltaWr": 1.94
+        },
+        {
+          "id": 128,
+          "deltaWr": 1.88
+        },
+        {
+          "id": 43,
+          "deltaWr": 1.85
+        },
+        {
+          "id": 31,
+          "deltaWr": 1.84
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Moskov",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.55,
+      "pickRate": 0.83,
+      "banRate": 0.23,
+      "strongIds": [
+        72,
+        2,
+        0,
+        0
+      ],
+      "weakIds": [
+        47,
+        24,
+        0,
+        0
+      ],
+      "assistIds": [
+        117,
+        41,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 4.8
+        },
+        {
+          "id": 118,
+          "deltaWr": 3.73
+        },
+        {
+          "id": 17,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.89
+        },
+        {
+          "id": 69,
+          "deltaWr": 2.06
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Nana",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 46.47,
+      "pickRate": 1.39,
+      "banRate": 2.22,
+      "strongIds": [
+        15,
+        75,
+        0
+      ],
+      "weakIds": [
+        16,
+        24,
+        0
+      ],
+      "assistIds": [
+        14,
+        10,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 46,
+          "deltaWr": 2.66
+        },
+        {
+          "id": 22,
+          "deltaWr": 2.27
+        },
+        {
+          "id": 20,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 3,
+          "deltaWr": 2.05
+        },
+        {
+          "id": 85,
+          "deltaWr": 1.71
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Natalia",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle",
+        "Roam"
+      ],
+      "winRate": 51.11,
+      "pickRate": 0.33,
+      "banRate": 1.93,
+      "strongIds": [
+        119,
+        43
+      ],
+      "weakIds": [
+        74,
+        62
+      ],
+      "assistIds": [
+        30,
+        38
+      ],
+      "synergyTop": [
+        {
+          "id": 69,
+          "deltaWr": 6.1
+        },
+        {
+          "id": 84,
+          "deltaWr": 4.95
+        },
+        {
+          "id": 74,
+          "deltaWr": 4.03
+        },
+        {
+          "id": 115,
+          "deltaWr": 3.83
+        },
+        {
+          "id": 122,
+          "deltaWr": 3.38
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Natan",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 53.04,
+      "pickRate": 0.61,
+      "banRate": 0.48,
+      "strongIds": [
+        6,
+        41,
+        0
+      ],
+      "weakIds": [
+        3,
+        15,
+        0
+      ],
+      "assistIds": [
+        32,
+        28,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 27,
+          "deltaWr": 5.5
+        },
+        {
+          "id": 104,
+          "deltaWr": 3.99
+        },
+        {
+          "id": 81,
+          "deltaWr": 3.48
+        },
+        {
+          "id": 50,
+          "deltaWr": 3.42
+        },
+        {
+          "id": 35,
+          "deltaWr": 2.68
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Nolan",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 46.83,
+      "pickRate": 1.36,
+      "banRate": 25.63,
+      "strongIds": [
+        60,
+        15,
+        0
+      ],
+      "weakIds": [
+        72,
+        117
+      ],
+      "assistIds": [
+        6,
+        41,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 3.52
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.11
+        },
+        {
+          "id": 57,
+          "deltaWr": 1.91
+        },
+        {
+          "id": 71,
+          "deltaWr": 1.73
+        },
+        {
+          "id": 11,
+          "deltaWr": 1.7
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Novaria",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_57eeea6d5bd8d21229de8df79751db9f.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 49.53,
+      "pickRate": 1.2,
+      "banRate": 2.19,
+      "strongIds": [
+        15,
+        46,
+        0
+      ],
+      "weakIds": [
+        3,
+        21
+      ],
+      "assistIds": [
+        105,
+        18,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 2.27
+        },
+        {
+          "id": 2,
+          "deltaWr": 1.92
+        },
+        {
+          "id": 60,
+          "deltaWr": 1.84
+        },
+        {
+          "id": 57,
+          "deltaWr": 1.75
+        },
+        {
+          "id": 106,
+          "deltaWr": 1.66
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "name": "Obsidia",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c3daef5625bfade5c4cb8a219845dd3.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 51,
+      "pickRate": 1.84,
+      "banRate": 39.73,
+      "strongIds": [
+        21,
+        22,
+        47
+      ],
+      "weakIds": [
+        12,
+        18
+      ],
+      "assistIds": [
+        55,
+        34
+      ],
+      "synergyTop": [
+        {
+          "id": 51,
+          "deltaWr": 3.06
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.85
+        },
+        {
+          "id": 97,
+          "deltaWr": 2.32
+        },
+        {
+          "id": 64,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 61,
+          "deltaWr": 1.75
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Odette",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 48.97,
+      "pickRate": 0.52,
+      "banRate": 0.19,
+      "strongIds": [
+        18,
+        43,
+        0,
+        0
+      ],
+      "weakIds": [
+        19,
+        111,
+        0,
+        0
+      ],
+      "assistIds": [
+        32,
+        54,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 62,
+          "deltaWr": 4.53
+        },
+        {
+          "id": 102,
+          "deltaWr": 2.55
+        },
+        {
+          "id": 14,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.34
+        },
+        {
+          "id": 12,
+          "deltaWr": 2.2
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Paquito",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 50.65,
+      "pickRate": 1.03,
+      "banRate": 4.83,
+      "strongIds": [
+        23,
+        18,
+        0,
+        0
+      ],
+      "weakIds": [
+        10,
+        62,
+        0,
+        0
+      ],
+      "assistIds": [
+        55,
+        14,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 3.79
+        },
+        {
+          "id": 83,
+          "deltaWr": 3.01
+        },
+        {
+          "id": 8,
+          "deltaWr": 2.22
+        },
+        {
+          "id": 51,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 107,
+          "deltaWr": 1.91
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Pharsa",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 46.82,
+      "pickRate": 0.26,
+      "banRate": 0.12,
+      "strongIds": [
+        18,
+        60,
+        115,
+        0
+      ],
+      "weakIds": [
+        10,
+        16,
+        74,
+        0
+      ],
+      "assistIds": [
+        93,
+        10,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 107,
+          "deltaWr": 1.46
+        },
+        {
+          "id": 57,
+          "deltaWr": 1.38
+        },
+        {
+          "id": 25,
+          "deltaWr": 1.36
+        },
+        {
+          "id": 117,
+          "deltaWr": 1.24
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Phoveus",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 50.25,
+      "pickRate": 0.32,
+      "banRate": 1.04,
+      "strongIds": [
+        89,
+        120,
+        26
+      ],
+      "weakIds": [
+        36,
+        57,
+        38
+      ],
+      "assistIds": [
+        41,
+        19,
+        6
+      ],
+      "synergyTop": [
+        {
+          "id": 89,
+          "deltaWr": 7.39
+        },
+        {
+          "id": 73,
+          "deltaWr": 5.09
+        },
+        {
+          "id": 22,
+          "deltaWr": 3.82
+        },
+        {
+          "id": 97,
+          "deltaWr": 3.54
+        },
+        {
+          "id": 127,
+          "deltaWr": 3.4
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Popol and Kupa",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Jungle",
+        "Gold Lane"
+      ],
+      "winRate": 55.24,
+      "pickRate": 0.42,
+      "banRate": 0.44,
+      "strongIds": [
+        100,
+        23,
+        101,
+        0
+      ],
+      "weakIds": [
+        56,
+        8,
+        133,
+        0
+      ],
+      "assistIds": [
+        132,
+        6,
+        93
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 4.35
+        },
+        {
+          "id": 87,
+          "deltaWr": 3.74
+        },
+        {
+          "id": 54,
+          "deltaWr": 2.76
+        },
+        {
+          "id": 42,
+          "deltaWr": 2.49
+        },
+        {
+          "id": 40,
+          "deltaWr": 2.49
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Rafaela",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
+      "roles": [
+        "Support"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 55.69,
+      "pickRate": 0.62,
+      "banRate": 4.44,
+      "strongIds": [
+        88,
+        99
+      ],
+      "weakIds": [
+        84,
+        21
+      ],
+      "assistIds": [
+        22,
+        37
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 4.17
+        },
+        {
+          "id": 57,
+          "deltaWr": 3.67
+        },
+        {
+          "id": 83,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 28,
+          "deltaWr": 2.35
+        },
+        {
+          "id": 132,
+          "deltaWr": 2.28
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Roger",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png",
+      "roles": [
+        "Fighter",
+        "Marksman"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 50.27,
+      "pickRate": 0.21,
+      "banRate": 0.06,
+      "strongIds": [
+        60,
+        46,
+        0,
+        0
+      ],
+      "weakIds": [
+        74,
+        78,
+        0,
+        0
+      ],
+      "assistIds": [
+        52,
+        38,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 124,
+          "deltaWr": 3
+        },
+        {
+          "id": 116,
+          "deltaWr": 2.23
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.16
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.09
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.02
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Ruby",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 50.74,
+      "pickRate": 0.41,
+      "banRate": 0.44,
+      "strongIds": [
+        64,
+        80,
+        0,
+        0
+      ],
+      "weakIds": [
+        89,
+        43,
+        0,
+        0
+      ],
+      "assistIds": [
+        52,
+        75,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 4.69
+        },
+        {
+          "id": 27,
+          "deltaWr": 3.3
+        },
+        {
+          "id": 8,
+          "deltaWr": 2.87
+        },
+        {
+          "id": 76,
+          "deltaWr": 2.63
+        },
+        {
+          "id": 71,
+          "deltaWr": 2.04
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Saber",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+      "roles": [
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle",
+        "Roam"
+      ],
+      "winRate": 50.31,
+      "pickRate": 1.27,
+      "banRate": 32.79,
+      "strongIds": [
+        18,
+        15,
+        0
+      ],
+      "weakIds": [
+        34,
+        76,
+        0
+      ],
+      "assistIds": [
+        75,
+        33,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 84,
+          "deltaWr": 4.13
+        },
+        {
+          "id": 24,
+          "deltaWr": 3.53
+        },
+        {
+          "id": 133,
+          "deltaWr": 2.98
+        },
+        {
+          "id": 73,
+          "deltaWr": 2.87
+        },
+        {
+          "id": 21,
+          "deltaWr": 2.84
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Selena",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png",
+      "roles": [
+        "Assassin",
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 50.33,
+      "pickRate": 1.04,
+      "banRate": 1.8,
+      "strongIds": [
+        23,
+        18,
+        0,
+        0
+      ],
+      "weakIds": [
+        60,
+        89,
+        0,
+        0
+      ],
+      "assistIds": [
+        115,
+        105,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 105,
+          "deltaWr": 2.08
+        },
+        {
+          "id": 97,
+          "deltaWr": 2.04
+        },
+        {
+          "id": 83,
+          "deltaWr": 1.97
+        },
+        {
+          "id": 51,
+          "deltaWr": 1.71
+        },
+        {
+          "id": 24,
+          "deltaWr": 1.46
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Silvanna",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 52.39,
+      "pickRate": 0.9,
+      "banRate": 1.47,
+      "strongIds": [
+        18,
+        57,
+        0,
+        0
+      ],
+      "weakIds": [
+        58,
+        0,
+        0,
+        0
+      ],
+      "assistIds": [
+        93,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 109,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 55,
+          "deltaWr": 2.3
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.26
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.16
+        },
+        {
+          "id": 123,
+          "deltaWr": 2.01
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "name": "Sora",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 49.75,
+      "pickRate": 0.74,
+      "banRate": 4.43,
+      "strongIds": [
+        18,
+        1,
+        60
+      ],
+      "weakIds": [
+        57,
+        17,
+        120
+      ],
+      "assistIds": [
+        41,
+        6,
+        19
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 3.94
+        },
+        {
+          "id": 14,
+          "deltaWr": 2.41
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.41
+        },
+        {
+          "id": 8,
+          "deltaWr": 2.35
+        },
+        {
+          "id": 94,
+          "deltaWr": 2.25
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Sun",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 51.92,
+      "pickRate": 1.56,
+      "banRate": 43.72,
+      "strongIds": [
+        10,
+        41,
+        0,
+        0
+      ],
+      "weakIds": [
+        29,
+        0,
+        0,
+        0
+      ],
+      "assistIds": [
+        70,
+        6,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 18,
+          "deltaWr": 3.49
+        },
+        {
+          "id": 54,
+          "deltaWr": 3.39
+        },
+        {
+          "id": 3,
+          "deltaWr": 3.29
+        },
+        {
+          "id": 40,
+          "deltaWr": 2.91
+        },
+        {
+          "id": 42,
+          "deltaWr": 2.88
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "name": "Suyou",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 51.2,
+      "pickRate": 1.48,
+      "banRate": 3.46,
+      "strongIds": [
+        121,
+        115
+      ],
+      "weakIds": [
+        114,
+        77
+      ],
+      "assistIds": [
+        14,
+        6
+      ],
+      "synergyTop": [
+        {
+          "id": 24,
+          "deltaWr": 2.57
+        },
+        {
+          "id": 27,
+          "deltaWr": 2.48
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.2
+        },
+        {
+          "id": 96,
+          "deltaWr": 1.67
+        },
+        {
+          "id": 97,
+          "deltaWr": 1.55
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Terizla",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 50.83,
+      "pickRate": 0.37,
+      "banRate": 0.2,
+      "strongIds": [
+        16,
+        27,
+        0,
+        0
+      ],
+      "weakIds": [
+        120,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        41,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 45,
+          "deltaWr": 2.54
+        },
+        {
+          "id": 106,
+          "deltaWr": 2.35
+        },
+        {
+          "id": 74,
+          "deltaWr": 1.95
+        },
+        {
+          "id": 78,
+          "deltaWr": 1.81
+        },
+        {
+          "id": 29,
+          "deltaWr": 1.7
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Thamuz",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane",
+        "Jungle"
+      ],
+      "winRate": 47.87,
+      "pickRate": 0.89,
+      "banRate": 1.7,
+      "strongIds": [
+        16,
+        27,
+        0,
+        0
+      ],
+      "weakIds": [
+        40,
+        43,
+        0,
+        0
+      ],
+      "assistIds": [
+        55,
+        14,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 7,
+          "deltaWr": 2.6
+        },
+        {
+          "id": 3,
+          "deltaWr": 1.89
+        },
+        {
+          "id": 48,
+          "deltaWr": 1.84
+        },
+        {
+          "id": 88,
+          "deltaWr": 1.71
+        },
+        {
+          "id": 4,
+          "deltaWr": 1.69
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Tigreal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Roam"
+      ],
+      "winRate": 44.58,
+      "pickRate": 2.02,
+      "banRate": 5.7,
+      "strongIds": [
+        16,
+        22,
+        0
+      ],
+      "weakIds": [
+        61,
+        50,
+        0
+      ],
+      "assistIds": [
+        38,
+        46,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 2.72
+        },
+        {
+          "id": 10,
+          "deltaWr": 2.48
+        },
+        {
+          "id": 7,
+          "deltaWr": 2.32
+        },
+        {
+          "id": 16,
+          "deltaWr": 2.28
+        },
+        {
+          "id": 46,
+          "deltaWr": 1.81
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Uranus",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+      "roles": [
+        "Tank"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 51.15,
+      "pickRate": 0.47,
+      "banRate": 0.69,
+      "strongIds": [
+        6,
+        10,
+        0,
+        0
+      ],
+      "weakIds": [
+        18,
+        53,
+        0,
+        0
+      ],
+      "assistIds": [
+        105,
+        60,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 99,
+          "deltaWr": 3.22
+        },
+        {
+          "id": 41,
+          "deltaWr": 2.9
+        },
+        {
+          "id": 79,
+          "deltaWr": 2.66
+        },
+        {
+          "id": 113,
+          "deltaWr": 2.29
+        },
+        {
+          "id": 88,
+          "deltaWr": 2.23
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Vale",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 49.82,
+      "pickRate": 0.45,
+      "banRate": 0.14,
+      "strongIds": [
+        82,
+        35,
+        0,
+        0
+      ],
+      "weakIds": [
+        21,
+        84,
+        0,
+        0
+      ],
+      "assistIds": [
+        20,
+        70,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 46,
+          "deltaWr": 2.82
+        },
+        {
+          "id": 101,
+          "deltaWr": 2.37
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.13
+        },
+        {
+          "id": 34,
+          "deltaWr": 2.1
+        },
+        {
+          "id": 96,
+          "deltaWr": 1.97
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Valentina",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24837021ec9d7aaf41b13fa55b6d13c9.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 44.31,
+      "pickRate": 0.16,
+      "banRate": 0.1,
+      "strongIds": [
+        60,
+        76,
+        0
+      ],
+      "weakIds": [
+        21,
+        24,
+        69
+      ],
+      "assistIds": [
+        92,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 92,
+          "deltaWr": 4.52
+        },
+        {
+          "id": 93,
+          "deltaWr": 3.7
+        },
+        {
+          "id": 97,
+          "deltaWr": 2.7
+        },
+        {
+          "id": 9,
+          "deltaWr": 2.67
+        },
+        {
+          "id": 84,
+          "deltaWr": 2.36
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Valir",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 53.5,
+      "pickRate": 1.22,
+      "banRate": 4.98,
+      "strongIds": [
+        2,
+        117,
+        0,
+        0
+      ],
+      "weakIds": [
+        47,
+        17,
+        0,
+        0
+      ],
+      "assistIds": [
+        98,
+        95,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 117,
+          "deltaWr": 5.47
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.98
+        },
+        {
+          "id": 2,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 67,
+          "deltaWr": 3.22
+        },
+        {
+          "id": 87,
+          "deltaWr": 2.94
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Vexana",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 48.75,
+      "pickRate": 1.22,
+      "banRate": 0.64,
+      "strongIds": [
+        18,
+        43,
+        115,
+        0
+      ],
+      "weakIds": [
+        3,
+        109,
+        8,
+        0
+      ],
+      "assistIds": [
+        93,
+        105,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 3.24
+        },
+        {
+          "id": 46,
+          "deltaWr": 2.01
+        },
+        {
+          "id": 22,
+          "deltaWr": 1.78
+        },
+        {
+          "id": 50,
+          "deltaWr": 1.69
+        },
+        {
+          "id": 124,
+          "deltaWr": 1.48
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Wanwan",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png",
+      "roles": [
+        "Marksman"
+      ],
+      "lanes": [
+        "Gold Lane"
+      ],
+      "winRate": 50.3,
+      "pickRate": 0.28,
+      "banRate": 0.47,
+      "strongIds": [
+        117,
+        96,
+        0,
+        0
+      ],
+      "weakIds": [
+        47,
+        23,
+        0,
+        0
+      ],
+      "assistIds": [
+        10,
+        70,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 113,
+          "deltaWr": 4.92
+        },
+        {
+          "id": 93,
+          "deltaWr": 3.6
+        },
+        {
+          "id": 121,
+          "deltaWr": 3.42
+        },
+        {
+          "id": 28,
+          "deltaWr": 3.4
+        },
+        {
+          "id": 66,
+          "deltaWr": 3.04
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "X.Borg",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 50.33,
+      "pickRate": 0.51,
+      "banRate": 1.29,
+      "strongIds": [
+        82,
+        108,
+        0,
+        0
+      ],
+      "weakIds": [
+        58,
+        85,
+        0,
+        0
+      ],
+      "assistIds": [
+        8,
+        58,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 99,
+          "deltaWr": 6.11
+        },
+        {
+          "id": 87,
+          "deltaWr": 5.92
+        },
+        {
+          "id": 82,
+          "deltaWr": 5.19
+        },
+        {
+          "id": 2,
+          "deltaWr": 4.15
+        },
+        {
+          "id": 58,
+          "deltaWr": 3.83
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Xavier",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 52.38,
+      "pickRate": 2.04,
+      "banRate": 3.48,
+      "strongIds": [
+        60,
+        76,
+        0
+      ],
+      "weakIds": [
+        97,
+        21,
+        24
+      ],
+      "assistIds": [
+        92,
+        93,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 70,
+          "deltaWr": 2.83
+        },
+        {
+          "id": 59,
+          "deltaWr": 2.46
+        },
+        {
+          "id": 82,
+          "deltaWr": 2.29
+        },
+        {
+          "id": 93,
+          "deltaWr": 2.07
+        },
+        {
+          "id": 99,
+          "deltaWr": 2.05
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Yi Sun-shin",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_961378be3f498d42c25b3defd1635ad1.png",
+      "roles": [
+        "Assassin",
+        "Marksman"
+      ],
+      "lanes": [
+        "Jungle"
+      ],
+      "winRate": 50.66,
+      "pickRate": 1.15,
+      "banRate": 2.01,
+      "strongIds": [
+        59,
+        82,
+        0,
+        0
+      ],
+      "weakIds": [
+        10,
+        62,
+        0,
+        0
+      ],
+      "assistIds": [
+        28,
+        98,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 72,
+          "deltaWr": 2.06
+        },
+        {
+          "id": 78,
+          "deltaWr": 1.73
+        },
+        {
+          "id": 5,
+          "deltaWr": 1.67
+        },
+        {
+          "id": 114,
+          "deltaWr": 1.58
+        },
+        {
+          "id": 89,
+          "deltaWr": 1.56
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Yin",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Jungle",
+        "Exp Lane"
+      ],
+      "winRate": 48.43,
+      "pickRate": 0.73,
+      "banRate": 1.81,
+      "strongIds": [
+        18,
+        91,
+        0
+      ],
+      "weakIds": [
+        117,
+        77,
+        0
+      ],
+      "assistIds": [
+        102,
+        14,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 34,
+          "deltaWr": 3.19
+        },
+        {
+          "id": 74,
+          "deltaWr": 3.14
+        },
+        {
+          "id": 124,
+          "deltaWr": 2.79
+        },
+        {
+          "id": 48,
+          "deltaWr": 2.49
+        },
+        {
+          "id": 112,
+          "deltaWr": 2.37
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Yu Zhong",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png",
+      "roles": [
+        "Fighter"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 49.41,
+      "pickRate": 0.68,
+      "banRate": 0.94,
+      "strongIds": [
+        108,
+        16,
+        0,
+        0
+      ],
+      "weakIds": [
+        53,
+        40,
+        0,
+        0
+      ],
+      "assistIds": [
+        38,
+        115,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 104,
+          "deltaWr": 3.05
+        },
+        {
+          "id": 90,
+          "deltaWr": 2.26
+        },
+        {
+          "id": 74,
+          "deltaWr": 2.17
+        },
+        {
+          "id": 70,
+          "deltaWr": 1.63
+        },
+        {
+          "id": 29,
+          "deltaWr": 1.61
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Yve",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 52.4,
+      "pickRate": 0.04,
+      "banRate": 0.04,
+      "strongIds": [
+        117,
+        99,
+        108
+      ],
+      "weakIds": [
+        113,
+        3,
+        8
+      ],
+      "assistIds": [
+        19,
+        41,
+        93
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 9.14
+        },
+        {
+          "id": 83,
+          "deltaWr": 4.28
+        },
+        {
+          "id": 99,
+          "deltaWr": 4.21
+        },
+        {
+          "id": 4,
+          "deltaWr": 3.9
+        },
+        {
+          "id": 57,
+          "deltaWr": 3.63
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Zetian",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8d965f05f84621a51f799aeb8fb5f4c4.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 50.9,
+      "pickRate": 1.42,
+      "banRate": 2.6,
+      "strongIds": [
+        2,
+        16
+      ],
+      "weakIds": [
+        110
+      ],
+      "assistIds": [
+        112,
+        14
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 3.89
+        },
+        {
+          "id": 6,
+          "deltaWr": 2.72
+        },
+        {
+          "id": 24,
+          "deltaWr": 2.44
+        },
+        {
+          "id": 51,
+          "deltaWr": 1.82
+        },
+        {
+          "id": 16,
+          "deltaWr": 1.72
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Zhask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d8f170087cb2d5b71bb22a0a4664a927.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 51.97,
+      "pickRate": 0.31,
+      "banRate": 0.29,
+      "strongIds": [
+        64,
+        103,
+        0,
+        0
+      ],
+      "weakIds": [
+        52,
+        91,
+        0,
+        0
+      ],
+      "assistIds": [
+        70,
+        20,
+        0
+      ],
+      "synergyTop": [
+        {
+          "id": 48,
+          "deltaWr": 4.95
+        },
+        {
+          "id": 62,
+          "deltaWr": 2.76
+        },
+        {
+          "id": 89,
+          "deltaWr": 2.26
+        },
+        {
+          "id": 120,
+          "deltaWr": 2.19
+        },
+        {
+          "id": 21,
+          "deltaWr": 2.08
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "name": "Zhuxin",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png",
+      "roles": [
+        "Mage"
+      ],
+      "lanes": [
+        "Mid Lane"
+      ],
+      "winRate": 50.25,
+      "pickRate": 0.14,
+      "banRate": 0.22,
+      "strongIds": [
+        33,
+        94
+      ],
+      "weakIds": [
+        3,
+        17
+      ],
+      "assistIds": [
+        123,
+        71,
+        70
+      ],
+      "synergyTop": [
+        {
+          "id": 20,
+          "deltaWr": 6.36
+        },
+        {
+          "id": 67,
+          "deltaWr": 4.47
+        },
+        {
+          "id": 78,
+          "deltaWr": 4.22
+        },
+        {
+          "id": 24,
+          "deltaWr": 3.66
+        },
+        {
+          "id": 35,
+          "deltaWr": 2.81
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Zilong",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ],
+      "lanes": [
+        "Exp Lane"
+      ],
+      "winRate": 47.5,
+      "pickRate": 1.59,
+      "banRate": 1.42,
+      "strongIds": [
+        18,
+        86
+      ],
+      "weakIds": [
+        10,
+        5
+      ],
+      "assistIds": [
+        52,
+        60
+      ],
+      "synergyTop": [
+        {
+          "id": 101,
+          "deltaWr": 3.8
+        },
+        {
+          "id": 83,
+          "deltaWr": 3.32
+        },
+        {
+          "id": 48,
+          "deltaWr": 3.2
+        },
+        {
+          "id": 17,
+          "deltaWr": 2.88
+        },
+        {
+          "id": 123,
+          "deltaWr": 2.59
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": 1113,
+      "name": "Allow Throw",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_eda1c999c32df52d41a9834aacb4b179.png"
+    },
+    {
+      "id": 3203,
+      "name": "Antique Cuirass",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f20c5fef57268ccb59a1b818c0b0c769.png"
+    },
+    {
+      "id": 2304,
+      "name": "Arcane Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1a0d5709c23c25849cca889cb1303ecb.png"
+    },
+    {
+      "id": 3541,
+      "name": "Arcane Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a919d86c99ea71196b793c1085149a04.png"
+    },
+    {
+      "id": 3544,
+      "name": "Arcane Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f3f0e21fd8ac1f377bfe97feccbed1e4.png"
+    },
+    {
+      "id": 3542,
+      "name": "Arcane Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0fe846a160be710de8f0e40c671282f9.png"
+    },
+    {
+      "id": 3543,
+      "name": "Arcane Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_acbb2af65175fee5bd976cc33fc9b66d.png"
+    },
+    {
+      "id": 2201,
+      "name": "Ares Belt",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a9143e82dd8f9a7509ecff36db789379.png"
+    },
+    {
+      "id": 3205,
+      "name": "Athena's Shield",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d9bb48a8df64ae5065d370adca6a5153.png"
+    },
+    {
+      "id": 3503,
+      "name": "Awe Mask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_bbe5ba2615428a0583f599590eac0585.png"
+    },
+    {
+      "id": 2103,
+      "name": "Azure Blade",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_87ddbdea5307ba208cbc192a6c925bde.png"
+    },
+    {
+      "id": 3402,
+      "name": "Beast Killer",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ceb170b9ede518f7d69f6e75b7b4b4c0.png"
+    },
+    {
+      "id": 3443,
+      "name": "Behemoth Hunter's Arcane Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f40e68e0be7b6974b0a22420593c772b.png"
+    },
+    {
+      "id": 3473,
+      "name": "Behemoth Hunter's Demon Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6e870d0a4d0f812769dff12c4497d5af.png"
+    },
+    {
+      "id": 3433,
+      "name": "Behemoth Hunter's Magic Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d926c964f405492714ccda797fadd60d.png"
+    },
+    {
+      "id": 3463,
+      "name": "Behemoth Hunter's Rapid Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_23b6ceffdc8a02ed0998cc0e52666ea0.png"
+    },
+    {
+      "id": 1413,
+      "name": "Behemoth Hunter's Speed Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_016fbefe0601183824f685076b0bd1e3.png"
+    },
+    {
+      "id": 3453,
+      "name": "Behemoth Hunter's Swift Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_208d8c02873183ca14beead6604bf5be.png"
+    },
+    {
+      "id": 3423,
+      "name": "Behemoth Hunter's Tough Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5f5abee7b3c7983a5843378389067019.png"
+    },
+    {
+      "id": 3413,
+      "name": "Behemoth Hunter's Warrior Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_aa0de6a79954df1b047bb65ad9f84c3e.png"
+    },
+    {
+      "id": 3003,
+      "name": "Berserker's Fury",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_020f531307fa505083b791e6f3093eb4.png"
+    },
+    {
+      "id": 2204,
+      "name": "Black Ice Shield",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9d6d68ecfcd706b697be76b501e06325.png"
+    },
+    {
+      "id": 2207,
+      "name": "Blade Armor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_29d321d8fe1089a93f0e3f3c5a838ebd.png"
+    },
+    {
+      "id": 3008,
+      "name": "Blade of Despair",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f9fa31f80ff0aa02216bc85efe81ea1f.png"
+    },
+    {
+      "id": 3007,
+      "name": "Blade of the Heptaseas",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b79e4ea658ca0ff70c98c3d82e582348.png"
+    },
+    {
+      "id": 3108,
+      "name": "Blood Wings",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8635fde5353c9c68778e2aa59b931844.png"
+    },
+    {
+      "id": 3010,
+      "name": "Bloodlust Axe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_046b6f817236741c777613d43162049a.png"
+    },
+    {
+      "id": 1104,
+      "name": "Book of Sages",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_141945fe41a643a365ed31aef54e5569.png"
+    },
+    {
+      "id": 1301,
+      "name": "Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6f6fff2d249bb97e6654db5deab3821b.png"
+    },
+    {
+      "id": 1112,
+      "name": "Broken Heart",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2065ecef30dd543a96370712845869dd.png"
+    },
+    {
+      "id": 3208,
+      "name": "Brute Force Breastplate",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b830fbf0e825c3c46010bf5fbf814767.png"
+    },
+    {
+      "id": 10002,
+      "name": "Bud of Hope",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e7f1b44153bd079824ececabb14cf901.png"
+    },
+    {
+      "id": 3212,
+      "name": "Chastise Pauldron",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_2_1_18_2/100_b8ee29e065b82634a0453f1178b3c06f.png"
+    },
+    {
+      "id": 3113,
+      "name": "Clock of Destiny",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_623986dee375d8a04101d626c02f6d36.png"
+    },
+    {
+      "id": 3103,
+      "name": "Concentrated Energy",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0bf7aa2a2ab3f03a2f8ac3b9f37dd2d1.png"
+    },
+    {
+      "id": 2008,
+      "name": "Corrosion Scythe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_486be2a89fc7fba69cd82c71d80395af.png"
+    },
+    {
+      "id": 3502,
+      "name": "Courage Mask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_74ec01b12375f52a539619cb64ea4a48.png"
+    },
+    {
+      "id": 2401,
+      "name": "Curse Sword",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_45f2e674179db313ef69cd2f970d9fb9.png"
+    },
+    {
+      "id": 3201,
+      "name": "Cursed Helmet",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f10a5ab8cc0a4df1b9fddcc7566dad0e.png"
+    },
+    {
+      "id": 1001,
+      "name": "Dagger",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6bdd65f8ff0949df1909b701886ccd54.png"
+    },
+    {
+      "id": 2007,
+      "name": "Deadly Blade",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e5bd4c998075f6ce652b2a90ce3416d0.png"
+    },
+    {
+      "id": 2308,
+      "name": "Demon Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_825a1ccf8f7568572ae2ac62c4d48173.png"
+    },
+    {
+      "id": 3571,
+      "name": "Demon Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_408eb36dbcec5cdc9604d6f12d2d15c6.png"
+    },
+    {
+      "id": 3574,
+      "name": "Demon Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_82279f79f5b1b60fd482de35bb5c4e01.png"
+    },
+    {
+      "id": 3572,
+      "name": "Demon Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b654dd802eb497fadcb416768c64331.png"
+    },
+    {
+      "id": 3573,
+      "name": "Demon Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ca2a5c2be6010eb0ecff954a27bf05db.png"
+    },
+    {
+      "id": 2006,
+      "name": "Demon Hunter Sword",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4f63658b2ae982d7684b74fca8163014.png"
+    },
+    {
+      "id": 3101,
+      "name": "Divine Glaive",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ef0ab8d629f06ebd67cf2b65e144f803.png"
+    },
+    {
+      "id": 3206,
+      "name": "Dominance Ice",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b1672399a7836284effcc60aaddd7de.png"
+    },
+    {
+      "id": 2205,
+      "name": "Dreadnaught Armor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b5f11fa4a5eaeebe3d0f1c3ec1340847.png"
+    },
+    {
+      "id": 2105,
+      "name": "Elegant Gem",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_a1e265a2277ddb21eff3c5ec7a78873d.png"
+    },
+    {
+      "id": 2106,
+      "name": "Enchanted Talisman",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6f55284f79c40b01eec5b151ff791094.png"
+    },
+    {
+      "id": 3004,
+      "name": "Endless Battle",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_94d8c6e27b6f01274bec5156474f4d2c.png"
+    },
+    {
+      "id": 2104,
+      "name": "Exotic Veil",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_64628528b63be9c6e24fbb5b6fcb1410.png"
+    },
+    {
+      "id": 1008,
+      "name": "Expert Gloves",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_f1253585310979e711b19b23b548c8ae.png"
+    },
+    {
+      "id": 2108,
+      "name": "Feather of Heaven",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e3c784601c1f2addd276194bf0b27ebe.png"
+    },
+    {
+      "id": 3442,
+      "name": "Flame Hunter's Arcane Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0c5dc3bc594c58e4a2ae6f51dfee8f5f.png"
+    },
+    {
+      "id": 3472,
+      "name": "Flame Hunter's Demon Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3f73f1d77171659e91a0558fae03fb2b.png"
+    },
+    {
+      "id": 3432,
+      "name": "Flame Hunter's Magic Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_76f59ac114d53329f4bfd3861e4f6acd.png"
+    },
+    {
+      "id": 3462,
+      "name": "Flame Hunter's Rapid Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9daa67ec19b51ffd6b658425c3605aac.png"
+    },
+    {
+      "id": 1412,
+      "name": "Flame Hunter's Speed Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_986a29d24620dbb75aa73925985a36ab.png"
+    },
+    {
+      "id": 3452,
+      "name": "Flame Hunter's Swift Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d810f36ecbb59bfa87e77f5c005d92b6.png"
+    },
+    {
+      "id": 3422,
+      "name": "Flame Hunter's Tough Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8db29d866ea977468d370d3ac1f3311f.png"
+    },
+    {
+      "id": 3412,
+      "name": "Flame Hunter's Warrior Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e060a104d7706d1cce24ff97f65f5935.png"
+    },
+    {
+      "id": 3112,
+      "name": "Flask of the Oasis",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_bd4250e426ca1cf5e7f8a7b0861ad4b1.png"
+    },
+    {
+      "id": 3109,
+      "name": "Fleeting Time",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_2_1_60_2/100_1bc2929321c6797f3fd039342cbcbd28.png"
+    },
+    {
+      "id": 10003,
+      "name": "Flower of Hope",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4771a1bbc392f679f4e491deb8a5c6cb.png"
+    },
+    {
+      "id": 2004,
+      "name": "Fury hammer",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_03c3965f5cf72a0a80ca82e07319e609.png"
+    },
+    {
+      "id": 3111,
+      "name": "Genius Wand",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5f615aa7cb949d4e43d24561b12ff0e1.png"
+    },
+    {
+      "id": 3105,
+      "name": "Glowing Wand",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_df12c0f80844640a7b40cf64798be915.png"
+    },
+    {
+      "id": 2009,
+      "name": "Golden Staff",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_98d1154b4f017c7b68a4071e3c5e9364.png"
+    },
+    {
+      "id": 3014,
+      "name": "Great Dragon Spear",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f6453844f4f326287d4ec7920d2f1044.png"
+    },
+    {
+      "id": 3202,
+      "name": "Guardian Helmet",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fc3154808d5848c4b3d28ea921ee58b9.png"
+    },
+    {
+      "id": 3002,
+      "name": "Haas' Claws",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_139190ae1087ea51233fdbefb1bbbf5b.png"
+    },
+    {
+      "id": 1204,
+      "name": "Healing Necklace",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_02eb5bb4715b76ea83fadaf0ea2ed7f9.png"
+    },
+    {
+      "id": 1205,
+      "name": "Hero's Ring",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b22e32d735916c255243c1bd67d0bd25.png"
+    },
+    {
+      "id": 3102,
+      "name": "Holy Crystal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_25c17fb08406548b8476673ce7fc3078.png"
+    },
+    {
+      "id": 3009,
+      "name": "Hunter Strike",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f523b2a5fb397bd5f37475b5f0b4fbd1.png"
+    },
+    {
+      "id": 1401,
+      "name": "Hunter's Knife",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_67a3654203d984a4fe78c85a088dca21.png"
+    },
+    {
+      "id": 3441,
+      "name": "Ice Hunter's Arcane Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9cff57b180c1b92ce8c9e560acd6b959.png"
+    },
+    {
+      "id": 3471,
+      "name": "Ice Hunter's Demon Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_611bb75834b3d1c52ff161646c9024dd.png"
+    },
+    {
+      "id": 3431,
+      "name": "Ice Hunter's Magic Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1e4895deedd40daecf2b7dcd39a8311c.png"
+    },
+    {
+      "id": 3461,
+      "name": "Ice Hunter's Rapid Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6903e32ed1353081eaf29728bdf1349e.png"
+    },
+    {
+      "id": 1411,
+      "name": "Ice Hunter's Speed Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_961ba350e441b6244d33f1bd1bb0c7a2.png"
+    },
+    {
+      "id": 3451,
+      "name": "Ice Hunter's Swift Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c69e172d3a8a394269fa0b4d8f0491f4.png"
+    },
+    {
+      "id": 3421,
+      "name": "Ice Hunter's Tough Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a8d1d86a8d37e872f66334a4c373621c.png"
+    },
+    {
+      "id": 3411,
+      "name": "Ice Hunter's Warrior Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_23a296990c03e5d00ddea71eac0488b1.png"
+    },
+    {
+      "id": 3104,
+      "name": "Ice Queen Wand",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d1a51e6386475e91d2cb913020d24ab9.png"
+    },
+    {
+      "id": 3207,
+      "name": "Immortality",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_cc8a7730e6d539ac10d2e0ed91bf2785.png"
+    },
+    {
+      "id": 1005,
+      "name": "Iron Hunting Bow",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9234041b6f36b92d02a897de18b64f7f.png"
+    },
+    {
+      "id": 2501,
+      "name": "Iron Mask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_84b94f06a8e67176631cf978d1b1c214.png"
+    },
+    {
+      "id": 1003,
+      "name": "Javelin",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a78a1805dc68321d4387e249dc5f94e3.png"
+    },
+    {
+      "id": 1002,
+      "name": "Knife",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_faa3e01370ba06df5450c2e72be3ab87.png"
+    },
+    {
+      "id": 10001,
+      "name": "Lantern of Hope",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2e952dc82ae36183bd9be19ca59fd9bf.png"
+    },
+    {
+      "id": 1202,
+      "name": "Leather Jerkin",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_951ba34634a0c59c4c86114914ac44c6.png"
+    },
+    {
+      "id": 2001,
+      "name": "Legion Sword",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2b948809f6012448a5d1a0bcbb8830b3.png"
+    },
+    {
+      "id": 3110,
+      "name": "Lightning Truncheon",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ff18dc8e5abef3934886191fe6c161a0.png"
+    },
+    {
+      "id": 2005,
+      "name": "Magic Blade",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d100e1f697a743ab67303535f4128a8c.png"
+    },
+    {
+      "id": 2303,
+      "name": "Magic Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_80a7900e7afd6a7f63384c781b043d33.png"
+    },
+    {
+      "id": 3531,
+      "name": "Magic Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9d5e1914d8656bd7aef2decd45fd4024.png"
+    },
+    {
+      "id": 3534,
+      "name": "Magic Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_0014db918969df3242aa0c02f61ff700.png"
+    },
+    {
+      "id": 3532,
+      "name": "Magic Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e6ad6183277a8664ecf52bc14b2bfdc3.png"
+    },
+    {
+      "id": 3533,
+      "name": "Magic Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_31b38e4c781032ae2d2b1debf6ce2170.png"
+    },
+    {
+      "id": 1103,
+      "name": "Magic Necklace",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_200828350a334470aafa0fb994db6a97.png"
+    },
+    {
+      "id": 1110,
+      "name": "Magic Potion",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_060c3a7800b7c775150ebe9038c3b184.png"
+    },
+    {
+      "id": 1203,
+      "name": "Magic Resist Cloak",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_73280a235cba94ce7ab3a1eb11437c5c.png"
+    },
+    {
+      "id": 2101,
+      "name": "Magic Wand",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3e8291fc89dbe707affe1cbe1c53e950.png"
+    },
+    {
+      "id": 3015,
+      "name": "Malefic Gun",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_05092a6a401a83fd4c6dea577ffd6ed4.png"
+    },
+    {
+      "id": 3001,
+      "name": "Malefic Roar",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_282edd3dffb41e1b95b08592707ba88f.png"
+    },
+    {
+      "id": 2202,
+      "name": "Molten Essence",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_39d34b9a4a08c462415e346488ffd87b.png"
+    },
+    {
+      "id": 1101,
+      "name": "Mystery Codex",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5752f6ae11fb5034dcd93c104a907cdd.png"
+    },
+    {
+      "id": 1105,
+      "name": "Mystic Container",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_62b51831e9b6ea449980efed96b16e74.png"
+    },
+    {
+      "id": 2403,
+      "name": "Nimble Blade",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2722db1ea70aa62b60a7c1b4d56c3663.png"
+    },
+    {
+      "id": 2002,
+      "name": "Ogre Tomahawk",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8037da38d004a630d777769b6da6fe42.png"
+    },
+    {
+      "id": 3204,
+      "name": "Oracle",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_bc24b55abbbec6da408eb0ea5c37cad4.png"
+    },
+    {
+      "id": 2402,
+      "name": "Pillager Axe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6bcd89193125943d5e7dbd3cc799fdbb.png"
+    },
+    {
+      "id": 1102,
+      "name": "Power Crystal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_7c78baf13741907145bfcc6edef00983.png"
+    },
+    {
+      "id": 1010,
+      "name": "Power Potion",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_aa2765439c7d586e70c0bf3b95ea550c.png"
+    },
+    {
+      "id": 2208,
+      "name": "Queen's Wings",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f6bab0819a3203e65eb28da7ef1c4478.png"
+    },
+    {
+      "id": 3210,
+      "name": "Radiant Armor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2235566ea07c98eeece80a2cb56c296f.png"
+    },
+    {
+      "id": 2306,
+      "name": "Rapid Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d68aaf3f8586be360a0b4058d15d2775.png"
+    },
+    {
+      "id": 3564,
+      "name": "Rapid Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_08d07b5406ea87e966acda136ddd9d15.png"
+    },
+    {
+      "id": 3562,
+      "name": "Rapid Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c5f2489ac5899556052ac0e963eff1cc.png"
+    },
+    {
+      "id": 3563,
+      "name": "Rapid Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_25b201d7616ad25bd6a5a8eb07c848cf.png"
+    },
+    {
+      "id": 3561,
+      "name": "Rapid Boots- Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2c2d96ba0d12f7ecd4704917e92059bb.png"
+    },
+    {
+      "id": 3403,
+      "name": "Raptor Machete",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e1fdcc65026dddf77b5fd87fcbb3fe0b.png"
+    },
+    {
+      "id": 1006,
+      "name": "Regular Spear",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ffb2bec411ad9b19f965b91890b34c3c.png"
+    },
+    {
+      "id": 1114,
+      "name": "Resonating Heart",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_64d023ade80bbca8f2e719af6aeab214.png"
+    },
+    {
+      "id": 1511,
+      "name": "Roaming Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a487cf62ee2318039975fb5bbd6b630b.png"
+    },
+    {
+      "id": 1514,
+      "name": "Roaming Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_dc74796ffe202de6afb7eacfc68fab6a.png"
+    },
+    {
+      "id": 1512,
+      "name": "Roaming Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8ae526fa12a0f914e3b7236a8cdad674.png"
+    },
+    {
+      "id": 1513,
+      "name": "Roaming Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c038f491607a4029644a9265a75e0574.png"
+    },
+    {
+      "id": 1210,
+      "name": "Rock Potion",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_10cdddc4944c86dd798192858af51302.png"
+    },
+    {
+      "id": 2003,
+      "name": "Rogue Meteor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fc61c70139d72ca02c5340b5d7208270.png"
+    },
+    {
+      "id": 3012,
+      "name": "Rose Gold Meteor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_da94005b9d67024c8f189889ba6368cb.png"
+    },
+    {
+      "id": 3006,
+      "name": "Scarlet Phantom",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_347571cc0914d944c746aa1cf098aa09.png"
+    },
+    {
+      "id": 3013,
+      "name": "Sea Halberd",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d78fb27df8def66bd1460e851bfbf7a9.png"
+    },
+    {
+      "id": 3501,
+      "name": "Shadow Mask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b667416758c9a48548fce4dfc404ddd9.png"
+    },
+    {
+      "id": 2111,
+      "name": "Shadow Twinblades",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_eca01d87d520ef3748b0918183d48a24.png"
+    },
+    {
+      "id": 10000,
+      "name": "Shimmering Lantern",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4c8cf6531ee2dee8333f21684d72f135.png"
+    },
+    {
+      "id": 2203,
+      "name": "Silence Robe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_638f2b7847e969ec6b8be78b4748b402.png"
+    },
+    {
+      "id": 2014,
+      "name": "Sky Piercer",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_a80160d168038deb13d7d93ec41c8401.png"
+    },
+    {
+      "id": 3401,
+      "name": "Star Shard",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_de7d592653fb519bc8b155eb4d2d40f9.png"
+    },
+    {
+      "id": 3106,
+      "name": "Starlium Scythe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d63b065df23070a6b69328482efc6efa.png"
+    },
+    {
+      "id": 2206,
+      "name": "Steel Legplates",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_34a3cd6c5e2927a0ee8357487bf57a58.png"
+    },
+    {
+      "id": 2305,
+      "name": "Swift Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_b31a355cc85682eed8d9e0dc163fd756.png"
+    },
+    {
+      "id": 3551,
+      "name": "Swift Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_762e1f1559fcf8a43e859311b68a2a72.png"
+    },
+    {
+      "id": 3554,
+      "name": "Swift Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6c161eb8ae56cdfc87d6ee6fcdae05b3.png"
+    },
+    {
+      "id": 3552,
+      "name": "Swift Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_60f4f7bc69af9d9be3015c7fc35af653.png"
+    },
+    {
+      "id": 3553,
+      "name": "Swift Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_964bb3241e925621d70ae136b2ecb7c9.png"
+    },
+    {
+      "id": 1007,
+      "name": "Swift Crossbow",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2a72cb1a9926a0bccba6a545fd5e10db.png"
+    },
+    {
+      "id": 1111,
+      "name": "Throw Forbidden",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_d34e83a9464f5b41dacb1303d0695131.png"
+    },
+    {
+      "id": 2212,
+      "name": "Thunder Belt",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_efae63dc9b3da2bb48dbea60de7c79bc.png"
+    },
+    {
+      "id": 2102,
+      "name": "Tome of Evil",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_146c5a3ca5d24026fddb35702345315a.png"
+    },
+    {
+      "id": 2302,
+      "name": "Tough Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e7045efd7cf5bcb488594a7eac3ab4e2.png"
+    },
+    {
+      "id": 3521,
+      "name": "Tough Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_21dfb9b1648a554db7b55a5ec2e5d02f.png"
+    },
+    {
+      "id": 3524,
+      "name": "Tough Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6e5971b429e55f59cf100d8920cd7c32.png"
+    },
+    {
+      "id": 3522,
+      "name": "Tough Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_570fc1bf3d3e97c6ecc0e65859cfe715.png"
+    },
+    {
+      "id": 3523,
+      "name": "Tough Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_12cd58877c425abbd4bbcc5003c6d032.png"
+    },
+    {
+      "id": 3209,
+      "name": "Twilight Armor (Discarded)",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_211c1d51fa5bb1beae462b8ceaa3953a.png"
+    },
+    {
+      "id": 1004,
+      "name": "Vampire Mallet",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fef66fcdbfd2832c0bf0826717bd63f6.png"
+    },
+    {
+      "id": 1201,
+      "name": "Vitality Crystal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_5e5450eb0eed665d0c091dc4c527d6d2.png"
+    },
+    {
+      "id": 2013,
+      "name": "War Axe",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_2_1_60_2/100_fa1f5745cf88227722a9ff22c95c0bc4.png"
+    },
+    {
+      "id": 2301,
+      "name": "Warrior Boots",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_1b75a49ef76b0d85c774041463892a29.png"
+    },
+    {
+      "id": 3511,
+      "name": "Warrior Boots - Conceal",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_849f975caf80c1e57ef936da5926f822.png"
+    },
+    {
+      "id": 3514,
+      "name": "Warrior Boots - Dire Hit",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_cccbba6c7c30bd8bb4cffb35bf65c3c5.png"
+    },
+    {
+      "id": 3512,
+      "name": "Warrior Boots - Encourage",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4c7b9161c895a44ef9ec2bb384b6b596.png"
+    },
+    {
+      "id": 3513,
+      "name": "Warrior Boots - Favor",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_a5984d139eb8679bbc22779e7e3b1ca5.png"
+    },
+    {
+      "id": 2011,
+      "name": "Wind of Nature",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_ae8965c4fc07454431c6b1f129c7d1ae.png"
+    },
+    {
+      "id": 3005,
+      "name": "Windtalker",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_9c06b97bb75d8a81e28a87df1ab92193.png"
+    },
+    {
+      "id": 2107,
+      "name": "Winter Crown",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6b2cad377dc9b185f6e4e79f14bcaed9.png"
+    },
+    {
+      "id": 2112,
+      "name": "Wishing Lantern",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_6fda020574d0e7ad461b12c88d2730e5.png"
+    },
+    {
+      "id": 1501,
+      "name": "Wooden Mask",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_95915bbf8a2aecaecef7bcbafe10e4dc.png"
+    },
+    {
+      "id": 3107,
+      "name": "命运刻钟（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_623986dee375d8a04101d626c02f6d36.png"
+    },
+    {
+      "id": 2211,
+      "name": "女王之翼（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f6bab0819a3203e65eb28da7ef1c4478.png"
+    },
+    {
+      "id": 2113,
+      "name": "寒冬权杖（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3a40150572d7494b76e3f0036008e431.png"
+    },
+    {
+      "id": 2015,
+      "name": "百战神斧（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_91627633cfc880c7398180e02e06fc40.png"
+    },
+    {
+      "id": 3211,
+      "name": "破碎流年（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_2e08d9c1626736b9ac565db37bb8df98.png"
+    },
+    {
+      "id": 2110,
+      "name": "锁魂项链（已删除）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_486b5dedea674860ac22e09707e14f20.png"
+    },
+    {
+      "id": 2209,
+      "name": "雷霆腰带（已废弃）",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_efae63dc9b3da2bb48dbea60de7c79bc.png"
+    }
+  ],
+  "emblems": [
+    {
+      "id": 63060,
+      "name": "Agility",
+      "tier": 1,
+      "desc": "Gain 4% extra Movement Speed.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3bd6911932aacab006e9ab2d7fd452bc.png"
+    },
+    {
+      "id": 63040,
+      "name": "Fatal",
+      "tier": 1,
+      "desc": "Gain 5% extra Crit Chance and 10% extra Crit Damage.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6f644fb053f5dbc8e5712166e6d46314.png"
+    },
+    {
+      "id": 63100,
+      "name": "Firmness",
+      "tier": 1,
+      "desc": "Gain 6 extra Physical & Magic Defense.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_6ef79730c08ec4e397d8241b3398fc4e.png"
+    },
+    {
+      "id": 63080,
+      "name": "Inspire",
+      "tier": 1,
+      "desc": "Gain 5% extra Cooldown Reduction.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8d95d9a3bb304ebd45a08814b5c65434.png"
+    },
+    {
+      "id": 63120,
+      "name": "Rupture",
+      "tier": 1,
+      "desc": "Gain 5 Adaptive Penetration.\n\nGain Physical Penetration if extra Physical Attack is higher than extra Magic Power; otherwise, gain Magic Penetration.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8e7a237c8961044ad43af1a79d5b3756.png"
+    },
+    {
+      "id": 63020,
+      "name": "Swift",
+      "tier": 1,
+      "desc": "Gain 10% extra Attack Speed.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_36ea227434815aa696ad562bed8ce885.png"
+    },
+    {
+      "id": 63010,
+      "name": "Thrill",
+      "tier": 1,
+      "desc": "Gain 16 Adaptive Attack.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_3a9b36ceebfebd89a7a79a5c386cfdda.png"
+    },
+    {
+      "id": 63130,
+      "name": "Vitality",
+      "tier": 1,
+      "desc": "Gain 225 extra Max HP.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_64ef8e6e240938f10705dd24e0989d30.png"
+    },
+    {
+      "id": 61100,
+      "name": "Bargain Hunter",
+      "tier": 2,
+      "desc": "Equipment can be purchased at 95% of their base price.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_c2e4e0bc867782397c801517ca4cfc87.png"
+    },
+    {
+      "id": 61030,
+      "name": "Festival of Blood",
+      "tier": 2,
+      "desc": "Gain 6% Spell Vamp. Each hero kill or assist grants an additional 0.5% Spell Vamp, up to 8 stacks.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_14e7521fcba0c60bb0128a6c3e223eaf.png"
+    },
+    {
+      "id": 62030,
+      "name": "Master Assassin",
+      "tier": 2,
+      "desc": "If there is only one enemy hero nearby, damage dealt to them is increased by 7%.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_f9eb8ee775db1b5e42e5c7b93f1e8263.png"
+    },
+    {
+      "id": 61110,
+      "name": "Pull Yourself Together",
+      "tier": 2,
+      "desc": "Cooldowns of Battle Spells and equipment's active skills are reduced by 15%.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_dd94cf5a320b5ca6c202fd4b67078960.png"
+    },
+    {
+      "id": 61120,
+      "name": "Seasoned Hunter",
+      "tier": 2,
+      "desc": "Damage against Lord and Turtle is increased by 15%. This bonus is halved against regular Creeps and doesn't affect the damage of Retribution.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_fe6ad272b01110393d55b4326164a3fa.png"
+    },
+    {
+      "id": 61210,
+      "name": "Tenacity",
+      "tier": 2,
+      "desc": "When HP is below 50%, Physical & Magic Defense are increased by 15.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_dfcfc9d6c09e0b6bc94cb328a28bedc2.png"
+    },
+    {
+      "id": 61010,
+      "name": "Weapons Master",
+      "tier": 2,
+      "desc": "Physical Attack and Magic Power gained from equipment, emblem, talents, and skills are increased by 5%.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_893891a86726cbf0b00401127a1f9486.png"
+    },
+    {
+      "id": 61130,
+      "name": "Wilderness Blessing",
+      "tier": 2,
+      "desc": "Movement Speed in the Jungle and River is increased by 10%. This bonus is halved when in combat with enemy heroes, Lord or Turtle.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_4f6b378bdf1f7d9802387f44f37d7f04.png"
+    },
+    {
+      "id": 62310,
+      "name": "Brave Smite",
+      "tier": 3,
+      "desc": "Dealing skill damage to an enemy hero recovers 5% of Max HP.\n\nCooldown: 6s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_14ec38817dd323797907ab3f7235506f.png"
+    },
+    {
+      "id": 62080,
+      "name": "Concussive Blast",
+      "tier": 3,
+      "desc": "After the next Basic Attack, deal 100(+0.07 Total HP) Magic Damage to nearby enemies.\n\nCooldown: 15s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_8aecfaa8ede10da59863f6f55aee5ded.png"
+    },
+    {
+      "id": 62320,
+      "name": "Focusing Mark",
+      "tier": 3,
+      "desc": "Dealing damage to an enemy hero increases allied heroes' damage to them by 6% for 3s.\n\nCooldown: 4s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_7b58a621b8ca54dcc7997a3e30c81f3d.png"
+    },
+    {
+      "id": 62330,
+      "name": "Impure Rage",
+      "tier": 3,
+      "desc": "Dealing damage with skills deals 4% of target's Max HP as extra Adaptive Damage and restores 2% Mana on hit.\n\nIf the hero does not use Mana, recovers 1% HP instead. The extra Adaptive Damage dealt to non-hero units is up to 120.\n\nCooldown: 5s",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_30fc47f40c0ef7fb770d98d6f570f404.png"
+    },
+    {
+      "id": 62090,
+      "name": "Killing Spree",
+      "tier": 3,
+      "desc": "After killing an enemy hero, instantly recover 15% of Lost HP and gain 20% Movement Speed.\n\nDuration: 3s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_264b83700e778b3eaa4a62d8e7a22a6c.png"
+    },
+    {
+      "id": 62040,
+      "name": "Lethal Ignition",
+      "tier": 3,
+      "desc": "Dealing damage greater than 7% of an enemy hero's Max HP 3 times within 5s will scorch the target for an additional 162-750 Adaptive Damage (scales with level).\n\nCooldown: 15s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_e2ba46a2545d8b4c558501f675dbb827.png"
+    },
+    {
+      "id": 62300,
+      "name": "Quantum Charge",
+      "tier": 3,
+      "desc": "Dealing damage with Basic Attacks increases Movement Speed by 30% for 1.5s and restores 75-180 HP (scales with level).\n\nCooldown: 8s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_53e9b9d5ef3f61800a29a8aa8d299931.png"
+    },
+    {
+      "id": 62130,
+      "name": "Temporal Reign",
+      "tier": 3,
+      "desc": "The next Ultimate cast decreases other active skills' remaining cooldowns by 1.5 times within 4s.\n\nThis only applies to the hero themselves.\nCooldown: 20s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_807050a329f663017049d812034bfac8.png"
+    },
+    {
+      "id": 62370,
+      "name": "War Cry",
+      "tier": 3,
+      "desc": "After every 3 separate Basic Attacks or skills hit an enemy hero, all damage dealt increases by 8% for 6s.\n\nA single Basic Attack or skill that deals damage multiple times only counts as 1.\nCooldown: 6s.",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_92/100_944f7224f2c991290e978cc7fba66fbd.png"
+    },
+    {
+      "id": 62000,
+      "name": "Weakness Finder",
+      "tier": 3,
+      "desc": "Basic Attacks slow enemies by 50% and reduce their Attack Speed by 30%.\n\nDuration: 1s.\nCooldown: 10s (each Basic Attack reduces it by 1s, down to 3s).",
+      "icon": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_734122f40ec6308b3c37a10c3059b943.png"
+    }
+  ],
+  "spells": [
+    {
+      "id": 20160,
+      "name": "Arrival",
+      "shortDesc": "Long-range Support",
+      "desc": "After channeling for 3s, teleport to the target allied Turret, Base, Minion, or trap and gain 60% extra Movement Speed (decays over 3s) afterward.\nIf the channeling is canceled or interrupted, 30s of the spell cooldown will be refunded.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/3/33/Arrival.png/revision/latest?cb=20210912082709"
+    },
+    {
+      "id": 20190,
+      "name": "Vengeance",
+      "shortDesc": "Reflect Damage",
+      "desc": "For 3s, gain 35% Damage Reduction and deal 35% Magic Damage back to the attacker each time you receive damage.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/8/85/Vengeance.png/revision/latest?cb=20210912082750"
+    },
+    {
+      "id": 20080,
+      "name": "Purify",
+      "shortDesc": "Cleanse Debuffs",
+      "desc": "Remove all debuffs (excluding Suppression) and gain Control Immunity and 15% Movement Speed for 1.2s.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/2/22/Purify.png/revision/latest?cb=20220714103432"
+    },
+    {
+      "id": 20150,
+      "name": "Execute",
+      "shortDesc": "Low HP Execution",
+      "desc": "Deal 100 (+10*Hero Level) plus 13% of the target's lost HP as True Damage to the target enemy hero.\nThis damage ignores shields. If the target is slain by this skill, the cooldown will be reduced by 40%.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/b/b6/Execute.png/revision/latest?cb=20220714103406"
+    },
+    {
+      "id": 20140,
+      "name": "Flameshot",
+      "shortDesc": "Attack & Defend",
+      "desc": "Fire a Flaming Shot in the target direction, knocking back nearby enemies and dealing 200 (+0.5 Total Magic Power)-680 (+1.7 Total Magic Power) Magic Damage (scales with flying distance) to the first enemy hero or creep hit.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/f/f2/Flameshot.png/revision/latest?cb=20211203154737"
+    },
+    {
+      "id": 20100,
+      "name": "Flicker",
+      "shortDesc": "Mobility",
+      "desc": "Blink a fixed distance in the target direction and gain 5 (+1*Hero Level) extra Physical & Magic Defense afterward for 1s.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/1/1e/Flicker.png/revision/latest?cb=20210818154536"
+    },
+    {
+      "id": 20050,
+      "name": "Revitalize",
+      "shortDesc": "Large AOE Heal",
+      "desc": "Summon a Healing Spring that surrounds the hero and lasts 4s, restoring 2.5% Max HP every 0.4s to affected allied heroes (including self), and increasing Shield and HP Regen effects received by 25% (this effect cannot stack).",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/f/f9/Revitalize.png/revision/latest?cb=20210912083310"
+    },
+    {
+      "id": 20040,
+      "name": "Sprint",
+      "shortDesc": "Long-lasting Speed Up",
+      "desc": "Gain 50% extra Movement Speed and Slow Immunity for 6s.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/b/bb/Sprint.png/revision/latest?cb=20220714103448"
+    },
+    {
+      "id": 20070,
+      "name": "Petrify",
+      "shortDesc": "AOE Control",
+      "desc": "Deal 100 (+15*Hero Level) Magic Damage to nearby enemies, petrify them for 0.8s, and slow them by 50% for 0.8s afterward.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/6/6d/Petrify.png/revision/latest?cb=20210818141936"
+    },
+    {
+      "id": 20060,
+      "name": "Aegis",
+      "shortDesc": "Protect Squishy Heroes",
+      "desc": "Gain a 750 (+90*Hero Level) shield for 5s.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/e/e5/Aegis.png/revision/latest?cb=20220714103353"
+    },
+    {
+      "id": 20020,
+      "name": "Retribution",
+      "shortDesc": "Jungle Special",
+      "desc": "Deal 520 (+80*Hero Level) True Damage to the target Creep or Minion.\nPassive: Increases Creep rewards by 60% and reduces damage taken from basic Creeps by 40%. Also grants 15% additional Damage Reduction in the allied jungle during the first 2 min. Cannot share Minion rewards with allied heroes in the first 5 min.\nBlessing: Accumulate 5 Creep kills, hero kills, or assists to upgrade the spell according to the Jungling Boots' Blessing.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/f/fb/Retribution.png/revision/latest?cb=20220714103440"
+    },
+    {
+      "id": 20030,
+      "name": "Inspire",
+      "shortDesc": "Enhance Basic Attacks",
+      "desc": "For up to 8 Basic Attacks within the next 5s, increase Attack Speed to 1.5 times and the Attack Speed cap to 500%.\nThe Basic Attacks also ignore 8 (+1*Hero Level) of the target's Physical Defense and restore 60(+0.15 Total Physical Attack) (+0.15 Total Magic Power) HP on hit.",
+      "icon": "https://static.wikia.nocookie.net/mobile-legends/images/c/c4/Inspire.png/revision/latest?cb=20220714103424"
+    }
+  ],
+  "esports": {
+    "id": [
+      {
+        "rank": 1,
+        "name": "TLID",
+        "fullName": "TEAM LIQUID ID",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/tlid-64.png",
+        "matchPoint": 12,
+        "matchWin": 12,
+        "matchLose": 4,
+        "netGameWin": 15,
+        "gameWin": 26,
+        "gameLose": 11
+      },
+      {
+        "rank": 2,
+        "name": "NAVI",
+        "fullName": "NAVI",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/navi-64.png",
+        "matchPoint": 12,
+        "matchWin": 12,
+        "matchLose": 4,
+        "netGameWin": 13,
+        "gameWin": 25,
+        "gameLose": 12
+      },
+      {
+        "rank": 3,
+        "name": "AE",
+        "fullName": "ALTER EGO ESPORTS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/ae-64.png",
+        "matchPoint": 10,
+        "matchWin": 10,
+        "matchLose": 6,
+        "netGameWin": 10,
+        "gameWin": 23,
+        "gameLose": 13
+      },
+      {
+        "rank": 4,
+        "name": "BTR",
+        "fullName": "BIGETRON BY VIT",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/btr-vit-64.png",
+        "matchPoint": 10,
+        "matchWin": 10,
+        "matchLose": 6,
+        "netGameWin": 3,
+        "gameWin": 21,
+        "gameLose": 18
+      },
+      {
+        "rank": 5,
+        "name": "EVOS",
+        "fullName": "EVOS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/evos-64.png",
+        "matchPoint": 8,
+        "matchWin": 8,
+        "matchLose": 8,
+        "netGameWin": -2,
+        "gameWin": 19,
+        "gameLose": 21
+      },
+      {
+        "rank": 6,
+        "name": "ONIC",
+        "fullName": "ONIC",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/onic-b-64.png",
+        "matchPoint": 7,
+        "matchWin": 7,
+        "matchLose": 9,
+        "netGameWin": -2,
+        "gameWin": 19,
+        "gameLose": 21
+      },
+      {
+        "rank": 7,
+        "name": "DEWA",
+        "fullName": "DEWA UNITED",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/dewa-64.png",
+        "matchPoint": 5,
+        "matchWin": 5,
+        "matchLose": 11,
+        "netGameWin": -11,
+        "gameWin": 14,
+        "gameLose": 25
+      },
+      {
+        "rank": 8,
+        "name": "RRQ",
+        "fullName": "RRQ HOSHI",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/rrq-64.png",
+        "matchPoint": 4,
+        "matchWin": 4,
+        "matchLose": 12,
+        "netGameWin": -13,
+        "gameWin": 14,
+        "gameLose": 27
+      },
+      {
+        "rank": 9,
+        "name": "GEEK",
+        "fullName": "GEEK FAM",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplid/s14/teams/geek-64.png",
+        "matchPoint": 4,
+        "matchWin": 4,
+        "matchLose": 12,
+        "netGameWin": -13,
+        "gameWin": 13,
+        "gameLose": 26
+      }
+    ],
+    "ph": [
+      {
+        "rank": 1,
+        "name": "TLPH",
+        "fullName": "TLPH",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/tlph-400.webp",
+        "matchPoint": 12,
+        "matchWin": 12,
+        "matchLose": 2,
+        "netGameWin": 19,
+        "gameWin": 25,
+        "gameLose": 6
+      },
+      {
+        "rank": 2,
+        "name": "FLCN",
+        "fullName": "FLCN",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/falcon-400.webp",
+        "matchPoint": 12,
+        "matchWin": 12,
+        "matchLose": 2,
+        "netGameWin": 16,
+        "gameWin": 26,
+        "gameLose": 10
+      },
+      {
+        "rank": 3,
+        "name": "ONIC",
+        "fullName": "ONIC",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/onicph-bw-400.webp",
+        "matchPoint": 9,
+        "matchWin": 9,
+        "matchLose": 5,
+        "netGameWin": 7,
+        "gameWin": 21,
+        "gameLose": 14
+      },
+      {
+        "rank": 4,
+        "name": "RORA",
+        "fullName": "RORA",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/aurora-gaming-400.webp",
+        "matchPoint": 9,
+        "matchWin": 9,
+        "matchLose": 5,
+        "netGameWin": 7,
+        "gameWin": 20,
+        "gameLose": 13
+      },
+      {
+        "rank": 5,
+        "name": "OMG",
+        "fullName": "OMG",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/smart-400.webp",
+        "matchPoint": 7,
+        "matchWin": 7,
+        "matchLose": 7,
+        "netGameWin": -3,
+        "gameWin": 15,
+        "gameLose": 18
+      },
+      {
+        "rank": 6,
+        "name": "TNC",
+        "fullName": "TNC",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/tnc-400.webp",
+        "matchPoint": 4,
+        "matchWin": 4,
+        "matchLose": 10,
+        "netGameWin": -8,
+        "gameWin": 14,
+        "gameLose": 22
+      },
+      {
+        "rank": 7,
+        "name": "APBR",
+        "fullName": "APBR",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/apbren-400.webp",
+        "matchPoint": 3,
+        "matchWin": 3,
+        "matchLose": 11,
+        "netGameWin": -13,
+        "gameWin": 10,
+        "gameLose": 23
+      },
+      {
+        "rank": 8,
+        "name": "TWIS",
+        "fullName": "TWIS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplph/s18/teams/twistedminds-400.webp",
+        "matchPoint": 0,
+        "matchWin": 0,
+        "matchLose": 14,
+        "netGameWin": -25,
+        "gameWin": 3,
+        "gameLose": 28
+      }
+    ],
+    "my": [
+      {
+        "rank": 1,
+        "name": "SRG",
+        "fullName": "SELANGOR RED GIANTS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/SRG-LOGO-MAIN.png?updatedAt=1786701560153",
+        "matchPoint": 11,
+        "matchWin": 11,
+        "matchLose": 3,
+        "netGameWin": 16,
+        "gameWin": 24,
+        "gameLose": 8
+      },
+      {
+        "rank": 2,
+        "name": "TR",
+        "fullName": "TEAM REY",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/team-rey.png?updatedAt=1786701560042",
+        "matchPoint": 10,
+        "matchWin": 10,
+        "matchLose": 4,
+        "netGameWin": 11,
+        "gameWin": 22,
+        "gameLose": 11
+      },
+      {
+        "rank": 3,
+        "name": "VMS",
+        "fullName": "TEAM VAMOS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/Latest-Team-Vamos-Logo.png?updatedAt=1786701560107",
+        "matchPoint": 10,
+        "matchWin": 10,
+        "matchLose": 4,
+        "netGameWin": 8,
+        "gameWin": 22,
+        "gameLose": 14
+      },
+      {
+        "rank": 4,
+        "name": "iG",
+        "fullName": "INVICTUS GAMING",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/INVICTUS_GAMING.png",
+        "matchPoint": 7,
+        "matchWin": 7,
+        "matchLose": 7,
+        "netGameWin": 0,
+        "gameWin": 17,
+        "gameLose": 17
+      },
+      {
+        "rank": 5,
+        "name": "BTRM",
+        "fullName": "BIGETRON MY BY VIT",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/BTRM-LOGO_MAIN.png",
+        "matchPoint": 6,
+        "matchWin": 6,
+        "matchLose": 8,
+        "netGameWin": -2,
+        "gameWin": 17,
+        "gameLose": 19
+      },
+      {
+        "rank": 6,
+        "name": "FL",
+        "fullName": "TEAM FLASH",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/Team_Flash_white.png",
+        "matchPoint": 5,
+        "matchWin": 5,
+        "matchLose": 9,
+        "netGameWin": -6,
+        "gameWin": 13,
+        "gameLose": 19
+      },
+      {
+        "rank": 7,
+        "name": "AC",
+        "fullName": "AC ESPORTS",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/AC_LOGO.png",
+        "matchPoint": 4,
+        "matchWin": 4,
+        "matchLose": 10,
+        "netGameWin": -14,
+        "gameWin": 10,
+        "gameLose": 24
+      },
+      {
+        "rank": 8,
+        "name": "RRQ",
+        "fullName": "RRQ TORA",
+        "logo": "https://ik.imagekit.io/nloe8dhf7w/mplmy/s18/teams/RRQ_LOGO_MAIN.png",
+        "matchPoint": 3,
+        "matchWin": 3,
+        "matchLose": 11,
+        "netGameWin": -13,
+        "gameWin": 11,
+        "gameLose": 24
+      }
+    ],
+    "kh": [
+      {
+        "rank": 1,
+        "name": "VGR",
+        "fullName": "Vigor Apex",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0000_vigor-apex.webp",
+        "matchPoint": 9,
+        "matchWin": 9,
+        "matchLose": 0,
+        "netGameWin": 14,
+        "gameWin": 18,
+        "gameLose": 4
+      },
+      {
+        "rank": 2,
+        "name": "RVZ",
+        "fullName": "Team Rvz",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/team%20rvz%20w.webp",
+        "matchPoint": 8,
+        "matchWin": 8,
+        "matchLose": 1,
+        "netGameWin": 9,
+        "gameWin": 17,
+        "gameLose": 8
+      },
+      {
+        "rank": 3,
+        "name": "PRO",
+        "fullName": "PRO Esports",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0010_pro-esports.webp",
+        "matchPoint": 6,
+        "matchWin": 6,
+        "matchLose": 3,
+        "netGameWin": 6,
+        "gameWin": 14,
+        "gameLose": 8
+      },
+      {
+        "rank": 4,
+        "name": "FLKH",
+        "fullName": "Team Flash KH",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0005_team-flash-kh.webp",
+        "matchPoint": 5,
+        "matchWin": 5,
+        "matchLose": 4,
+        "netGameWin": 5,
+        "gameWin": 13,
+        "gameLose": 8
+      },
+      {
+        "rank": 5,
+        "name": "VAL",
+        "fullName": "Valhalla",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0001_valhalla.webp",
+        "matchPoint": 5,
+        "matchWin": 5,
+        "matchLose": 4,
+        "netGameWin": 2,
+        "gameWin": 12,
+        "gameLose": 10
+      },
+      {
+        "rank": 6,
+        "name": "TNR",
+        "fullName": "TNR Esports",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0002_tnr-esports.webp",
+        "matchPoint": 5,
+        "matchWin": 5,
+        "matchLose": 4,
+        "netGameWin": 1,
+        "gameWin": 13,
+        "gameLose": 12
+      },
+      {
+        "rank": 7,
+        "name": "GXL",
+        "fullName": "Galaxy Legends",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/galaxy%20legends%20y.webp",
+        "matchPoint": 4,
+        "matchWin": 4,
+        "matchLose": 5,
+        "netGameWin": 0,
+        "gameWin": 11,
+        "gameLose": 11
+      },
+      {
+        "rank": 8,
+        "name": "EYE",
+        "fullName": "Evil Eye Esports",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0014_evil-eye-esports.webp",
+        "matchPoint": 2,
+        "matchWin": 2,
+        "matchLose": 7,
+        "netGameWin": -7,
+        "gameWin": 7,
+        "gameLose": 14
+      },
+      {
+        "rank": 9,
+        "name": "SYS",
+        "fullName": "See You Soon",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/_0006_see-you-soon.webp",
+        "matchPoint": 1,
+        "matchWin": 1,
+        "matchLose": 8,
+        "netGameWin": -12,
+        "gameWin": 4,
+        "gameLose": 16
+      },
+      {
+        "rank": 10,
+        "name": "QP",
+        "fullName": "Queen Phoenix",
+        "logo": "https://arena.rone.dev/api/esports/kh/images/teams/queen-phoenix-o.webp",
+        "matchPoint": 0,
+        "matchWin": 0,
+        "matchLose": 9,
+        "netGameWin": -18,
+        "gameWin": 0,
+        "gameLose": 18
+      }
+    ]
+  }
+}
