@@ -1,5 +1,10 @@
+import { createRequire } from 'node:module';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+
+const require = createRequire(import.meta.url);
+const { verifyKey } = require('./scripts/verify-build.js');
+verifyKey();
 
 export default defineConfig({
   plugins: [react()],

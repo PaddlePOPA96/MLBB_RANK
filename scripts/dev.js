@@ -2,6 +2,9 @@
 
 const { spawn } = require('node:child_process');
 const path = require('node:path');
+const { verifyKey } = require('./verify-build.js');
+
+verifyKey();
 
 const ROOT = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';

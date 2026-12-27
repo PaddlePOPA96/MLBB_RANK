@@ -65,7 +65,11 @@ function stampBuild(keyFp) {
   console.log(`[build-gate] Stamped build-meta.json (buildHash: ${buildHash}, ${files.length} assets).`);
 }
 
-const keyFp = verifyKey();
-if (process.argv.includes('--stamp')) {
-  stampBuild(keyFp);
+if (require.main === module) {
+  const keyFp = verifyKey();
+  if (process.argv.includes('--stamp')) {
+    stampBuild(keyFp);
+  }
 }
+
+module.exports = { verifyKey, stampBuild };
