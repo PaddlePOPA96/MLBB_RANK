@@ -1,0 +1,61 @@
+# MLBB Rank Tracker — Unofficial Non-Commercial License 1.0
+
+Copyright (c) 2026 MLBB Rank Tracker Contributors
+
+This license applies ONLY to the original source code and documentation in this
+repository. It does NOT apply to game assets, icons, artwork, logos, names, or
+trademarks owned by Moonton / Mobile Legends: Bang Bang (see "Third-Party
+Assets & Trademarks" below).
+
+## 1. Unofficial Project
+
+This project is an unofficial, fan-made, local utility. It is NOT affiliated
+with, endorsed by, sponsored by, or approved by Moonton. "Mobile Legends: Bang
+Bang", "MLBB", and all related names, logos, icons, and game assets are the
+property of their respective owners.
+
+## 2. Permission
+
+You may, for personal and non-commercial purposes only:
+
+- run this software locally on your own devices;
+- view, study, and modify the source code for your own private use;
+- create private local builds for yourself.
+
+## 3. Restrictions
+
+Without prior written permission from the copyright holder, you may NOT:
+
+- sell, rent, sublicense, or commercially exploit this software or any part of it;
+- redistribute, publish, or share the source code, build output, obfuscated
+  bundles, or any derived version, in whole or in substantial part;
+- publish or distribute builds of this software or remove/alter license,
+  attribution, or security notices;
+- claim this project is official, affiliated with, or endorsed by Moonton;
+- distribute Moonton game assets (icons, images, logos, artwork) separately
+  from this project or for any commercial purpose.
+
+## 4. No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+## 5. Termination
+
+Any use that violates this license terminates your permission to use the
+software immediately. You must stop using it and delete all copies in your
+possession.
+
+## Third-Party Assets & Trademarks
+
+All Mobile Legends: Bang Bang game assets included in or fetched by this
+project (including rank icons, hero/equipment data, logos, and background
+images) remain the exclusive property of Moonton and their respective owners.
+Their inclusion here is solely for local, non-commercial, fan use and does
+not transfer any ownership or license to you. If you are a rights holder and
+believe content should be removed, please open an issue or contact the
+repository owner.

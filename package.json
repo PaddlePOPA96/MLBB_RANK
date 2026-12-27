@@ -1,12 +1,14 @@
 {
   "name": "mlbb-rank-tracker",
   "version": "1.0.0",
-  "description": "MLBB Rank Tracker — React 19 + Meta Astryx + Direct Moonton API",
+  "description": "MLBB Rank Tracker (Unofficial) — React 19 + Meta Astryx + Direct Moonton API",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node dist-server/server.cjs",
     "dev": "node scripts/dev.js",
-    "build": "node scripts/verify-build.js && vite build && node scripts/verify-build.js --stamp",
+    "build": "node scripts/verify-build.js && vite build && node scripts/build-secure.js && node scripts/verify-build.js --stamp",
     "preview": "vite preview"
   },
   "keywords": [
@@ -30,6 +32,8 @@
   "devDependencies": {
     "@astryxdesign/cli": "^0.7.36",
     "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "javascript-obfuscator": "^5.12.3",
     "vite": "^8.4.6"
   }
 }

@@ -20,7 +20,8 @@ const BROWSER_CANDIDATES = [
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
 ].filter(Boolean);
 const CHROME_PATH = BROWSER_CANDIDATES.find((p) => fs.existsSync(p)) || BROWSER_CANDIDATES[0];
-const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
+const ROOT_DIR = path.basename(__dirname) === 'dist-server' ? path.resolve(__dirname, '..') : __dirname;
+const PROFILE_DIR = path.join(ROOT_DIR, '.chrome-profile');
 const LOGIN_URL = process.env.LOGIN_URL || 'https://www.mobilelegends.com/';
 const TIMEOUT_MS = Number(process.env.LOGIN_TIMEOUT_MS) || 300_000; // 5 menit
 

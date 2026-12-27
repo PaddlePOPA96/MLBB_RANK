@@ -2,16 +2,18 @@
 
 const { spawn } = require('node:child_process');
 const path = require('node:path');
-const { verifyKey } = require('./verify-build.js');
+const { verifyDevLock } = require('./verify-build.js');
 
-verifyKey();
+verifyDevLock();
 
 const ROOT = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
 const npmCmd = isWin ? 'npm.cmd' : 'npm';
 
+const childEnv = { ...process.env, MLBB_DEV: '1' };
+delete childEnv.NODE_OPTIONS;
 const children = [
-  spawn(process.execPath, ['server.js'], { cwd: ROOT, stdio: 'inherit' }),
+  spawn(process.execPath, ['server.js'], { cwd: ROOT, stdio: 'inherit', env: childEnv }),
   spawn(npmCmd, ['exec', '--', 'vite'], { cwd: ROOT, stdio: 'inherit' }),
 ];
 

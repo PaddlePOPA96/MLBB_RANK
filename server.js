@@ -5,15 +5,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
+const { verifyRuntime, verifyDevLock } = require('./scripts/verify-build.js');
+
+// Dev memakai source (wajib hash + source lock); build produksi menanam define "0" sehingga verifyRuntime selalu aktif.
+if (process.env.MLBB_DEV === '1') verifyDevLock();
+else verifyRuntime();
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT) || 3456;
-const STATE_FILE = path.join(__dirname, '.state.json');
-const SESSION_FILE = path.join(__dirname, '.session.json');
-const SNAPSHOT_FILE = path.join(__dirname, 'data', 'snapshot.json');
-const PUBLIC_DIR = path.join(__dirname, 'public');
-const DIST_DIR = path.join(__dirname, 'dist');
+const ROOT_DIR = path.basename(__dirname) === 'dist-server' ? path.resolve(__dirname, '..') : __dirname;
+const STATE_FILE = path.join(ROOT_DIR, '.state.json');
+const SESSION_FILE = path.join(ROOT_DIR, '.session.json');
+const SNAPSHOT_FILE = path.join(ROOT_DIR, 'data', 'snapshot.json');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const ICONS_DIR = path.join(PUBLIC_DIR, 'icons');
+const LOGIN_SCRIPT = fs.existsSync(path.join(__dirname, 'login.cjs'))
+  ? path.join(__dirname, 'login.cjs')
+  : path.join(ROOT_DIR, 'login.js');
 
 const MOONTON_BASE_INFO_URL = 'https://sg-api.mobilelegends.com/base/getBaseInfo';
 const MOONTON_HEADERS = {
@@ -899,7 +908,7 @@ const server = http.createServer(async (req, res) => {
 
     // Buka Chrome → login Moonton sekali → token auto-terkirim ke /api/auth/set-token
     if (req.method === 'POST' && pathname === '/api/auth/login') {
-      if (!fs.existsSync(path.join(__dirname, 'login.js'))) {
+      if (!fs.existsSync(LOGIN_SCRIPT)) {
         sendJson(res, 500, { ok: false, error: 'login.js tidak ditemukan.' });
         return;
       }
@@ -908,8 +917,8 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       loginLaunchedAt = Date.now();
-      const child = spawn(process.execPath, [path.join(__dirname, 'login.js')], {
-        cwd: __dirname,
+      const child = spawn(process.execPath, [LOGIN_SCRIPT], {
+        cwd: ROOT_DIR,
         env: { ...process.env, PORT: String(PORT), SERVER_HOST: '127.0.0.1' },
         detached: true,
         stdio: 'ignore',
