@@ -108,7 +108,7 @@ function defaultState() {
     showStreak: false,
     showGoal: false,
     theme: 'esports',
-    syncRankToOverlay: false,
+    syncRankToOverlay: true,
     history: [],
     updatedAt: new Date().toISOString(),
   };
@@ -968,6 +968,35 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+function onAuthSuccess(d, jwt) {
+  const meta = decodeJwtMeta(jwt);
+  saveSession({
+    jwt,
+    roleId: d.roleId ?? meta.roleId ?? null,
+    zoneId: d.zoneId ?? meta.zoneId ?? null,
+    loggedInAt: new Date().toISOString(),
+  });
+  authData = {
+    profile: {
+      name: d.name || 'Unknown Player',
+      avatar: typeof d.avatar === 'string' ? d.avatar : '',
+      level: d.level ?? null,
+      country: d.reg_country || '',
+      roleId: d.roleId ?? meta.roleId ?? null,
+      zoneId: d.zoneId ?? meta.zoneId ?? null,
+      rank: resolveRank(d.rank_level),
+      historyRank: resolveRank(d.history_rank_level),
+    },
+    lastSynced: new Date().toISOString(),
+    error: null,
+    sessionExpired: false,
+  };
+  state.syncRankToOverlay = true;
+  applyAccountRankToOverlay();
+  startAuthPolling();
+  broadcastAuth();
+}
+
     // Langkah 2: masukkan kode verifikasi → login → simpan JWT
     if (req.method === 'POST' && pathname === '/api/auth/verify-code') {
       const body = await readJsonBody(req);
@@ -1003,33 +1032,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 400, { ok: false, error: check.json?.msg || `JWT dari login ditolak saat getBaseInfo (HTTP ${check.status})` });
         return;
       }
-      const meta = decodeJwtMeta(jwt);
-      saveSession({
-        jwt,
-        roleId: d.roleId ?? meta.roleId ?? null,
-        zoneId: d.zoneId ?? meta.zoneId ?? null,
-        loggedInAt: new Date().toISOString(),
-      });
-      authData = {
-        profile: {
-          name: d.name || 'Unknown Player',
-          avatar: typeof d.avatar === 'string' ? d.avatar : '',
-          level: d.level ?? null,
-          country: d.reg_country || '',
-          roleId: d.roleId ?? meta.roleId ?? null,
-          zoneId: d.zoneId ?? meta.zoneId ?? null,
-          rank: resolveRank(d.rank_level),
-          historyRank: resolveRank(d.history_rank_level),
-        },
-        lastSynced: new Date().toISOString(),
-        error: null,
-        sessionExpired: false,
-      };
-      if (state.syncRankToOverlay) {
-        applyAccountRankToOverlay();
-        startAuthPolling();
-      }
-      broadcastAuth();
+      onAuthSuccess(d, jwt);
       sendJson(res, 200, { ok: true, auth: getPublicAuthStatus() });
       return;
     }
@@ -1050,33 +1053,7 @@ const server = http.createServer(async (req, res) => {
         });
         return;
       }
-      const meta = decodeJwtMeta(jwt);
-      saveSession({
-        jwt,
-        roleId: d.roleId ?? meta.roleId ?? null,
-        zoneId: d.zoneId ?? meta.zoneId ?? null,
-        loggedInAt: new Date().toISOString(),
-      });
-      authData = {
-        profile: {
-          name: d.name || 'Unknown Player',
-          avatar: typeof d.avatar === 'string' ? d.avatar : '',
-          level: d.level ?? null,
-          country: d.reg_country || '',
-          roleId: d.roleId ?? meta.roleId ?? null,
-          zoneId: d.zoneId ?? meta.zoneId ?? null,
-          rank: resolveRank(d.rank_level),
-          historyRank: resolveRank(d.history_rank_level),
-        },
-        lastSynced: new Date().toISOString(),
-        error: null,
-        sessionExpired: false,
-      };
-      if (state.syncRankToOverlay) {
-        applyAccountRankToOverlay();
-        startAuthPolling();
-      }
-      broadcastAuth();
+      onAuthSuccess(d, jwt);
       sendJson(res, 200, { ok: true, auth: getPublicAuthStatus() });
       return;
     }
