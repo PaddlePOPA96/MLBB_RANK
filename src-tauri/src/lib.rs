@@ -188,18 +188,22 @@ fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
         PathBuf::from("node")
     };
 
-    let resource_dir = app
-        .path()
-        .resource_dir()
-        .ok()
-        .filter(|d| d.join("server.js").exists())
-        .unwrap_or_else(|| {
-            if exe_dir.join("server.js").exists() {
-                exe_dir.clone()
-            } else {
-                std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
-            }
-        });
+    let res_root = app.path().resource_dir().ok();
+    let candidates: Vec<PathBuf> = [
+        res_root.as_ref().map(|d| d.join("_up_")),
+        res_root,
+        Some(exe_dir.join("_up_")),
+        Some(exe_dir.clone()),
+        std::env::current_dir().ok(),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+
+    let resource_dir = candidates
+        .into_iter()
+        .find(|d| d.join("server.js").exists())
+        .unwrap_or_else(|| exe_dir.clone());
 
     let data_dir = app
         .path()
