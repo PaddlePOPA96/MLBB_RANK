@@ -284,7 +284,22 @@ function applyAccountRankToOverlay(source = 'Auto-sync Moonton') {
   if (state.rankLevel !== nextLevel) {
     const prevLevel = state.rankLevel;
     const prev = resolveRank(prevLevel);
+    const isInitialEmptySync =
+      source === 'Auto-sync Moonton' &&
+      state.wins === 0 &&
+      state.losses === 0 &&
+      state.history.length === 0;
+
     state.rankLevel = nextLevel;
+    if (isInitialEmptySync) {
+      if (state.startRankLevel === prevLevel) {
+        state.startRankLevel = nextLevel;
+      }
+      saveState();
+      broadcastState();
+      return true;
+    }
+
     const delta = calcStarDelta(prevLevel, nextLevel);
     if (source === 'Auto-sync Moonton') {
       if (delta > 0) {
@@ -1055,6 +1070,25 @@ function onAuthSuccess(d, jwt) {
       }
       onAuthSuccess(d, jwt);
       sendJson(res, 200, { ok: true, auth: getPublicAuthStatus() });
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/app/check-update') {
+      if (!process.env.TAURI_BRIDGE_URL) {
+        sendJson(res, 200, {
+          ok: true,
+          status: 'dev',
+          message: 'Cek update otomatis hanya aktif di aplikasi desktop (.exe).',
+        });
+        return;
+      }
+      try {
+        const r = await fetch(`${process.env.TAURI_BRIDGE_URL}/check-update`, { method: 'POST' });
+        const json = await r.json();
+        sendJson(res, 200, json);
+      } catch (err) {
+        sendJson(res, 500, { ok: false, message: `Gagal cek update: ${err.message}` });
+      }
       return;
     }
 

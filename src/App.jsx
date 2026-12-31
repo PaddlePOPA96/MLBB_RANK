@@ -7,15 +7,13 @@ import { Button } from '@astryxdesign/core/Button';
 import { Divider } from '@astryxdesign/core/Divider';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Spinner } from '@astryxdesign/core/Spinner';
-import { VStack } from '@astryxdesign/core/Layout';
-import { useToast } from '@astryxdesign/core/Toast';
-import { getJwtHoursLeft, useActionMutation, useAuthMutations, useDashboardQueries, useLiveSse } from './hooks/useDashboardData.js';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { apiFetch, getJwtHoursLeft, useActionMutation, useAuthMutations, useDashboardQueries, useLiveSse } from './hooks/useDashboardData.js';
 import ProfileButton from './components/ProfileButton.jsx';
 import AccountModal from './components/AccountModal.jsx';
 import MlbbStinger from './components/MlbbStinger.jsx';
 import RankTab from './tabs/RankTab.jsx';
 import HistoryTab from './tabs/HistoryTab.jsx';
-import OverlayTab from './tabs/OverlayTab.jsx';
 import HeroesTab from './tabs/HeroesTab.jsx';
 import AcademyTab from './tabs/AcademyTab.jsx';
 import EsportsTab from './tabs/EsportsTab.jsx';
@@ -26,7 +24,6 @@ const NAV_SECTIONS = [
     items: [
       { id: 'rank', label: 'Rank & W/L', icon: '★', tone: 'blue' },
       { id: 'history', label: 'Log Bintang', icon: '⇅', tone: 'amber', showCount: true },
-      { id: 'overlay', label: 'Overlay OBS', icon: '◈', tone: 'purple' },
     ],
   },
   {
@@ -40,10 +37,26 @@ const NAV_SECTIONS = [
 ];
 
 export default function App({ colorMode = 'dark', onChangeColorMode }) {
-  const showToast = useToast();
+  const showToast = () => {};
   const [tab, setTab] = useState('rank');
   const [activeHero, setActiveHero] = useState('');
   const [accountOpen, setAccountOpen] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    try {
+      const res = await apiFetch('/api/app/check-update', { method: 'POST' });
+      showToast({
+        body: res.message || 'Pengecekan update selesai.',
+        type: res.ok ? (res.status === 'updated' ? 'success' : 'info') : 'error',
+      });
+    } catch (err) {
+      showToast({ body: err.message || 'Gagal cek update.', type: 'error' });
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
 
   useLiveSse(showToast);
   const { ranks, state, auth, heroes, academy, esports } = useDashboardQueries();
@@ -66,7 +79,18 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
           <img src="/bg/mlbb-logo.png" alt="Mobile Legends: Bang Bang" className="ml-nav-logo" />
         </a>
       }
-      endContent={<ProfileButton auth={auth.data} onOpen={() => setAccountOpen(true)} />}
+      endContent={
+        <HStack gap={2} align="center">
+          <Button
+            label="Cek Update"
+            variant="secondary"
+            size="sm"
+            isLoading={checkingUpdate}
+            onClick={handleCheckUpdate}
+          />
+          <ProfileButton auth={auth.data} onOpen={() => setAccountOpen(true)} />
+        </HStack>
+      }
     />
   );
 
@@ -173,9 +197,6 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
               />
             )}
             {tab === 'history' && <HistoryTab state={state.data} onAction={onAction} />}
-            {tab === 'overlay' && (
-              <OverlayTab state={state.data} ranks={ranks.data || []} onAction={onAction} showToast={showToast} />
-            )}
             {tab === 'heroes' && (
               <HeroesTab
                 heroesData={heroes.data}

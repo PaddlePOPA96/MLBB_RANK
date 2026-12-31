@@ -11,7 +11,9 @@ export default function OverlayPage() {
 
   const [state, setState] = useState(null);
   const [popKey, setPopKey] = useState(0);
-  const prevKeyRef = useRef('');
+  const [starFx, setStarFx] = useState(null);
+  const [rankBurn, setRankBurn] = useState(0);
+  const prevRef = useRef({ id: null, stars: null, key: '' });
 
   useEffect(() => {
     document.title = 'MLBB Rank Overlay';
@@ -24,10 +26,17 @@ export default function OverlayPage() {
       if (!next || !next.rank) return;
       const r = next.rank;
       const key = `${r.id}|${r.stars}|${next.wins}|${next.losses}`;
-      if (prevKeyRef.current && prevKeyRef.current !== key) {
+      const prev = prevRef.current;
+      if (prev.key && prev.key !== key) {
         setPopKey((k) => k + 1);
       }
-      prevKeyRef.current = key;
+      if (prev.id != null && r.id != null && prev.id !== r.id) {
+        setRankBurn((k) => k + 1);
+      }
+      if (typeof prev.stars === 'number' && typeof r.stars === 'number' && prev.stars !== r.stars) {
+        setStarFx({ delta: r.stars - prev.stars, key: Date.now() });
+      }
+      prevRef.current = { id: r.id, stars: r.stars, key };
       setState(next);
     };
 
@@ -75,6 +84,18 @@ export default function OverlayPage() {
     };
   }, [isPreview]);
 
+  useEffect(() => {
+    if (!rankBurn) return;
+    const t = setTimeout(() => setRankBurn(0), 1150);
+    return () => clearTimeout(t);
+  }, [rankBurn]);
+
+  useEffect(() => {
+    if (!starFx) return;
+    const t = setTimeout(() => setStarFx(null), 950);
+    return () => clearTimeout(t);
+  }, [starFx]);
+
   const r = state?.rank || { tierClass: 'mythic', icon: '/icons/mythic.png', name: 'Mythic', stars: 0 };
   const theme = lockedTheme || (VALID_THEMES.has(state?.theme) ? state.theme : 'esports');
   const showWL = state ? state.showWL !== false : true;
@@ -85,16 +106,28 @@ export default function OverlayPage() {
   return (
     <div className={`ml-ov-root theme-${theme}`}>
       <div className="wrap">
-        <div key={popKey} className={`badge tier-${r.tierClass || 'mythic'}${popKey > 0 ? ' pop' : ''}`}>
+        <div className={`badge tier-${r.tierClass || 'mythic'}${popKey > 0 ? ' pop' : ''}${rankBurn ? ' is-burning' : ''}`}>
           <span className="ornament tl" aria-hidden="true" />
           <span className="ornament br" aria-hidden="true" />
-          <div className="icon-wrap">
+          <div key={`icon-${rankBurn}`} className={`icon-wrap${rankBurn ? ' is-burning' : ''}`}>
             <img src={r.icon} alt="Rank Icon" />
+            {rankBurn > 0 && (
+              <div className="ov-burn-fx" aria-hidden="true">
+                <span className="ov-ember e1" />
+                <span className="ov-ember e2" />
+                <span className="ov-ember e3" />
+                <span className="ov-ember e4" />
+                <span className="ov-ember e5" />
+              </div>
+            )}
           </div>
           <div className="info">
             <div className="rank-name">{r.name}</div>
             <div className="stars-row">
-              <div className="stars">
+              <div
+                key={`star-${starFx?.key || 0}`}
+                className={`stars${starFx ? (starFx.delta > 0 ? ' is-gain' : ' is-loss') : ''}`}
+              >
                 <svg className="star-svg" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
                 </svg>
@@ -111,6 +144,11 @@ export default function OverlayPage() {
                   <rect x="8" y="9" width="2" height="1" fill="#c97e0a" />
                 </svg>
                 <span>{r.stars}</span>
+                {starFx && (
+                  <span className={`ov-star-delta ${starFx.delta > 0 ? 'pos' : 'neg'}`}>
+                    {starFx.delta > 0 ? `+${starFx.delta}★` : `${starFx.delta}★`}
+                  </span>
+                )}
               </div>
               {showStreak && (
                 <span className={`streak-tag ${st > 0 ? 'win' : 'lose'}`}>

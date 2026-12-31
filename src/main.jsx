@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Theme } from '@astryxdesign/core/theme';
-import { ToastViewport } from '@astryxdesign/core/Toast';
 import { neutralTheme } from '@astryxdesign/theme-neutral';
 import App from './App.jsx';
 import LoginPage from './pages/LoginPage.jsx';
@@ -49,7 +48,6 @@ function ThemedApp() {
         ) : (
           <App colorMode={colorMode} onChangeColorMode={setColorMode} />
         )}
-        <ToastViewport />
       </QueryClientProvider>
     </Theme>
   );
@@ -64,6 +62,11 @@ async function bootstrap() {
       {isOverlay ? <OverlayPage /> : <ThemedApp />}
     </React.StrictMode>
   );
+  const splash = document.getElementById('ml-splash');
+  if (splash) {
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 300);
+  }
 }
 
 bootstrap();

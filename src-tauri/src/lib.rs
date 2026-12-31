@@ -155,14 +155,66 @@ fn open_moonton_login_window(app: &AppHandle) {
         .build();
 }
 
-fn start_login_trigger_server(app: AppHandle) -> Option<u16> {
+fn start_bridge_server(app: AppHandle) -> Option<u16> {
     let listener = TcpListener::bind(("127.0.0.1", 0)).ok()?;
     let port = listener.local_addr().ok()?.port();
     std::thread::spawn(move || {
         for stream in listener.incoming().flatten() {
             let mut s = stream;
-            let mut buf = [0u8; 512];
-            let _ = s.read(&mut buf);
+            let mut buf = [0u8; 1024];
+            let n = s.read(&mut buf).unwrap_or(0);
+            let req = String::from_utf8_lossy(&buf[..n]);
+
+            if req.contains("POST /check-update") {
+                let handle = app.clone();
+                let res_json = tauri::async_runtime::block_on(async move {
+                    match handle.updater() {
+                        Ok(updater) => match updater.check().await {
+                            Ok(Some(update)) => {
+                                let ver = update.version.clone();
+                                match update.download_and_install(|_, _| {}, || {}).await {
+                                    Ok(_) => serde_json::json!({
+                                        "ok": true,
+                                        "status": "updated",
+                                        "version": ver,
+                                        "message": format!("Update v{} selesai diunduh & diinstal. Restart aplikasi untuk menerapkan.", ver)
+                                    }),
+                                    Err(e) => serde_json::json!({
+                                        "ok": false,
+                                        "status": "error",
+                                        "message": format!("Gagal mengunduh update: {}", e)
+                                    }),
+                                }
+                            }
+                            Ok(None) => serde_json::json!({
+                                "ok": true,
+                                "status": "up-to-date",
+                                "message": "Aplikasi sudah menggunakan versi terbaru."
+                            }),
+                            Err(e) => serde_json::json!({
+                                "ok": false,
+                                "status": "error",
+                                "message": format!("Gagal cek update: {}", e)
+                            }),
+                        },
+                        Err(e) => serde_json::json!({
+                            "ok": false,
+                            "status": "error",
+                            "message": format!("Updater tidak aktif: {}", e)
+                        }),
+                    }
+                })
+                .to_string();
+                let http_res = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    res_json.len(),
+                    res_json
+                );
+                let _ = s.write_all(http_res.as_bytes());
+                let _ = s.flush();
+                continue;
+            }
+
             let _ = s.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
             let _ = s.flush();
             let handle = app.clone();
@@ -225,6 +277,7 @@ fn spawn_backend(app: &AppHandle, trigger_port: Option<u16>) -> Option<Child> {
         .env("MLBB_DATA_DIR", data_dir);
 
     if let Some(p) = trigger_port {
+        cmd.env("TAURI_BRIDGE_URL", format!("http://127.0.0.1:{}", p));
         cmd.env("TAURI_LOGIN_TRIGGER_URL", format!("http://127.0.0.1:{}/open-login", p));
     }
 
@@ -251,7 +304,7 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
-            let trigger_port = start_login_trigger_server(app.handle().clone());
+            let trigger_port = start_bridge_server(app.handle().clone());
             let backend = spawn_backend(app.handle(), trigger_port);
             if let Ok(mut guard) = app.state::<ServerChild>().0.lock() {
                 *guard = backend;
