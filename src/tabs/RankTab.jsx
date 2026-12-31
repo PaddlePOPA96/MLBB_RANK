@@ -23,7 +23,20 @@ function StreakBadge({ streak = 0 }) {
   return <Badge variant="neutral" label="Streak 0" />;
 }
 
-export default function RankTab({ state, ranks, activeHero, setActiveHero, onAction, heroes }) {
+export default function RankTab({ state, ranks, activeHero, setActiveHero, onAction, heroes, showToast }) {
+  const [copied, setCopied] = useState(false);
+  const overlayUrl = `${window.location.origin}/overlay`;
+
+  const copyOverlayUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(overlayUrl);
+      setCopied(true);
+      showToast?.({ body: `Link overlay disalin: ${overlayUrl}`, type: 'success' });
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      showToast?.({ body: 'Gagal menyalin link overlay.', type: 'error' });
+    }
+  };
   const r = state?.rank;
   const sr = state?.startRank;
   const gr = state?.goalRank;
@@ -58,8 +71,27 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
         <HStack gap={2} align="center" wrap="wrap">
           {state?.syncRankToOverlay && <Badge variant="warning" label="Auto-sync Aktif (1 mnt)" />}
           <StreakBadge streak={state?.streak || 0} />
+          <Button
+            label={copied ? 'Tersalin!' : 'Salin Link Overlay'}
+            variant="secondary"
+            size="sm"
+            onClick={copyOverlayUrl}
+          />
         </HStack>
       </div>
+
+      <Card padding={4}>
+        <HStack justify="between" align="center" wrap="wrap" gap={3}>
+          <HStack align="center" gap={2} wrap="wrap">
+            <Text type="label" color="secondary">LINK OVERLAY OBS:</Text>
+            <code className="ml-code">{overlayUrl}</code>
+          </HStack>
+          <HStack gap={2}>
+            <Button label={copied ? 'Tersalin!' : 'Salin Link'} variant="primary" size="sm" onClick={copyOverlayUrl} />
+            <Button label="Buka Overlay" variant="secondary" size="sm" href="/overlay" target="_blank" />
+          </HStack>
+        </HStack>
+      </Card>
 
       <Card padding={5}>
         <HStack justify="between" align="center" wrap="wrap" gap={5}>

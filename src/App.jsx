@@ -169,6 +169,7 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
                 activeHero={activeHero}
                 setActiveHero={setActiveHero}
                 onAction={onAction}
+                showToast={showToast}
               />
             )}
             {tab === 'history' && <HistoryTab state={state.data} onAction={onAction} />}
