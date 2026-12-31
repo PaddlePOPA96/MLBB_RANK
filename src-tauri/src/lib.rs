@@ -1,0 +1,290 @@
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::path::PathBuf;
+use std::process::{Child, Command};
+use std::sync::Mutex;
+use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
+use tauri_plugin_updater::UpdaterExt;
+
+const APP_PORT: u16 = 47821;
+const JWT_CALLBACK_PREFIX: &str = "http://127.0.0.1:47821/__tauri_jwt_callback?jwt=";
+
+struct ServerChild(Mutex<Option<Child>>);
+
+impl ServerChild {
+    fn kill(&self) {
+        if let Ok(mut guard) = self.0.lock() {
+            if let Some(mut child) = guard.take() {
+                let _ = child.kill();
+                let _ = child.wait();
+            }
+        }
+    }
+}
+
+fn post_token_to_backend(jwt: &str) {
+    let payload = serde_json::json!({ "jwt": jwt }).to_string();
+    if let Ok(mut stream) = TcpStream::connect(("127.0.0.1", APP_PORT)) {
+        let req = format!(
+            "POST /api/auth/set-token HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+            APP_PORT,
+            payload.len(),
+            payload
+        );
+        let _ = stream.write_all(req.as_bytes());
+        let _ = stream.flush();
+    }
+}
+
+fn percent_decode(input: &str) -> String {
+    let mut out = Vec::with_capacity(input.len());
+    let bytes = input.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            if let Ok(hex) = std::str::from_utf8(&bytes[i + 1..i + 3]) {
+                if let Ok(val) = u8::from_str_radix(hex, 16) {
+                    out.push(val);
+                    i += 3;
+                    continue;
+                }
+            }
+        } else if bytes[i] == b'+' {
+            out.push(b' ');
+            i += 1;
+            continue;
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).to_string()
+}
+
+const LOGIN_CAPTURE_SCRIPT: &str = r#"
+(() => {
+  if (window.__mlbbJwtHooked) return;
+  window.__mlbbJwtHooked = true;
+  const JWT_RE = /[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g;
+  let sent = false;
+
+  function trySubmit(raw) {
+    if (sent || !raw) return;
+    const matches = String(raw).match(JWT_RE);
+    if (!matches) return;
+    for (const token of matches) {
+      if (token.split('.').length === 3 && token.length > 40) {
+        sent = true;
+        window.location.href = 'http://127.0.0.1:47821/__tauri_jwt_callback?jwt=' + encodeURIComponent(token);
+        return;
+      }
+    }
+  }
+
+  function scanStorage() {
+    try {
+      for (const store of [window.localStorage, window.sessionStorage]) {
+        if (!store) continue;
+        for (let i = 0; i < store.length; i++) {
+          trySubmit(store.getItem(store.key(i)));
+        }
+      }
+    } catch {}
+  }
+
+  const origFetch = window.fetch;
+  if (origFetch) {
+    window.fetch = async function(...args) {
+      const res = await origFetch.apply(this, args);
+      try {
+        const clone = res.clone();
+        clone.text().then(trySubmit).catch(() => {});
+      } catch {}
+      return res;
+    };
+  }
+
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(...args) {
+    this.addEventListener('load', () => {
+      try { trySubmit(this.responseText); } catch {}
+    });
+    return origOpen.apply(this, args);
+  };
+
+  setInterval(scanStorage, 1200);
+})();
+"#;
+
+fn open_moonton_login_window(app: &AppHandle) {
+    if let Some(existing) = app.get_webview_window("moonton-login") {
+        let _ = existing.unminimize();
+        let _ = existing.show();
+        let _ = existing.set_focus();
+        return;
+    }
+
+    let url = match "https://www.mobilelegends.com/".parse() {
+        Ok(u) => u,
+        Err(_) => return,
+    };
+
+    let app_for_nav = app.clone();
+    let _ = WebviewWindowBuilder::new(app, "moonton-login", WebviewUrl::External(url))
+        .title("Login Akun Moonton — MLBB Tracker")
+        .inner_size(1020.0, 740.0)
+        .resizable(true)
+        .initialization_script(LOGIN_CAPTURE_SCRIPT)
+        .on_navigation(move |nav_url| {
+            let s = nav_url.as_str();
+            if let Some(encoded_jwt) = s.strip_prefix(JWT_CALLBACK_PREFIX) {
+                let jwt = percent_decode(encoded_jwt);
+                post_token_to_backend(&jwt);
+                let handle = app_for_nav.clone();
+                std::thread::spawn(move || {
+                    if let Some(win) = handle.get_webview_window("moonton-login") {
+                        let _ = win.close();
+                    }
+                    if let Some(main_win) = handle.get_webview_window("main") {
+                        let _ = main_win.set_focus();
+                    }
+                });
+                return false;
+            }
+            true
+        })
+        .build();
+}
+
+fn start_login_trigger_server(app: AppHandle) -> Option<u16> {
+    let listener = TcpListener::bind(("127.0.0.1", 0)).ok()?;
+    let port = listener.local_addr().ok()?.port();
+    std::thread::spawn(move || {
+        for stream in listener.incoming().flatten() {
+            let mut s = stream;
+            let mut buf = [0u8; 512];
+            let _ = s.read(&mut buf);
+            let _ = s.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
+            let _ = s.flush();
+            let handle = app.clone();
+            let _ = app.run_on_main_thread(move || {
+                open_moonton_login_window(&handle);
+            });
+        }
+    });
+    Some(port)
+}
+
+fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| PathBuf::from("."));
+
+    // Sidecar node binary sits next to the main executable in Tauri bundles
+    let sidecar_node = exe_dir.join("node.exe");
+    let node_bin = if sidecar_node.exists() {
+        sidecar_node
+    } else {
+        PathBuf::from("node")
+    };
+
+    let resource_dir = app
+        .path()
+        .resource_dir()
+        .ok()
+        .filter(|d| d.join("server.js").exists())
+        .unwrap_or_else(|| {
+            if exe_dir.join("server.js").exists() {
+                exe_dir.clone()
+            } else {
+                std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
+            }
+        });
+
+    let data_dir = app
+        .path()
+        .app_data_dir()
+        .unwrap_or_else(|_| resource_dir.clone());
+
+    (node_bin, resource_dir, data_dir)
+}
+
+fn spawn_backend(app: &AppHandle, trigger_port: Option<u16>) -> Option<Child> {
+    let (node_bin, resource_dir, data_dir) = resolve_backend_paths(app);
+    let server_js = resource_dir.join("server.js");
+
+    let mut cmd = Command::new(node_bin);
+    cmd.arg(server_js)
+        .current_dir(&resource_dir)
+        .env("PORT", APP_PORT.to_string())
+        .env("HOST", "127.0.0.1")
+        .env("MLBB_DATA_DIR", data_dir);
+
+    if let Some(p) = trigger_port {
+        cmd.env("TAURI_LOGIN_TRIGGER_URL", format!("http://127.0.0.1:{}/open-login", p));
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+
+    cmd.spawn().ok()
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    let app = tauri::Builder::default()
+        .manage(ServerChild(Mutex::new(None)))
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(win) = app.get_webview_window("main") {
+                let _ = win.unminimize();
+                let _ = win.show();
+                let _ = win.set_focus();
+            }
+        }))
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .setup(|app| {
+            let trigger_port = start_login_trigger_server(app.handle().clone());
+            let backend = spawn_backend(app.handle(), trigger_port);
+            if let Ok(mut guard) = app.state::<ServerChild>().0.lock() {
+                *guard = backend;
+            }
+
+            // Wait briefly for local Node server to bind before navigating
+            for _ in 0..60 {
+                if TcpStream::connect(("127.0.0.1", APP_PORT)).is_ok() {
+                    break;
+                }
+                std::thread::sleep(std::time::Duration::from_millis(50));
+            }
+
+            if let Some(win) = app.get_webview_window("main") {
+                let url = format!("http://127.0.0.1:{}", APP_PORT);
+                if let Ok(parsed) = url.parse() {
+                    let _ = win.navigate(parsed);
+                }
+            }
+
+            let update_handle = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                if let Ok(updater) = update_handle.updater() {
+                    if let Ok(Some(update)) = updater.check().await {
+                        let _ = update.download_and_install(|_, _| {}, || {}).await;
+                    }
+                }
+            });
+            Ok(())
+        })
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application");
+
+    app.run(|app_handle, event| match event {
+        RunEvent::ExitRequested { .. } | RunEvent::Exit => {
+            app_handle.state::<ServerChild>().kill();
+        }
+        _ => {}
+    });
+}

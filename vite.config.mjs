@@ -11,9 +11,9 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://127.0.0.1:3456',
-      '/icons': 'http://127.0.0.1:3456',
-      '/bg': 'http://127.0.0.1:3456',
+      '/api': 'http://127.0.0.1:47821',
+      '/icons': 'http://127.0.0.1:47821',
+      '/bg': 'http://127.0.0.1:47821',
     },
   },
 });

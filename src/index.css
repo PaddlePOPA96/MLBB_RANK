@@ -817,20 +817,191 @@ body,
 
 /* Login Page */
 .ml-login-shell {
+  position: relative;
   min-height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--ml-bg);
   color: var(--ml-ink);
+  overflow-x: hidden;
+  background-color: #09101c;
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 26, 0.42) 0%, rgba(8, 14, 26, 0.78) 100%),
+    url('/bg/mlbb-dark.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[data-theme='light'] .ml-login-shell {
+  background-color: #e9f1f7;
+  background-image:
+    linear-gradient(180deg, rgba(244, 248, 252, 0.72) 0%, rgba(226, 239, 246, 0.68) 100%),
+    url('/bg/mlbb-dark.png');
+}
+
+.ml-login-shell::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.16), transparent 50%);
+  animation: mlAmbientFloat 12s ease-in-out infinite alternate;
+  z-index: 0;
 }
 
 .ml-login-wrap {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 440px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.ml-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: mlAppSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ml-login-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+}
+
+.ml-login-card-1 {
+  animation: mlAppSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.ml-login-card-2 {
+  animation: mlAppSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.ml-login-wrap .astryx-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.ml-login-wrap .astryx-card:hover {
+  transform: translateY(-2px);
+}
+
+.ml-tab-enter {
+  animation: mlAppSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* MLBB Logo Stinger Transition */
+.ml-stinger {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  overflow: hidden;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ml-stinger.is-exiting {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.ml-stinger-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #111c33 0%, #070b14 75%);
+}
+
+.ml-stinger-sweep {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(56, 189, 248, 0.18) 50%, transparent 65%);
+  animation: mlStingerSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ml-stinger-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mlStingerLogoIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ml-stinger-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(59, 130, 246, 0) 70%);
+  animation: mlStingerPulse 1.6s ease-in-out infinite;
+}
+
+.ml-stinger-logo {
+  position: relative;
+  width: min(260px, 62vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes mlAppSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mlAmbientFloat {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+  }
+}
+
+@keyframes mlStingerLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mlStingerPulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes mlStingerSweep {
+  0% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(60%);
+  }
 }

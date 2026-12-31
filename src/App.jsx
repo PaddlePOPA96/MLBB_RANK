@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppShell } from '@astryxdesign/core/AppShell';
 import { TopNav } from '@astryxdesign/core/TopNav';
 import { SideNav, SideNavHeading } from '@astryxdesign/core/SideNav';
@@ -12,6 +12,7 @@ import { useToast } from '@astryxdesign/core/Toast';
 import { getJwtHoursLeft, useActionMutation, useAuthMutations, useDashboardQueries, useLiveSse } from './hooks/useDashboardData.js';
 import ProfileButton from './components/ProfileButton.jsx';
 import AccountModal from './components/AccountModal.jsx';
+import MlbbStinger from './components/MlbbStinger.jsx';
 import RankTab from './tabs/RankTab.jsx';
 import HistoryTab from './tabs/HistoryTab.jsx';
 import OverlayTab from './tabs/OverlayTab.jsx';
@@ -111,6 +112,20 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
   );
 
   const isLoading = state.isLoading || ranks.isLoading;
+  const [stingerDone, setStingerDone] = useState(false);
+  const [stingerExiting, setStingerExiting] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading && !stingerDone) {
+      const t1 = setTimeout(() => setStingerExiting(true), 220);
+      const t2 = setTimeout(() => setStingerDone(true), 640);
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+      };
+    }
+  }, [isLoading, stingerDone]);
+
   const jwtHoursLeft = auth.data?.loggedIn ? getJwtHoursLeft(auth.data?.jwtExp) : null;
   const showJwtWarning = Boolean(
     auth.data?.sessionExpired || (jwtHoursLeft !== null && jwtHoursLeft < 24)
@@ -118,13 +133,14 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
 
   return (
     <>
+      <MlbbStinger visible={!stingerDone} exiting={stingerExiting} />
       <AppShell topNav={topNav} sideNav={sideNav} contentPadding={5} variant="wash" height="fill">
         {isLoading ? (
           <VStack align="center" justify="center" style={{ minHeight: 320 }}>
             <Spinner />
           </VStack>
         ) : (
-          <VStack gap={4}>
+          <VStack gap={4} key={tab} className="ml-tab-enter">
             {showJwtWarning && (
               <Banner
                 status={auth.data?.sessionExpired ? 'error' : 'warning'}

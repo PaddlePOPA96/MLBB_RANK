@@ -12,7 +12,7 @@ const http = require('node:http');
 const path = require('node:path');
 
 const SERVER_HOST = process.env.SERVER_HOST || '127.0.0.1';
-const SERVER_PORT = Number(process.env.PORT) || 3456;
+const SERVER_PORT = Number(process.env.PORT) || 47821;
 const BROWSER_CANDIDATES = [
   process.env.CHROME_PATH,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

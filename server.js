@@ -7,9 +7,13 @@ const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
 
 const HOST = process.env.HOST || '127.0.0.1';
-const PORT = Number(process.env.PORT) || 3456;
-const STATE_FILE = path.join(__dirname, '.state.json');
-const SESSION_FILE = path.join(__dirname, '.session.json');
+const PORT = Number(process.env.PORT) || 47821;
+const DATA_DIR = process.env.MLBB_DATA_DIR ? path.resolve(process.env.MLBB_DATA_DIR) : __dirname;
+if (process.env.MLBB_DATA_DIR) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+const STATE_FILE = path.join(DATA_DIR, '.state.json');
+const SESSION_FILE = path.join(DATA_DIR, '.session.json');
 const SNAPSHOT_FILE = path.join(__dirname, 'data', 'snapshot.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -897,14 +901,28 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Buka Chrome → login Moonton sekali → token auto-terkirim ke /api/auth/set-token
+    // Buka jendela login Moonton (WebView Tauri jika tersedia, fallback Chrome login.js)
     if (req.method === 'POST' && pathname === '/api/auth/login') {
-      if (!fs.existsSync(path.join(__dirname, 'login.js'))) {
-        sendJson(res, 500, { ok: false, error: 'login.js tidak ditemukan.' });
+      if (Date.now() - loginLaunchedAt < 5_000) {
+        sendJson(res, 409, { ok: false, error: 'Jendela login Moonton baru saja dibuka. Selesaikan login di sana dulu.' });
         return;
       }
-      if (Date.now() - loginLaunchedAt < 30_000) {
-        sendJson(res, 409, { ok: false, error: 'Jendela login Moonton baru saja dibuka. Selesaikan login di sana dulu.' });
+      if (process.env.TAURI_LOGIN_TRIGGER_URL) {
+        loginLaunchedAt = Date.now();
+        try {
+          const r = await fetch(process.env.TAURI_LOGIN_TRIGGER_URL, { method: 'POST' });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          sendJson(res, 200, {
+            ok: true,
+            msg: 'Jendela login Moonton (WebView) dibuka. Silakan login, data akun akan masuk otomatis.',
+          });
+        } catch (err) {
+          sendJson(res, 500, { ok: false, error: `Gagal membuka WebView login: ${err.message}` });
+        }
+        return;
+      }
+      if (!fs.existsSync(path.join(__dirname, 'login.js'))) {
+        sendJson(res, 500, { ok: false, error: 'login.js tidak ditemukan.' });
         return;
       }
       loginLaunchedAt = Date.now();

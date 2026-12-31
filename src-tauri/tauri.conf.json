@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MLBB Rank Tracker",
+  "version": "1.0.0",
+  "identifier": "com.mlbb.ranktracker",
+  "build": {
+    "beforeDevCommand": "npm run build",
+    "devUrl": "http://127.0.0.1:47821",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MLBB Rank Tracker",
+        "width": 1280,
+        "height": 800,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "MLBB Rank Tracker",
+    "shortDescription": "MLBB Rank Tracker Desktop App",
+    "longDescription": "Desktop application and OBS overlay controller for tracking Mobile Legends Bang Bang rank progress.",
+    "externalBin": ["binaries/node"],
+    "resources": [
+      "../server.js",
+      "../data/snapshot.json",
+      "../dist/**/*",
+      "../public/**/*"
+    ],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBFN0E5MUU0RUUyQjI3MTYKUldRV0p5dnU1SkY2RHFzc0hyZEFEaXJTMTc2RXFhMDBtWXNPTndOM2lkL095VUIwbEQrY1NjQjkK",
+      "endpoints": [
+        "https://github.com/PaddlePOPA96/MLBB_RANK/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

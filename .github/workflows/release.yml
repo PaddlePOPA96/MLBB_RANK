@@ -1,0 +1,68 @@
+name: Release MLBB Tracker
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare Node.js sidecar binary
+        shell: pwsh
+        run: |
+          $nodePath = (Get-Command node).Source
+          New-Item -ItemType Directory -Force -Path "src-tauri/binaries" | Out-Null
+          Copy-Item -Path $nodePath -Destination "src-tauri/binaries/node-x86_64-pc-windows-msvc.exe" -Force
+
+      - name: Build Tauri & Publish Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MLBB_BUILD_KEY: ${{ secrets.MLBB_BUILD_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'MLBB Tracker ${{ github.ref_name }}'
+          releaseBody: 'Installer standalone Windows (`MLBB Tracker.exe`) + auto-updater artifacts.'
+          releaseDraft: false
+          prerelease: false
+
+      - name: Upload clean-named MLBB Tracker.exe
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $nsisDir = "src-tauri/target/release/bundle/nsis"
+          $setup = Get-ChildItem -Path $nsisDir -Filter "*-setup.exe" | Select-Object -First 1
+          if ($setup) {
+            $cleanPath = Join-Path $nsisDir "MLBB Tracker.exe"
+            Copy-Item -Path $setup.FullName -Destination $cleanPath -Force
+            gh release upload "${{ github.ref_name }}" "$cleanPath" --clobber
+          }

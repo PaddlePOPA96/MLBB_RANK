@@ -9,8 +9,8 @@ const KEY_FILE = path.join(ROOT, '.build-key');
 const OUT_DIR = path.join(ROOT, 'dist');
 
 // Salted scrypt hash dari kode build unik lokal (plaintext hanya ada di .build-key / env MLBB_BUILD_KEY)
-const BUILD_KEY_SALT = 'bfd03aaf0043fcbf9d7775964424eef2';
-const BUILD_KEY_HASH = '3150cd4e5745cf873da8d8badabae97b38f22b0916eb7369a96fe91fb95b8dd7';
+const BUILD_KEY_SALT = '36f269c6b84499029b0111909e6f89e9';
+const BUILD_KEY_HASH = '8affbb58aace564c0429f22e9b9a3c2fa10cdf33d522e7ed9f05201f1bc134a9';
 
 function loadCandidateKey() {
   if (typeof process.env.MLBB_BUILD_KEY === 'string') {

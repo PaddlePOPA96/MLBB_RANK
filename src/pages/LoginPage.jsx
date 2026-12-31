@@ -9,8 +9,10 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { apiFetch } from '../hooks/useDashboardData.js';
+import MlbbStinger from '../components/MlbbStinger.jsx';
 
 export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
+  const [stingerVisible, setStingerVisible] = useState(false);
   const [step, setStep] = useState(1);
   const [roleId, setRoleId] = useState('');
   const [zoneId, setZoneId] = useState('');
@@ -39,12 +41,19 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
     zoneRef.current = zoneId.trim();
   }, [roleId, zoneId]);
 
+  const goToDashboard = () => {
+    setStingerVisible(true);
+    setTimeout(() => {
+      window.location.href = '/dashboard';
+    }, 520);
+  };
+
   useEffect(() => {
     document.title = 'MLBB Rank Tracker — Login';
 
     apiFetch('/api/auth/status')
       .then((st) => {
-        if (st.loggedIn) window.location.href = '/dashboard';
+        if (st.loggedIn) goToDashboard();
       })
       .catch(() => {});
 
@@ -148,9 +157,7 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
         setStep2Alert({ status: 'error', msg: data.error || 'Kode salah / gagal login.' });
       } else {
         setStep2Alert({ status: 'success', msg: 'Berhasil! Mengarahkan ke dashboard...' });
-        setTimeout(() => {
-          window.location.href = '/dashboard';
-        }, 500);
+        goToDashboard();
       }
     } catch (err) {
       setStep2Alert({ status: 'error', msg: err.message });
@@ -161,11 +168,11 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
 
   const handleAutoLogin = async () => {
     setAutoBusy(true);
-    setAutoAlert({ status: 'info', msg: 'Membuka Chrome... silakan login normal di jendela Chrome.' });
+    setAutoAlert({ status: 'info', msg: 'Membuka jendela login Moonton (WebView)... silakan login di sana.' });
     try {
       const data = await apiFetch('/api/auth/login', { method: 'POST' });
       if (!data.ok) {
-        setAutoAlert({ status: 'error', msg: data.error || 'Gagal membuka Chrome.' });
+        setAutoAlert({ status: 'error', msg: data.error || 'Gagal membuka jendela login.' });
         setAutoBusy(false);
         return;
       }
@@ -175,7 +182,7 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
           const st = await apiFetch('/api/auth/status');
           if (st.loggedIn) {
             clearInterval(iv);
-            window.location.href = '/dashboard';
+            goToDashboard();
           } else if (Date.now() > deadline) {
             clearInterval(iv);
             setAutoAlert({ status: 'error', msg: 'Timeout 5 menit, belum ada token.' });
@@ -204,7 +211,7 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
         body: JSON.stringify({ jwt: jwtInput.trim() }),
       });
       if (data.ok) {
-        window.location.href = '/dashboard';
+        goToDashboard();
       } else {
         setJwtAlert({ status: 'error', msg: data.error || 'JWT ditolak.' });
       }
@@ -217,15 +224,18 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
 
   return (
     <div className="ml-login-shell">
+      <MlbbStinger visible={stingerVisible} />
       <div className="ml-login-wrap">
-        <VStack align="center" gap={1}>
-          <Heading level={1}>MLBB Rank Tracker</Heading>
+        <div className="ml-login-brand">
+          <img src="/bg/mlbb-logo.png" alt="Mobile Legends: Bang Bang" className="ml-login-logo" />
+          <Heading level={1}>MLBB Tracker</Heading>
           <Text type="supporting" color="secondary">
             Login langsung ke akun Moonton — tanpa proxy pihak ketiga.
           </Text>
-        </VStack>
+        </div>
 
         {step === 1 ? (
+          <div className="ml-login-card-1">
           <Card padding={5}>
             <VStack gap={4}>
               <Heading level={3}>Login Verification Code</Heading>
@@ -261,7 +271,9 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
               </Text>
             </VStack>
           </Card>
+          </div>
         ) : (
+          <div className="ml-login-card-1">
           <Card padding={5}>
             <VStack gap={4}>
               <Heading level={3}>Masukkan Kode Verifikasi</Heading>
@@ -289,13 +301,15 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
               <Button label="← Kembali" variant="secondary" width="100%" onClick={() => setStep(1)} />
             </VStack>
           </Card>
+          </div>
         )}
 
+        <div className="ml-login-card-2">
         <Card padding={5}>
           <VStack gap={3}>
             <Divider label="Opsi lain" />
             <Button
-              label="Login Otomatis (buka Chrome)"
+              label="Login Otomatis (WebView)"
               variant="secondary"
               width="100%"
               isLoading={autoBusy}
@@ -334,7 +348,7 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
 
             <Divider />
             <HStack justify="between" align="center" wrap="wrap" gap={2}>
-              <Button label="Lanjut tanpa login →" variant="ghost" size="sm" href="/dashboard" />
+              <Button label="Lanjut tanpa login →" variant="ghost" size="sm" onClick={goToDashboard} />
               <SegmentedControl label="Mode tampilan" size="sm" value={colorMode} onChange={(next) => onChangeColorMode?.(next)}>
                 <SegmentedControlItem value="light" label="Light" />
                 <SegmentedControlItem value="dark" label="Dark" />
@@ -342,6 +356,7 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
             </HStack>
           </VStack>
         </Card>
+        </div>
       </div>
     </div>
   );
