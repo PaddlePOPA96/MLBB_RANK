@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.js",
     "build": "node scripts/verify-build.js && vite build && node scripts/verify-build.js --stamp",
     "preview": "vite preview",
+    "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build && node -e \"const fs=require('fs'),p=require('path'),d='src-tauri/target/release/bundle/nsis';const f=fs.readdirSync(d).find(x=>x.endsWith('-setup.exe'));if(f)fs.renameSync(p.join(d,f),p.join(d,'MLBB Tracker.exe'))\""
   },
