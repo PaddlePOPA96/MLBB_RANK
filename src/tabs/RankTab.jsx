@@ -5,10 +5,19 @@ import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
-import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
+import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { Selector } from '@astryxdesign/core/Selector';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { copyText } from '../hooks/useDashboardData.js';
+
+const GOAL_PRESETS = [
+  { label: 'Road to Mythic', rankId: 'mythic', stars: 0 },
+  { label: 'Road to Honor', rankId: 'honor', stars: 25 },
+  { label: 'Road to Glory', rankId: 'glory', stars: 50 },
+  { label: 'Road to Immortal', rankId: 'immortal', stars: 100 },
+];
 
 function rankOptions(ranks) {
   return ranks.map((r) => ({
@@ -24,36 +33,31 @@ function StreakBadge({ streak = 0 }) {
 }
 
 export default function RankTab({ state, ranks, activeHero, setActiveHero, onAction, heroes, showToast }) {
-  const [copied, setCopied] = useState(false);
-  const overlayUrl = `${window.location.origin}/overlay`;
-
-  const copyOverlayUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(overlayUrl);
-      setCopied(true);
-      showToast?.({ body: `Link overlay disalin: ${overlayUrl}`, type: 'success' });
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      showToast?.({ body: 'Gagal menyalin link overlay.', type: 'error' });
-    }
-  };
   const r = state?.rank;
   const sr = state?.startRank;
   const gr = state?.goalRank;
-  const [selectedRankId, setSelectedRankId] = useState(r?.id || 'legend-5');
-  const [stars, setStars] = useState(r?.stars ?? 0);
-  const [setAsStart, setSetAsStart] = useState(false);
+  const [goalLabel, setGoalLabel] = useState(state?.goalLabel || 'Road to Glory');
+  const [goalRankId, setGoalRankId] = useState(gr?.id || 'glory');
+  const [goalStars, setGoalStars] = useState(gr?.stars ?? 50);
+  const [copied, setCopied] = useState(false);
+  const [confirmMode, setConfirmMode] = useState(null); // 'wl' | 'session' | null
+  const overlayUrl = `${window.location.origin}/overlay`;
+
+  const copyOverlayUrl = async () => {
+    await copyText(overlayUrl, showToast, `Link overlay disalin: ${overlayUrl}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   useEffect(() => {
-    if (r) {
-      setSelectedRankId(r.id);
-      setStars(r.stars);
+    if (state?.goalLabel) setGoalLabel(state.goalLabel);
+    if (gr) {
+      setGoalRankId(gr.id);
+      setGoalStars(gr.stars);
     }
-  }, [r?.id, r?.stars]);
+  }, [state?.goalLabel, gr?.id, gr?.stars]);
 
-  const selRank = ranks.find((x) => x.id === selectedRankId);
-  const minS = selRank?.minStars ?? 0;
-  const maxS = selRank?.maxStars ?? 9999;
+  const selGoal = ranks.find((x) => x.id === goalRankId);
 
   const targetText = gr ? `${gr.name} ★${gr.stars}` : `${state?.goalStars ?? 50} ★`;
   const remText = state?.goalRemaining === 0 ? 'Tercapai!' : `kurang ${state?.goalRemaining ?? 0}★ • ${state?.goalPct ?? 0}%`;
@@ -219,19 +223,13 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
               label="Reset W/L"
               variant="secondary"
               size="sm"
-              onClick={() => {
-                if (confirm('Reset W/L dan streak ke 0?')) onAction({ type: 'reset-wl' }, 'W/L direset');
-              }}
+              onClick={() => setConfirmMode('wl')}
             />
             <Button
               label="Reset Sesi (W/L + Log)"
               variant="secondary"
               size="sm"
-              onClick={() => {
-                if (confirm('Reset W/L, streak, dan seluruh log bintang sesi? (Rank tetap)')) {
-                  onAction({ type: 'reset-session' }, 'Sesi direset');
-                }
-              }}
+              onClick={() => setConfirmMode('session')}
             />
           </HStack>
         </VStack>
@@ -240,53 +238,94 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
       <Card padding={5}>
         <VStack gap={4}>
           <HStack justify="between" align="center" wrap="wrap" gap={2}>
-            <Heading level={3}>Set Rank Manual</Heading>
-            <Text type="supporting" color="secondary">
-              Menimpa rank, mencatat perubahan bintang ke log, &amp; mematikan Auto-sync.
-            </Text>
+            <Heading level={3}>Target Push Rank</Heading>
+            <Button
+              label="Set Titik Awal = Rank Sekarang"
+              variant="secondary"
+              size="sm"
+              onClick={() => onAction({ type: 'set-start-rank', useCurrent: true }, 'Titik awal diperbarui')}
+            />
+          </HStack>
+
+          <Text type="supporting" color="secondary">
+            {sr && gr
+              ? `Titik awal: ${sr.name} ★${sr.stars} → Target: ${gr.name} ★${gr.stars} (${state?.goalCurrent ?? 0}/${state?.goalTotal ?? 0}★, ${state?.goalPct ?? 0}%)`
+              : '—'}
+          </Text>
+
+          <HStack gap={2} wrap="wrap">
+            {GOAL_PRESETS.map((p) => (
+              <Button
+                key={p.rankId}
+                label={p.label}
+                variant="secondary"
+                size="sm"
+                onClick={() => onAction({ type: 'set-goal', goalLabel: p.label, goalRankId: p.rankId, goalStars: p.stars }, 'Target diperbarui')}
+              />
+            ))}
           </HStack>
 
           <HStack gap={3} align="end" wrap="wrap">
-            <div style={{ minWidth: 260, flex: 1 }}>
+            <div style={{ minWidth: 220, flex: 1 }}>
+              <TextInput label="Label Target" value={goalLabel} onChange={setGoalLabel} width="100%" />
+            </div>
+            <div style={{ minWidth: 240, flex: 1 }}>
               <Selector
-                label="Rank"
+                label="Rank Target"
                 options={rankOptions(ranks)}
-                value={selectedRankId}
+                value={goalRankId}
                 hasSearch
                 onChange={(val) => {
-                  setSelectedRankId(val);
+                  setGoalRankId(val);
                   const next = ranks.find((x) => x.id === val);
-                  if (next) setStars((cur) => Math.min(next.maxStars, Math.max(next.minStars, cur)));
+                  if (next) setGoalStars(next.minStars);
                 }}
                 width="100%"
               />
             </div>
-            <div style={{ width: 170 }}>
+            <div style={{ width: 160 }}>
               <NumberInput
-                label={selRank?.id === 'immortal' ? `Bintang (${minS}+)` : `Bintang (${minS}-${maxS})`}
-                value={stars}
-                min={minS}
-                max={maxS}
+                label="Bintang Target"
+                value={goalStars}
+                min={selGoal?.minStars ?? 0}
+                max={selGoal?.maxStars ?? 9999}
                 isIntegerOnly
                 hasNumberSteppers
-                onChange={(val) => setStars(Number.isFinite(val) ? val : minS)}
+                onChange={(val) => setGoalStars(Number.isFinite(val) ? val : 0)}
                 width="100%"
               />
             </div>
             <Button
-              label="Terapkan Rank"
+              label="Simpan Target"
               variant="primary"
-              onClick={() => onAction({ type: 'set-rank', rankId: selectedRankId, stars, setAsStart }, 'Rank diperbarui')}
+              onClick={() => onAction({ type: 'set-goal', goalLabel, goalRankId, goalStars }, 'Target disimpan')}
             />
           </HStack>
-
-          <CheckboxInput
-            label="Jadikan rank ini sebagai titik awal progress target"
-            value={setAsStart}
-            onChange={(checked) => setSetAsStart(checked)}
-          />
         </VStack>
       </Card>
+      <AlertDialog
+        isOpen={Boolean(confirmMode)}
+        onOpenChange={(open) => {
+          if (!open) setConfirmMode(null);
+        }}
+        title={confirmMode === 'session' ? 'Reset seluruh sesi?' : 'Reset W/L dan Streak?'}
+        description={
+          confirmMode === 'session'
+            ? 'Angka Win, Lose, Streak, dan seluruh riwayat Log Bintang akan dihapus. Rank saat ini tetap dipertahankan.'
+            : 'Angka Win, Lose, dan Streak akan dikembalikan ke 0. Riwayat Log Bintang dan Rank tetap aman.'
+        }
+        actionLabel={confirmMode === 'session' ? 'Ya, Reset Sesi' : 'Ya, Reset W/L'}
+        cancelLabel="Batal"
+        actionVariant="destructive"
+        onAction={() => {
+          if (confirmMode === 'session') {
+            onAction({ type: 'reset-session' }, 'Sesi direset');
+          } else if (confirmMode === 'wl') {
+            onAction({ type: 'reset-wl' }, 'W/L direset');
+          }
+          setConfirmMode(null);
+        }}
+      />
     </div>
   );
 }

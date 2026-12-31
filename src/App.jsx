@@ -26,7 +26,7 @@ const NAV_SECTIONS = [
     items: [
       { id: 'rank', label: 'Rank & W/L', icon: '★', tone: 'blue' },
       { id: 'history', label: 'Log Bintang', icon: '⇅', tone: 'amber', showCount: true },
-      { id: 'overlay', label: 'Target & Overlay', icon: '◈', tone: 'purple' },
+      { id: 'overlay', label: 'Overlay OBS', icon: '◈', tone: 'purple' },
     ],
   },
   {

@@ -3,6 +3,7 @@ import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
+import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Table } from '@astryxdesign/core/Table';
 import { HStack } from '@astryxdesign/core/Layout';
@@ -18,6 +19,7 @@ function chipClassFor(result) {
 export default function HistoryTab({ state, onAction }) {
   const items = state?.history || [];
   const [filter, setFilter] = useState('all');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   const stats = useMemo(() => {
     let added = 0;
@@ -89,9 +91,7 @@ export default function HistoryTab({ state, onAction }) {
           variant="secondary"
           size="sm"
           isDisabled={items.length === 0}
-          onClick={() => {
-            if (confirm('Hapus semua log riwayat bintang?')) onAction({ type: 'clear-history' }, 'Log dihapus');
-          }}
+          onClick={() => setClearConfirmOpen(true)}
         />
       </div>
 
@@ -141,6 +141,20 @@ export default function HistoryTab({ state, onAction }) {
       <Card padding={4}>
         <Table data={filtered} columns={columns} idKey="id" hasHover density="balanced" />
       </Card>
+
+      <AlertDialog
+        isOpen={clearConfirmOpen}
+        onOpenChange={setClearConfirmOpen}
+        title="Hapus semua log riwayat bintang?"
+        description="Seluruh catatan penambahan dan pengurangan bintang pada sesi ini akan dihapus permanen."
+        actionLabel="Ya, Hapus Semua"
+        cancelLabel="Batal"
+        actionVariant="destructive"
+        onAction={() => {
+          onAction({ type: 'clear-history' }, 'Log dihapus');
+          setClearConfirmOpen(false);
+        }}
+      />
     </div>
   );
 }
