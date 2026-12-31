@@ -45,7 +45,7 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
   const [activeHero, setActiveHero] = useState('');
   const [accountOpen, setAccountOpen] = useState(false);
 
-  useLiveSse();
+  useLiveSse(showToast);
   const { ranks, state, auth, heroes, academy, esports } = useDashboardQueries();
   const actionMutation = useActionMutation(showToast);
   const authMutations = useAuthMutations(showToast);

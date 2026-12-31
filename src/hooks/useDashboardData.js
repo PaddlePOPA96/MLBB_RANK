@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export const QUERY_KEYS = {
@@ -59,9 +59,12 @@ export function useDashboardQueries() {
   return { ranks, state, auth, heroes, academy, esports };
 }
 
-export function useLiveSse() {
+export function useLiveSse(showToast) {
   const queryClient = useQueryClient();
   const [connected, setConnected] = useState(false);
+  const lastHistoryIdRef = useRef(undefined);
+  const showToastRef = useRef(showToast);
+  showToastRef.current = showToast;
 
   useEffect(() => {
     let es = null;
@@ -88,7 +91,25 @@ export function useLiveSse() {
 
       source.onmessage = (evt) => {
         try {
-          queryClient.setQueryData(QUERY_KEYS.state, JSON.parse(evt.data));
+          const nextState = JSON.parse(evt.data);
+          const latest = nextState?.history?.[0];
+          const latestId = latest?.id ?? null;
+
+          if (lastHistoryIdRef.current !== undefined && latest && latestId && latestId !== lastHistoryIdRef.current) {
+            if (latest.deltaStars > 0) {
+              showToastRef.current?.({
+                body: `★ +${latest.deltaStars} Bintang → ${latest.rankName} ★${latest.starsAfter}${latest.note ? ` (${latest.note})` : ''}`,
+                type: 'success',
+              });
+            } else if (latest.deltaStars < 0) {
+              showToastRef.current?.({
+                body: `★ ${latest.deltaStars} Bintang → ${latest.rankName} ★${latest.starsAfter}${latest.note ? ` (${latest.note})` : ''}`,
+                type: 'warning',
+              });
+            }
+          }
+          lastHistoryIdRef.current = latestId;
+          queryClient.setQueryData(QUERY_KEYS.state, nextState);
         } catch {
           // Ignore malformed event
         }
