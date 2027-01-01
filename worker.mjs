@@ -3,6 +3,12 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    if (request.method === "GET" && pathname === "/overlay") {
+      return new Response(OVERLAY_HTML, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+
     if (request.method === "GET" && pathname === "/callback") {
       return handleTikTokCallback(url, env);
     }
@@ -186,6 +192,137 @@ function htmlResponse(title, message, status = 200) {
     { status, headers: { "Content-Type": "text/html; charset=utf-8" } }
   );
 }
+
+const OVERLAY_HTML = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLBB Rank Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: transparent; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #f8fafc; }
+    .wrap { display: inline-flex; flex-direction: column; gap: 8px; padding: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 10px 16px; border-radius: 14px;
+      background: rgba(11, 18, 32, 0.88);
+      border: 1px solid rgba(148, 197, 255, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .icon { width: 52px; height: 52px; object-fit: contain; }
+    .info { display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
+    .rank-name { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; color: #f8fafc; }
+    .stars-row { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #ffd84d; }
+    .streak { font-size: 12px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .streak.win { background: rgba(22, 163, 74, 0.25); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.35); }
+    .streak.lose { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
+    .divider { width: 1px; height: 34px; background: rgba(148, 163, 184, 0.25); }
+    .wl-box { display: flex; gap: 12px; align-items: center; }
+    .wl-item { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+    .wl-lbl { font-size: 11px; font-weight: 700; opacity: 0.8; }
+    .wl-val { font-size: 17px; font-weight: 800; }
+    .wl-item.win { color: #86efac; }
+    .wl-item.lose { color: #fca5a5; }
+    .goal-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: rgba(11, 18, 32, 0.84); border: 1px solid rgba(148, 197, 255, 0.2);
+    }
+    .goal-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; min-width: 80px; }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width 0.3s ease; }
+    .status { font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge" id="badge">
+      <img id="icon" class="icon" alt="" style="display:none;" />
+      <div class="info">
+        <div class="rank-name" id="rankName">Menghubungkan...</div>
+        <div class="stars-row">
+          <span id="stars">★ 0</span>
+          <span id="streak" class="streak" style="display:none;"></span>
+        </div>
+      </div>
+      <div class="divider" id="wlDiv" style="display:none;"></div>
+      <div class="wl-box" id="wlBox" style="display:none;">
+        <div class="wl-item win"><span class="wl-lbl">W</span><span class="wl-val" id="wins">0</span></div>
+        <div class="wl-item lose"><span class="wl-lbl">L</span><span class="wl-val" id="losses">0</span></div>
+      </div>
+    </div>
+    <div class="goal-pill" id="goalPill" style="display:none;">
+      <span id="goalLabel">Road to Glory</span>
+      <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+      <span id="goalText">0/50★</span>
+    </div>
+  </div>
+  <script>
+    const qs = new URLSearchParams(location.search);
+    const p = Number(qs.get('port')) || 47821;
+    const BASE = 'http://127.0.0.1:' + p;
+
+    function render(state) {
+      if (!state) return;
+      const r = state.rank || { name: 'Mythic', stars: 0, icon: '/icons/mythic.png' };
+      const iconEl = document.getElementById('icon');
+      if (r.icon) {
+        iconEl.src = r.icon.startsWith('http') ? r.icon : BASE + r.icon;
+        iconEl.style.display = 'block';
+      }
+      document.getElementById('rankName').textContent = r.name || 'Mythic';
+      document.getElementById('stars').textContent = '★ ' + (r.stars ?? 0);
+
+      const st = state.streak || 0;
+      const streakEl = document.getElementById('streak');
+      if (state.showStreak && st !== 0) {
+        streakEl.style.display = 'inline-block';
+        streakEl.className = 'streak ' + (st > 0 ? 'win' : 'lose');
+        streakEl.textContent = st > 0 ? st + 'W' : Math.abs(st) + 'L';
+      } else {
+        streakEl.style.display = 'none';
+      }
+
+      const showWL = state.showWL !== false;
+      document.getElementById('wlDiv').style.display = showWL ? 'block' : 'none';
+      document.getElementById('wlBox').style.display = showWL ? 'flex' : 'none';
+      document.getElementById('wins').textContent = state.wins ?? 0;
+      document.getElementById('losses').textContent = state.losses ?? 0;
+
+      const goalEl = document.getElementById('goalPill');
+      if (state.showGoal) {
+        goalEl.style.display = 'flex';
+        document.getElementById('goalLabel').textContent = state.goalLabel || 'Road to Glory';
+        document.getElementById('goalFill').style.width = (state.goalPct ?? 0) + '%';
+        const g = state.goalRank;
+        document.getElementById('goalText').textContent = g ? (g.name + ' ★' + g.stars) : ((state.goalCurrent ?? 0) + '/' + (state.goalStars ?? 50) + '★');
+      } else {
+        goalEl.style.display = 'none';
+      }
+    }
+
+    async function poll() {
+      try {
+        const res = await fetch(BASE + '/api/state');
+        if (res.ok) render(await res.json());
+      } catch {}
+    }
+
+    let es = null;
+    function connect() {
+      try {
+        es = new EventSource(BASE + '/api/events');
+        es.onmessage = (e) => { try { render(JSON.parse(e.data)); } catch {} };
+        es.onerror = () => { es.close(); setTimeout(connect, 2500); };
+      } catch {
+        setTimeout(connect, 2500);
+      }
+    }
+    poll();
+    connect();
+  </script>
+</body>
+</html>`;
 
 const ADMIN_HTML = `<!DOCTYPE html>
 <html lang="id">
