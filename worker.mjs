@@ -245,8 +245,44 @@ const OVERLAY_HTML = `<!DOCTYPE html>
     .ml-ov-root .goal-fill { height: 100%; transition: width 0.3s ease; }
     .ml-ov-root .ornament { display: none; }
 
+    @keyframes ml-ov-pop { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .ml-ov-root .pop { animation: ml-ov-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ml-ov-root .icon-wrap.is-burning img { animation: ml-ov-burn-dissolve 1.15s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ml-ov-root .ov-burn-fx { position: absolute; inset: 0; pointer-events: none; z-index: 4; display: none; }
+    .ml-ov-root .icon-wrap.is-burning .ov-burn-fx { display: block; }
+    .ml-ov-root .ov-ember { position: absolute; bottom: 6px; width: 6px; height: 6px; border-radius: 999px; background: radial-gradient(circle, #fef08a 0%, #f97316 65%, #dc2626 100%); box-shadow: 0 0 8px #fb923c; animation: ml-ov-ember-rise 1s ease-out forwards; }
+    .ml-ov-root.theme-pixel .ov-ember { border-radius: 0; }
+    .ml-ov-root .ov-ember.e1 { left: 15%; animation-delay: 0.04s; }
+    .ml-ov-root .ov-ember.e2 { left: 34%; animation-delay: 0.14s; width: 8px; height: 8px; }
+    .ml-ov-root .ov-ember.e3 { left: 52%; animation-delay: 0.08s; }
+    .ml-ov-root .ov-ember.e4 { left: 70%; animation-delay: 0.18s; width: 7px; height: 7px; }
+    .ml-ov-root .ov-ember.e5 { left: 85%; animation-delay: 0.1s; }
+    @keyframes ml-ov-burn-dissolve {
+      0% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 0 transparent); opacity: 1; }
+      25% { transform: scale(1.1); filter: brightness(2.2) saturate(2) drop-shadow(0 0 16px #f97316); opacity: 0.85; }
+      48% { transform: scale(1.18); filter: brightness(3) blur(5px) drop-shadow(0 0 22px #ef4444); opacity: 0; }
+      58% { transform: scale(0.82); filter: brightness(2.4) blur(5px) drop-shadow(0 0 20px #fbbf24); opacity: 0; }
+      80% { transform: scale(1.06); filter: brightness(1.4) blur(0px) drop-shadow(0 0 14px #f97316); opacity: 1; }
+      100% { transform: scale(1); filter: none; opacity: 1; }
+    }
+    @keyframes ml-ov-ember-rise { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-88px) scale(0.2); opacity: 0; } }
+    .ml-ov-root .stars.is-gain { animation: ml-ov-star-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ml-ov-root .stars.is-gain .star-svg, .ml-ov-root .stars.is-gain .star-pixel { animation: ml-ov-star-spin 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ml-ov-root .stars.is-loss { animation: ml-ov-star-shake 0.5s ease; }
+    .ml-ov-root .ov-star-delta { font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 999px; line-height: 1.1; animation: ml-ov-delta-float 0.9s ease-out forwards; }
+    .ml-ov-root.theme-pixel .ov-star-delta { border-radius: 0; }
+    .ml-ov-root .ov-star-delta.pos { background: rgba(34, 197, 94, 0.28); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.55); }
+    .ml-ov-root .ov-star-delta.neg { background: rgba(239, 68, 68, 0.28); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
+    @keyframes ml-ov-star-pop { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 100% { transform: scale(1); } }
+    @keyframes ml-ov-star-spin { 0% { transform: scale(1) rotate(0deg); } 45% { transform: scale(1.35) rotate(22deg); } 100% { transform: scale(1) rotate(0deg); } }
+    @keyframes ml-ov-star-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+    @keyframes ml-ov-delta-float { 0% { opacity: 0; transform: translateY(6px) scale(0.85); } 25% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-12px) scale(0.95); } }
+
     /* THEME 1: ESPORTS */
-    .ml-ov-root.theme-esports .badge { padding: 10px 22px 10px 12px; border-radius: 999px; background: linear-gradient(135deg, rgba(14, 19, 30, 0.9), rgba(22, 30, 48, 0.82)); border: 1.5px solid var(--border); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); }
+    .ml-ov-root.theme-esports .badge { padding: 10px 22px 10px 12px; border-radius: 999px; background: linear-gradient(135deg, rgba(14, 19, 30, 0.9), rgba(22, 30, 48, 0.82)); border: 1.5px solid var(--border); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); animation: ov-esports-border 3.4s ease-in-out infinite; }
+    .ml-ov-root.theme-esports .badge.is-burning { animation: ov-esports-burn 1.1s ease-out; }
+    @keyframes ov-esports-border { 0%, 100% { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 18px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.14); } 50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.52), 0 0 34px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.28); } }
+    @keyframes ov-esports-burn { 0%, 100% { border-color: var(--border); } 45% { border-color: #fbbf24; box-shadow: 0 0 36px rgba(249, 115, 22, 0.78), inset 0 0 18px rgba(251, 191, 36, 0.35); } }
     .ml-ov-root.theme-esports .icon-wrap { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
     .ml-ov-root.theme-esports .rank-name, .ml-ov-root.theme-esports .stars, .ml-ov-root.theme-esports .wl-val { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
     .ml-ov-root.theme-esports .star-svg { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.72)); }
@@ -256,7 +292,10 @@ const OVERLAY_HTML = `<!DOCTYPE html>
 
     /* THEME 2: PIXEL */
     .ml-ov-root.theme-pixel { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
-    .ml-ov-root.theme-pixel .badge { padding: 10px 18px 10px 10px; border-radius: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px), #161b33; border: 2px solid #f2c94c; outline: 3px solid #0b0d1b; box-shadow: inset 0 2px 0 #ffe999, inset 2px 0 0 #ffe999, inset 0 -2px 0 #8a6412, inset -2px 0 0 #8a6412, 0 0 0 5px #2e3866, 0 0 0 7px #0b0d1b; gap: 12px; }
+    .ml-ov-root.theme-pixel .badge { padding: 10px 18px 10px 10px; border-radius: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px), #161b33; border: 2px solid #f2c94c; outline: 3px solid #0b0d1b; box-shadow: inset 0 2px 0 #ffe999, inset 2px 0 0 #ffe999, inset 0 -2px 0 #8a6412, inset -2px 0 0 #8a6412, 0 0 0 5px #2e3866, 0 0 0 7px #0b0d1b; gap: 12px; animation: ov-pixel-border 1.6s steps(2, end) infinite; }
+    .ml-ov-root.theme-pixel .badge.is-burning { animation: ov-pixel-burn 0.9s steps(4, end); }
+    @keyframes ov-pixel-border { 0%, 100% { border-color: #f2c94c; } 50% { border-color: #ffe999; } }
+    @keyframes ov-pixel-burn { 0%, 100% { border-color: #f2c94c; } 25% { border-color: #ff6b6b; } 50% { border-color: #ffd84d; } 75% { border-color: #5ef27c; } }
     .ml-ov-root.theme-pixel .icon-wrap { width: 68px; height: 68px; background: #0e1224; border: 2px solid #495796; box-shadow: inset 0 2px 0 #070914, inset 0 -2px 0 #26305a; padding: 4px; }
     .ml-ov-root.theme-pixel .icon-wrap img { width: 56px; height: 56px; image-rendering: pixelated; }
     .ml-ov-root.theme-pixel .rank-name { font-size: 1.08rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #fff6d6; text-shadow: 2px 2px 0 #090b16; }
@@ -274,7 +313,10 @@ const OVERLAY_HTML = `<!DOCTYPE html>
     .ml-ov-root.theme-pixel .goal-fill { background: repeating-linear-gradient(90deg, #5ef27c 0px, #5ef27c 8px, #229e3f 8px, #229e3f 10px); border-radius: 0; }
 
     /* THEME 3: MINIMAL */
-    .ml-ov-root.theme-minimal .badge { padding: 6px 14px 6px 4px; background: transparent; border: 0; box-shadow: none; gap: 12px; border-bottom: 1.5px solid rgba(255,255,255,0.28); }
+    .ml-ov-root.theme-minimal .badge { padding: 6px 14px 6px 4px; background: transparent; border: 0; box-shadow: none; gap: 12px; border-bottom: 1.5px solid rgba(255,255,255,0.28); animation: ov-minimal-border 3.6s ease-in-out infinite; }
+    .ml-ov-root.theme-minimal .badge.is-burning { animation: ov-minimal-burn 1.05s ease-out; }
+    @keyframes ov-minimal-border { 0%, 100% { border-bottom-color: rgba(255,255,255,0.24); } 50% { border-bottom-color: rgba(255,255,255,0.68); } }
+    @keyframes ov-minimal-burn { 0%, 100% { border-bottom-color: rgba(255,255,255,0.28); } 45% { border-bottom-color: #fbbf24; filter: drop-shadow(0 4px 12px rgba(249,115,22,0.55)); } }
     .ml-ov-root.theme-minimal .icon-wrap { width: 74px; height: 74px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.65)); }
     .ml-ov-root.theme-minimal .icon-wrap img { width: 74px; height: 74px; }
     .ml-ov-root.theme-minimal .rank-name { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.95); text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
@@ -292,8 +334,11 @@ const OVERLAY_HTML = `<!DOCTYPE html>
 
     /* THEME 4: CYBER */
     .ml-ov-root.theme-cyber .badge { padding: 10px 26px 10px 14px; background: linear-gradient(125deg, rgba(6,18,28,0.92), rgba(10,26,40,0.84)); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow: inset 0 0 26px rgba(34,211,238,0.14); }
-    .ml-ov-root.theme-cyber .badge::before { content: ""; position: absolute; inset: 0; padding: 1.5px; background: linear-gradient(135deg, #22d3ee, rgba(34,211,238,0.2) 45%, #a855f7 85%, #22d3ee); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); pointer-events: none; }
-    .ml-ov-root.theme-cyber .badge::after { content: ""; position: absolute; top: 0; left: 18px; width: 42px; height: 2px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; pointer-events: none; }
+    .ml-ov-root.theme-cyber .badge::before { content: ""; position: absolute; inset: 0; padding: 1.5px; background: linear-gradient(135deg, #22d3ee, rgba(34,211,238,0.2) 45%, #a855f7 85%, #22d3ee); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); pointer-events: none; animation: ov-cyber-border 3s ease-in-out infinite; }
+    .ml-ov-root.theme-cyber .badge::after { content: ""; position: absolute; top: 0; left: 18px; width: 42px; height: 2px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; pointer-events: none; animation: ov-cyber-scan 3.2s ease-in-out infinite; }
+    .ml-ov-root.theme-cyber .badge.is-burning::before { background: linear-gradient(135deg, #fbbf24, #f97316 50%, #ef4444); }
+    @keyframes ov-cyber-border { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(34,211,238,0.75)); } }
+    @keyframes ov-cyber-scan { 0%, 100% { transform: translateX(0); opacity: 0.85; } 50% { transform: translateX(130px); opacity: 1; } }
     .ml-ov-root.theme-cyber .wrap { filter: drop-shadow(0 8px 22px rgba(0,0,0,0.6)) drop-shadow(0 0 12px rgba(34,211,238,0.28)); }
     .ml-ov-root.theme-cyber .icon-wrap { width: 74px; height: 74px; background: radial-gradient(circle, rgba(34,211,238,0.16), transparent 72%); filter: drop-shadow(0 0 10px rgba(34,211,238,0.45)); }
     .ml-ov-root.theme-cyber .rank-name { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.08em; color: #e0f9ff; text-shadow: 0 0 10px rgba(34,211,238,0.55); }
@@ -309,8 +354,12 @@ const OVERLAY_HTML = `<!DOCTYPE html>
     .ml-ov-root.theme-cyber .goal-fill { background: linear-gradient(90deg, #22d3ee, #a855f7); box-shadow: 0 0 8px #22d3ee; }
 
     /* THEME 5: ROYAL */
-    .ml-ov-root.theme-royal .badge { padding: 11px 26px 11px 16px; border-radius: 10px; background: radial-gradient(circle at 46px 50%, rgba(245,197,99,0.24), transparent 58%), linear-gradient(180deg, #1b1730 0%, #100e20 100%); border: 1.5px solid #d4a64a; box-shadow: 0 10px 26px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,232,168,0.5), inset 0 0 0 3px rgba(212,166,74,0.18), 0 0 22px rgba(212,166,74,0.28); }
-    .ml-ov-root.theme-royal .ornament { display: block; position: absolute; width: 9px; height: 9px; background: linear-gradient(135deg, #ffe7a3, #c9922b); transform: rotate(45deg); box-shadow: 0 0 6px rgba(245,197,99,0.65); }
+    .ml-ov-root.theme-royal .badge { padding: 11px 26px 11px 16px; border-radius: 10px; background: radial-gradient(circle at 46px 50%, rgba(245,197,99,0.24), transparent 58%), linear-gradient(180deg, #1b1730 0%, #100e20 100%); border: 1.5px solid #d4a64a; box-shadow: 0 10px 26px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,232,168,0.5), inset 0 0 0 3px rgba(212,166,74,0.18), 0 0 22px rgba(212,166,74,0.28); animation: ov-royal-border 3.6s ease-in-out infinite; }
+    .ml-ov-root.theme-royal .badge.is-burning { animation: ov-royal-burn 1.1s ease-out; }
+    .ml-ov-root.theme-royal .ornament { display: block; position: absolute; width: 9px; height: 9px; background: linear-gradient(135deg, #ffe7a3, #c9922b); transform: rotate(45deg); box-shadow: 0 0 6px rgba(245,197,99,0.65); animation: ov-royal-ornament 3.6s ease-in-out infinite; }
+    @keyframes ov-royal-border { 0%, 100% { border-color: #d4a64a; box-shadow: 0 10px 26px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,232,168,0.45), inset 0 0 0 3px rgba(212,166,74,0.18), 0 0 18px rgba(212,166,74,0.24); } 50% { border-color: #ffe7a3; box-shadow: 0 10px 28px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,244,210,0.75), inset 0 0 0 3px rgba(245,197,99,0.34), 0 0 30px rgba(245,197,99,0.45); } }
+    @keyframes ov-royal-burn { 0%, 100% { border-color: #d4a64a; } 45% { border-color: #f97316; box-shadow: 0 0 34px rgba(249,115,22,0.75), inset 0 0 18px rgba(251,191,36,0.4); } }
+    @keyframes ov-royal-ornament { 0%, 100% { transform: rotate(45deg) scale(1); } 50% { transform: rotate(225deg) scale(1.18); } }
     .ml-ov-root.theme-royal .ornament.tl { top: -5px; left: 16px; }
     .ml-ov-root.theme-royal .ornament.br { bottom: -5px; right: 16px; }
     .ml-ov-root.theme-royal .icon-wrap { filter: drop-shadow(0 0 12px rgba(245,197,99,0.45)); }
@@ -334,13 +383,20 @@ const OVERLAY_HTML = `<!DOCTYPE html>
       <div class="badge tier-mythic" id="badge">
         <span class="ornament tl" aria-hidden="true"></span>
         <span class="ornament br" aria-hidden="true"></span>
-        <div class="icon-wrap">
+        <div class="icon-wrap" id="iconWrap">
           <img id="icon" alt="" style="display:none;" />
+          <div class="ov-burn-fx" aria-hidden="true">
+            <span class="ov-ember e1"></span>
+            <span class="ov-ember e2"></span>
+            <span class="ov-ember e3"></span>
+            <span class="ov-ember e4"></span>
+            <span class="ov-ember e5"></span>
+          </div>
         </div>
         <div class="info">
           <div class="rank-name" id="rankName">Menghubungkan...</div>
           <div class="stars-row">
-            <div class="stars">
+            <div class="stars" id="starsWrap">
               <svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
               </svg>
@@ -357,6 +413,7 @@ const OVERLAY_HTML = `<!DOCTYPE html>
                 <rect x="8" y="9" width="2" height="1" fill="#c97e0a" />
               </svg>
               <span id="stars">0</span>
+              <span id="starDelta" class="ov-star-delta" style="display:none;"></span>
             </div>
             <span id="streak" class="streak-tag" style="display:none;"></span>
           </div>
@@ -381,6 +438,19 @@ const OVERLAY_HTML = `<!DOCTYPE html>
     const VALID_THEMES = new Set(['esports', 'pixel', 'minimal', 'cyber', 'royal']);
     const BASE = 'http://127.0.0.1:' + p;
 
+    let prevState = { id: null, stars: null, key: '' };
+    let popTimer = null;
+    let burnTimer = null;
+    let starTimer = null;
+
+    function triggerAnim(el, cls, timerRef, ms, setter) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      if (timerRef) clearTimeout(timerRef);
+      setter(setTimeout(() => el.classList.remove(cls), ms));
+    }
+
     function render(state) {
       if (!state) return;
       const theme = lockedTheme && VALID_THEMES.has(lockedTheme)
@@ -388,8 +458,42 @@ const OVERLAY_HTML = `<!DOCTYPE html>
         : (VALID_THEMES.has(state.theme) ? state.theme : 'esports');
       document.getElementById('root').className = 'ml-ov-root theme-' + theme;
 
-      const r = state.rank || { name: 'Mythic', stars: 0, icon: '/icons/mythic.png', tierClass: 'mythic' };
-      document.getElementById('badge').className = 'badge tier-' + (r.tierClass || 'mythic');
+      const r = state.rank || { id: 'mythic', name: 'Mythic', stars: 0, icon: '/icons/mythic.png', tierClass: 'mythic' };
+      const badgeEl = document.getElementById('badge');
+      const iconWrapEl = document.getElementById('iconWrap');
+      const starsWrapEl = document.getElementById('starsWrap');
+      const starDeltaEl = document.getElementById('starDelta');
+
+      const isBurning = badgeEl.classList.contains('is-burning');
+      const isPop = badgeEl.classList.contains('pop');
+      badgeEl.className = 'badge tier-' + (r.tierClass || 'mythic') + (isPop ? ' pop' : '') + (isBurning ? ' is-burning' : '');
+
+      const nextKey = (r.id || '') + '|' + (r.stars ?? 0) + '|' + (state.wins ?? 0) + '|' + (state.losses ?? 0);
+      if (prevState.key && prevState.key !== nextKey) {
+        triggerAnim(badgeEl, 'pop', popTimer, 400, (t) => { popTimer = t; });
+      }
+      if (prevState.id != null && r.id != null && prevState.id !== r.id) {
+        triggerAnim(badgeEl, 'is-burning', burnTimer, 1150, (t) => { burnTimer = t; });
+        iconWrapEl.classList.remove('is-burning');
+        void iconWrapEl.offsetWidth;
+        iconWrapEl.classList.add('is-burning');
+        setTimeout(() => iconWrapEl.classList.remove('is-burning'), 1150);
+      }
+      if (typeof prevState.stars === 'number' && typeof r.stars === 'number' && prevState.stars !== r.stars) {
+        const delta = r.stars - prevState.stars;
+        starsWrapEl.classList.remove('is-gain', 'is-loss');
+        void starsWrapEl.offsetWidth;
+        starsWrapEl.classList.add(delta > 0 ? 'is-gain' : 'is-loss');
+        starDeltaEl.textContent = delta > 0 ? '+' + delta + '★' : delta + '★';
+        starDeltaEl.className = 'ov-star-delta ' + (delta > 0 ? 'pos' : 'neg');
+        starDeltaEl.style.display = 'inline-block';
+        if (starTimer) clearTimeout(starTimer);
+        starTimer = setTimeout(() => {
+          starsWrapEl.classList.remove('is-gain', 'is-loss');
+          starDeltaEl.style.display = 'none';
+        }, 950);
+      }
+      prevState = { id: r.id, stars: r.stars, key: nextKey };
 
       const iconEl = document.getElementById('icon');
       if (r.icon) {

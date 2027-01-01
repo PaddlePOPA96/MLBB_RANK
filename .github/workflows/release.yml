@@ -49,11 +49,11 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: 'MLBB Tracker ${{ github.ref_name }}'
-          releaseBody: 'Installer standalone Windows (`MLBB Tracker.exe`) + auto-updater artifacts.'
+          releaseBody: 'Installer Windows (`MLBB Tracker.exe`) & macOS Universal (`MLBB Tracker.dmg`) + auto-updater.'
           releaseDraft: false
           prerelease: false
 
-      - name: Upload clean-named MLBB Tracker.exe
+      - name: Clean Windows release assets
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
@@ -65,6 +65,12 @@ jobs:
             $cleanPath = Join-Path $nsisDir "MLBB Tracker.exe"
             Copy-Item -Path $setup.FullName -Destination $cleanPath -Force
             gh release upload "${{ github.ref_name }}" "$cleanPath" --clobber
+          }
+          $assets = gh release view "${{ github.ref_name }}" --json assets --jq '.assets[].name'
+          foreach ($name in $assets) {
+            if ($name -like "*-setup.exe") {
+              gh release delete-asset "${{ github.ref_name }}" "$name" --yes
+            }
           }
 
   build-macos:
@@ -80,8 +86,10 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Setup Rust
+      - name: Setup Rust (Universal macOS)
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
@@ -91,14 +99,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Prepare Node.js sidecar binary
+      - name: Prepare Universal Node.js sidecar binary (Intel + Apple Silicon)
         run: |
+          NODE_VER="$(node -v)"
+          TMP_DIR="$(mktemp -d)"
+          curl -fsSL "https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-darwin-arm64.tar.gz" | tar -xz -C "$TMP_DIR"
+          curl -fsSL "https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-darwin-x64.tar.gz" | tar -xz -C "$TMP_DIR"
           mkdir -p src-tauri/binaries
-          cp "$(which node)" "src-tauri/binaries/node-aarch64-apple-darwin"
-          chmod +x "src-tauri/binaries/node-aarch64-apple-darwin"
-          codesign --force --sign - "src-tauri/binaries/node-aarch64-apple-darwin"
+          lipo -create \
+            "${TMP_DIR}/node-${NODE_VER}-darwin-arm64/bin/node" \
+            "${TMP_DIR}/node-${NODE_VER}-darwin-x64/bin/node" \
+            -output "src-tauri/binaries/node-universal-apple-darwin"
+          chmod +x "src-tauri/binaries/node-universal-apple-darwin"
+          codesign --force --sign - "src-tauri/binaries/node-universal-apple-darwin"
+          file "src-tauri/binaries/node-universal-apple-darwin"
+          rm -rf "$TMP_DIR"
 
-      - name: Build Tauri & Publish Release (macOS)
+      - name: Build Tauri & Publish Release (macOS Universal)
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -108,23 +125,25 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: 'MLBB Tracker ${{ github.ref_name }}'
-          releaseBody: 'Installer Windows (`MLBB Tracker.exe`) & macOS (`.dmg` / `.app`) + auto-updater artifacts.'
+          releaseBody: 'Installer Windows (`MLBB Tracker.exe`) & macOS Universal (`MLBB Tracker.dmg`) + auto-updater.'
           releaseDraft: false
           prerelease: false
-          args: --bundles app,dmg
+          args: --target universal-apple-darwin --bundles app,dmg
 
-      - name: Upload clean-named MLBB Tracker.dmg & MLBB Tracker.app.zip
+      - name: Clean macOS release assets
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DMG_FILE=$(find src-tauri/target/release/bundle/dmg -maxdepth 1 -name "*.dmg" | head -n 1)
+          DMG_FILE=$(find src-tauri/target/universal-apple-darwin/release/bundle/dmg -maxdepth 1 -name "*.dmg" | head -n 1)
           if [ -n "$DMG_FILE" ]; then
-            cp "$DMG_FILE" "src-tauri/target/release/bundle/dmg/MLBB Tracker.dmg"
-            gh release upload "${{ github.ref_name }}" "src-tauri/target/release/bundle/dmg/MLBB Tracker.dmg" --clobber
+            cp "$DMG_FILE" "src-tauri/target/universal-apple-darwin/release/bundle/dmg/MLBB Tracker.dmg"
+            gh release upload "${{ github.ref_name }}" "src-tauri/target/universal-apple-darwin/release/bundle/dmg/MLBB Tracker.dmg" --clobber
           fi
-          APP_DIR=$(find src-tauri/target/release/bundle/macos -maxdepth 1 -name "*.app" | head -n 1)
-          if [ -n "$APP_DIR" ]; then
-            ditto -c -k --keepParent "$APP_DIR" "src-tauri/target/release/bundle/macos/MLBB Tracker.app.zip"
-            gh release upload "${{ github.ref_name }}" "src-tauri/target/release/bundle/macos/MLBB Tracker.app.zip" --clobber
-          fi
+          for name in $(gh release view "${{ github.ref_name }}" --json assets --jq '.assets[].name'); do
+            case "$name" in
+              *_universal.dmg|*_x64.dmg|*_aarch64.dmg)
+                gh release delete-asset "${{ github.ref_name }}" "$name" --yes
+                ;;
+            esac
+          done

@@ -42,17 +42,21 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
   const [activeHero, setActiveHero] = useState('');
   const [accountOpen, setAccountOpen] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateNotice, setUpdateNotice] = useState(null);
 
   const handleCheckUpdate = async () => {
     setCheckingUpdate(true);
+    setUpdateNotice(null);
     try {
       const res = await apiFetch('/api/app/check-update', { method: 'POST' });
-      showToast({
-        body: res.message || 'Pengecekan update selesai.',
-        type: res.ok ? (res.status === 'updated' ? 'success' : 'info') : 'error',
-      });
+      const msg = res.message || 'Pengecekan update selesai.';
+      const status = res.ok ? (res.status === 'updated' ? 'success' : 'info') : 'error';
+      setUpdateNotice({ status, message: msg });
+      showToast({ body: msg, type: status });
     } catch (err) {
-      showToast({ body: err.message || 'Gagal cek update.', type: 'error' });
+      const msg = err.message || 'Gagal cek update.';
+      setUpdateNotice({ status: 'error', message: msg });
+      showToast({ body: msg, type: 'error' });
     } finally {
       setCheckingUpdate(false);
     }
@@ -94,6 +98,10 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
     />
   );
 
+  const versionLabel = state.data?.appVersion
+    ? `v${state.data.appVersion}${state.data.buildHash ? ` • ${state.data.buildHash.slice(0, 8)}` : ''}`
+    : '';
+
   const sideNav = (
     <SideNav
       collapsible
@@ -104,6 +112,11 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
             <SegmentedControlItem value="light" label="Light" />
             <SegmentedControlItem value="dark" label="Dark" />
           </SegmentedControl>
+          {versionLabel && (
+            <div style={{ fontSize: 11, opacity: 0.6, textAlign: 'center', paddingTop: 4, userSelect: 'text' }}>
+              Build {versionLabel}
+            </div>
+          )}
         </VStack>
       }
     >
@@ -165,6 +178,16 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
           </VStack>
         ) : (
           <VStack gap={4} key={tab} className="ml-tab-enter">
+            {updateNotice && (
+              <Banner
+                status={updateNotice.status}
+                title={updateNotice.status === 'updated' ? 'Update Siap Diterapkan' : 'Status Pembaruan'}
+                description={updateNotice.message}
+                endContent={
+                  <Button label="Tutup" variant="secondary" size="sm" onClick={() => setUpdateNotice(null)} />
+                }
+              />
+            )}
             {showJwtWarning && (
               <Banner
                 status={auth.data?.sessionExpired ? 'error' : 'warning'}
@@ -209,6 +232,11 @@ export default function App({ colorMode = 'dark', onChangeColorMode }) {
             )}
             {tab === 'academy' && <AcademyTab academyData={academy.data} />}
             {tab === 'esports' && <EsportsTab esportsData={esports.data} />}
+            {versionLabel && (
+              <div style={{ fontSize: 11, opacity: 0.55, textAlign: 'center', padding: '8px 0 4px', userSelect: 'text' }}>
+                MLBB Rank Tracker {versionLabel}
+              </div>
+            )}
           </VStack>
         )}
       </AppShell>

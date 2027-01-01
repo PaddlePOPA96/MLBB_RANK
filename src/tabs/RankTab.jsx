@@ -193,25 +193,25 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
                   label="-1 W"
                   variant="secondary"
                   size="md"
-                  onClick={() => onAction({ type: 'set-wl', wins: Math.max(0, (state?.wins ?? 0) - 1), losses: state?.losses ?? 0 }, 'Win dikurangi 1')}
+                  onClick={() => onAction({ type: 'win-only', delta: -1 }, 'Win dikurangi 1')}
                 />
                 <Button
                   label="+1 W"
                   variant="secondary"
                   size="md"
-                  onClick={() => onAction({ type: 'set-wl', wins: (state?.wins ?? 0) + 1, losses: state?.losses ?? 0 }, 'Win ditambah 1')}
+                  onClick={() => onAction({ type: 'win-only', delta: 1 }, 'Win ditambah 1')}
                 />
                 <Button
                   label="-1 L"
                   variant="secondary"
                   size="md"
-                  onClick={() => onAction({ type: 'set-wl', wins: state?.wins ?? 0, losses: Math.max(0, (state?.losses ?? 0) - 1) }, 'Lose dikurangi 1')}
+                  onClick={() => onAction({ type: 'lose-only', delta: -1 }, 'Lose dikurangi 1')}
                 />
                 <Button
                   label="+1 L"
                   variant="secondary"
                   size="md"
-                  onClick={() => onAction({ type: 'set-wl', wins: state?.wins ?? 0, losses: (state?.losses ?? 0) + 1 }, 'Lose ditambah 1')}
+                  onClick={() => onAction({ type: 'lose-only', delta: 1 }, 'Lose ditambah 1')}
                 />
               </HStack>
             </HStack>

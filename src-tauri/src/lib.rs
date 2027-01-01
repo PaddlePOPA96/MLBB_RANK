@@ -247,7 +247,8 @@ fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
     );
 
     // Sidecar node binary sits next to the main executable in Tauri bundles
-    let sidecar_node = exe_dir.join("node.exe");
+    let sidecar_name = if cfg!(target_os = "windows") { "node.exe" } else { "node" };
+    let sidecar_node = exe_dir.join(sidecar_name);
     let node_bin = if sidecar_node.exists() {
         sidecar_node
     } else {

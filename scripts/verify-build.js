@@ -55,7 +55,17 @@ function stampBuild(keyFp) {
     }
   }
   const buildHash = h.digest('hex').slice(0, 16).toUpperCase();
+  let appVersion = '1.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+    if (pkg && typeof pkg.version === 'string' && pkg.version.trim()) {
+      appVersion = pkg.version.trim();
+    }
+  } catch {
+    // Ignore package.json read error
+  }
   const meta = {
+    appVersion,
     buildHash,
     keyFingerprint: keyFp,
     builtAt: new Date().toISOString(),

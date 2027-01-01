@@ -30,7 +30,7 @@ const MOONTON_HEADERS = {
   'x-appid': '2669606',
   'x-lang': 'en',
 };
-const AUTH_POLL_MS = Number(process.env.POLL_MS) || 60_000;
+const AUTH_POLL_MS = Number(process.env.POLL_MS) || 15_000;
 
 const RANKS = [
   { id: 'warrior-3',      bigrank: 1, tier: 'Warrior',           division: 'III', start: 1,   end: 4,    minStars: 0,   maxStars: 3,    icon: '/icons/warrior.png',     tierClass: 'warrior' },
@@ -94,6 +94,39 @@ function loadSnapshot() {
 
 const snapshot = loadSnapshot();
 
+function loadAppBuildInfo() {
+  let appVersion = '1.0.0';
+  let buildHash = '';
+  try {
+    const pkgPath = path.join(__dirname, 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+      if (pkg && typeof pkg.version === 'string' && pkg.version.trim()) {
+        appVersion = pkg.version.trim();
+      }
+    }
+  } catch {
+    // Ignore package.json read error
+  }
+  try {
+    const metaPath = path.join(DIST_DIR, 'build-meta.json');
+    if (fs.existsSync(metaPath)) {
+      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+      if (meta && typeof meta.appVersion === 'string' && meta.appVersion.trim()) {
+        appVersion = meta.appVersion.trim();
+      }
+      if (meta && typeof meta.buildHash === 'string') {
+        buildHash = meta.buildHash.trim();
+      }
+    }
+  } catch {
+    // Ignore build-meta.json read error
+  }
+  return { appVersion, buildHash };
+}
+
+const { appVersion: APP_VERSION, buildHash: BUILD_HASH } = loadAppBuildInfo();
+
 function defaultState() {
   return {
     rankLevel: 136,
@@ -109,6 +142,7 @@ function defaultState() {
     showGoal: false,
     theme: 'esports',
     syncRankToOverlay: true,
+    syncedRoleId: null,
     history: [],
     updatedAt: new Date().toISOString(),
   };
@@ -142,6 +176,7 @@ function loadState() {
         showGoal: p.showGoal === true,
         theme: VALID_THEMES.has(p.theme) ? p.theme : 'esports',
         syncRankToOverlay: p.syncRankToOverlay === true,
+        syncedRoleId: p.syncedRoleId != null ? String(p.syncedRoleId) : null,
         history: Array.isArray(p.history) ? p.history.slice(0, MAX_HISTORY) : [],
         updatedAt: p.updatedAt || new Date().toISOString(),
       };
@@ -277,47 +312,87 @@ function getPublicAuthStatus() {
   };
 }
 
-function applyAccountRankToOverlay(source = 'Auto-sync Moonton') {
+function applyAccountRankToOverlay(source = 'Auto-sync Moonton', { baseline = false } = {}) {
   const raw = Number(authData.profile?.rank?.raw);
   if (!Number.isFinite(raw) || raw < MIN_LEVEL || raw > MAX_LEVEL) return false;
   const nextLevel = Math.trunc(raw);
-  if (state.rankLevel !== nextLevel) {
-    const prevLevel = state.rankLevel;
-    const prev = resolveRank(prevLevel);
-    const isInitialEmptySync =
-      source === 'Auto-sync Moonton' &&
-      state.wins === 0 &&
-      state.losses === 0;
+  const currentRoleId =
+    authData.profile?.roleId != null
+      ? String(authData.profile.roleId)
+      : session?.roleId != null
+        ? String(session.roleId)
+        : null;
+  const storedRoleId = state.syncedRoleId || null;
+  const effectiveRoleId =
+    currentRoleId || (storedRoleId && storedRoleId !== 'unknown' ? storedRoleId : 'unknown');
+  const isRoleSwitch = Boolean(
+    currentRoleId && storedRoleId && storedRoleId !== 'unknown' && storedRoleId !== currentRoleId
+  );
 
+  if (isRoleSwitch) {
     state.rankLevel = nextLevel;
-    if (isInitialEmptySync) {
-      if (state.startRankLevel === prevLevel || state.history.length === 0) {
-        state.startRankLevel = nextLevel;
-      }
+    state.startRankLevel = nextLevel;
+    state.wins = 0;
+    state.losses = 0;
+    state.streak = 0;
+    state.history = [];
+    state.goalRankLevel = 186;
+    state.goalStars = 50;
+    state.goalLabel = 'Road to Glory';
+    state.syncedRoleId = effectiveRoleId;
+    saveState();
+    broadcastState();
+    return true;
+  }
+
+  if (!storedRoleId) {
+    // Sync pertama / migrasi state lama: samakan rank tanpa menghitung W/L.
+    const hasExistingProgress =
+      state.history.length > 0 || state.wins > 0 || state.losses > 0 || state.startRankLevel !== 136;
+    const changed = state.rankLevel !== nextLevel || state.syncedRoleId !== effectiveRoleId;
+    state.rankLevel = nextLevel;
+    if (!hasExistingProgress) {
+      state.startRankLevel = nextLevel;
+    }
+    state.syncedRoleId = effectiveRoleId;
+    if (changed) {
+      saveState();
+      broadcastState();
+    }
+    return true;
+  }
+
+  let metaChanged = false;
+  if (storedRoleId !== effectiveRoleId) {
+    state.syncedRoleId = effectiveRoleId;
+    metaChanged = true;
+  }
+
+  if (state.rankLevel !== nextLevel) {
+    if (baseline) {
+      state.rankLevel = nextLevel;
       saveState();
       broadcastState();
       return true;
     }
+    const prevLevel = state.rankLevel;
+    const prev = resolveRank(prevLevel);
+    state.rankLevel = nextLevel;
 
     const delta = calcStarDelta(prevLevel, nextLevel);
-    if (source === 'Auto-sync Moonton') {
-      if (delta > 0) {
-        state.wins += delta;
-        state.streak = state.streak >= 0 ? state.streak + delta : delta;
-      } else if (delta < 0) {
-        const lossDelta = Math.abs(delta);
-        state.losses += lossDelta;
-        state.streak = state.streak <= 0 ? state.streak - lossDelta : -lossDelta;
-      }
-    }
+    // Auto-sync hanya menyamakan rank & log bintang. W/L dan streak tidak bisa
+    // diturunkan dari selisih bintang karena ada double star, star protection, dll.
     pushHistory(delta > 0 ? '+' : '-', delta, '', source, prev);
     saveState();
     broadcastState();
+    return true;
   }
+
+  if (metaChanged) saveState();
   return true;
 }
 
-async function fetchAccountData() {
+async function fetchAccountData({ baseline = false } = {}) {
   if (!session?.jwt || authBusy) return getPublicAuthStatus();
   authBusy = true;
   try {
@@ -359,7 +434,7 @@ async function fetchAccountData() {
     authData.lastSynced = new Date().toISOString();
 
     if (state.syncRankToOverlay) {
-      applyAccountRankToOverlay('Auto-sync Moonton');
+      applyAccountRankToOverlay('Auto-sync Moonton', { baseline });
     }
 
     broadcastAuth();
@@ -501,6 +576,8 @@ function getPublicState() {
     syncRankToOverlay: state.syncRankToOverlay === true,
     history: state.history,
     updatedAt: state.updatedAt,
+    appVersion: APP_VERSION,
+    buildHash: BUILD_HASH,
   };
 }
 
@@ -544,6 +621,12 @@ function pushHistory(result, deltaStars, hero, note, prevRank = null) {
 function applyAction(body) {
   const type = String(body?.type || '');
   let autoSyncDisabled = false;
+  const disableAutoSync = () => {
+    if (!state.syncRankToOverlay) return;
+    state.syncRankToOverlay = false;
+    stopAuthPolling();
+    autoSyncDisabled = true;
+  };
   switch (type) {
     case 'win': {
       const deltaStars = body.deltaStars === undefined ? 1 : clamp(Math.trunc(Number(body.deltaStars) || 0), 0, 10);
@@ -552,6 +635,7 @@ function applyAction(body) {
       state.streak = state.streak >= 0 ? state.streak + 1 : 1;
       state.rankLevel = stepRankLevel(state.rankLevel, deltaStars);
       pushHistory('W', calcStarDelta(prev.raw, state.rankLevel), body.hero, deltaStars === 2 ? 'Double Star' : (body.note || 'Match Win'), prev);
+      disableAutoSync();
       break;
     }
     case 'lose': {
@@ -561,6 +645,7 @@ function applyAction(body) {
       state.streak = state.streak <= 0 ? state.streak - 1 : -1;
       state.rankLevel = stepRankLevel(state.rankLevel, -deltaStars);
       pushHistory('L', calcStarDelta(prev.raw, state.rankLevel), body.hero, deltaStars === 0 ? 'Star Protect' : (body.note || 'Match Lose'), prev);
+      disableAutoSync();
       break;
     }
     case 'star': {
@@ -571,16 +656,27 @@ function applyAction(body) {
       if (actualDelta !== 0) {
         pushHistory(actualDelta > 0 ? '+' : '-', actualDelta, body.hero, 'Koreksi Bintang', prev);
       }
+      disableAutoSync();
       break;
     }
     case 'win-only': {
       const delta = clamp(Math.trunc(Number(body.delta) || 0), -100, 100);
       state.wins = Math.max(0, state.wins + delta);
+      if (delta > 0) {
+        state.streak = state.streak >= 0 ? state.streak + delta : delta;
+      } else if (delta < 0 && state.streak > 0) {
+        state.streak = Math.max(0, state.streak + delta);
+      }
       break;
     }
     case 'lose-only': {
       const delta = clamp(Math.trunc(Number(body.delta) || 0), -100, 100);
       state.losses = Math.max(0, state.losses + delta);
+      if (delta > 0) {
+        state.streak = state.streak <= 0 ? state.streak - delta : -delta;
+      } else if (delta < 0 && state.streak < 0) {
+        state.streak = Math.min(0, state.streak - delta);
+      }
       break;
     }
     case 'set-rank': {
@@ -593,11 +689,7 @@ function applyAction(body) {
         pushHistory(actualDelta > 0 ? '+' : '-', actualDelta, '', 'Set Rank Manual', prev);
       }
       if (body.setAsStart === true) state.startRankLevel = nextLevel;
-      if (state.syncRankToOverlay) {
-        state.syncRankToOverlay = false;
-        stopAuthPolling();
-        autoSyncDisabled = true;
-      }
+      disableAutoSync();
       break;
     }
     case 'set-start-rank': {
@@ -900,7 +992,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Stream Deck / local hotkey GET triggers
+    // Saat auto-sync aktif, rank mengikuti Moonton; trigger W/L cukup mencatat W/L saja.
     if (req.method === 'GET' && pathname === '/api/sd/win') {
+      if (state.syncRankToOverlay) {
+        sendJson(res, 200, applyAction({ type: 'win-only', delta: 1 }));
+        return;
+      }
       const stars = url.searchParams.has('stars') ? Number(url.searchParams.get('stars')) : 1;
       const hero = url.searchParams.get('hero') || '';
       sendJson(res, 200, applyAction({ type: 'win', deltaStars: stars, hero }));
@@ -908,9 +1005,25 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && pathname === '/api/sd/lose') {
+      if (state.syncRankToOverlay) {
+        sendJson(res, 200, applyAction({ type: 'lose-only', delta: 1 }));
+        return;
+      }
       const stars = url.searchParams.has('stars') ? Number(url.searchParams.get('stars')) : 1;
       const hero = url.searchParams.get('hero') || '';
       sendJson(res, 200, applyAction({ type: 'lose', deltaStars: stars, hero }));
+      return;
+    }
+
+    if (req.method === 'GET' && pathname === '/api/sd/win-only') {
+      const delta = url.searchParams.has('delta') ? Number(url.searchParams.get('delta')) : 1;
+      sendJson(res, 200, applyAction({ type: 'win-only', delta }));
+      return;
+    }
+
+    if (req.method === 'GET' && pathname === '/api/sd/lose-only') {
+      const delta = url.searchParams.has('delta') ? Number(url.searchParams.get('delta')) : 1;
+      sendJson(res, 200, applyAction({ type: 'lose-only', delta }));
       return;
     }
 
@@ -1151,7 +1264,7 @@ function onAuthSuccess(d, jwt) {
       state.syncRankToOverlay = Boolean(body.enabled);
       saveState();
       if (state.syncRankToOverlay && session?.jwt) {
-        await fetchAccountData();
+        await fetchAccountData({ baseline: true });
         startAuthPolling();
       } else {
         stopAuthPolling();
