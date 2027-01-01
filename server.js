@@ -287,12 +287,11 @@ function applyAccountRankToOverlay(source = 'Auto-sync Moonton') {
     const isInitialEmptySync =
       source === 'Auto-sync Moonton' &&
       state.wins === 0 &&
-      state.losses === 0 &&
-      state.history.length === 0;
+      state.losses === 0;
 
     state.rankLevel = nextLevel;
     if (isInitialEmptySync) {
-      if (state.startRankLevel === prevLevel) {
+      if (state.startRankLevel === prevLevel || state.history.length === 0) {
         state.startRankLevel = nextLevel;
       }
       saveState();

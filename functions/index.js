@@ -2,10 +2,10 @@ export async function onRequestGet() {
   return new Response(
     `<!DOCTYPE html>
 <html lang="id">
-<head><meta charset="UTF-8"><title>MLBB Rank Tracker - Auth Relay</title></head>
+<head><meta charset="UTF-8"><title>MLBB Rank Tracker - Access Control</title></head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:48px;background:#0f172a;color:#f8fafc;">
-  <h2>MLBB Rank Tracker Auth Relay</h2>
-  <p style="color:#94a3b8;">Endpoint aktif. Gunakan <code>/callback</code> sebagai Redirect URI TikTok.</p>
+  <h2>MLBB Rank Tracker Access Control</h2>
+  <p style="color:#94a3b8;">Service aktif.</p>
 </body>
 </html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8" } }

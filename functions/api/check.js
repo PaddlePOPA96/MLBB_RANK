@@ -1,12 +1,27 @@
 export async function onRequestGet({ request, env }) {
-  const openId = new URL(request.url).searchParams.get("open_id");
-  if (!openId) {
-    return Response.json({ active: false }, { status: 400 });
+  const url = new URL(request.url);
+  const key = (url.searchParams.get("key") || "").trim();
+  const device = (url.searchParams.get("device") || "").trim().slice(0, 64);
+
+  if (!key) {
+    return Response.json({ active: false, error: "key wajib diisi" }, { status: 400 });
   }
 
-  const user = await env.DB.prepare("SELECT status FROM users WHERE open_id = ?")
-    .bind(openId)
+  const row = await env.DB.prepare(
+    "SELECT key_code, label, status FROM access_keys WHERE key_code = ?"
+  )
+    .bind(key)
     .first();
 
-  return Response.json({ active: user?.status === "active" });
+  if (!row || row.status !== "active") {
+    return Response.json({ active: false }, { status: 403 });
+  }
+
+  await env.DB.prepare(
+    "UPDATE access_keys SET last_seen_at = datetime('now'), device_id = COALESCE(NULLIF(?, ''), device_id) WHERE key_code = ?"
+  )
+    .bind(device, key)
+    .run();
+
+  return Response.json({ active: true, label: row.label });
 }

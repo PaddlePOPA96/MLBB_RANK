@@ -4,7 +4,7 @@ export async function onRequestGet({ request, env }) {
   }
 
   const { results } = await env.DB.prepare(
-    "SELECT open_id, display_name, avatar_url, status, last_login_at, created_at FROM users ORDER BY last_login_at DESC"
+    "SELECT key_code, label, status, device_id, last_seen_at, created_at FROM access_keys ORDER BY COALESCE(last_seen_at, created_at) DESC"
   ).all();
 
   return Response.json({ users: results });
