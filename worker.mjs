@@ -3,6 +3,10 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    if (request.method === "GET" && pathname === "/callback") {
+      return handleTikTokCallback(url, env);
+    }
+
     if (request.method === "GET" && pathname === "/admin") {
       return new Response(ADMIN_HTML, {
         headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
@@ -107,6 +111,81 @@ export default {
     return Response.json({ error: "Not found" }, { status: 404 });
   },
 };
+
+async function handleTikTokCallback(url, env) {
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state") || "";
+  const error = url.searchParams.get("error");
+
+  if (error || !code) {
+    return htmlResponse("Login Dibatalkan", `Error: ${error || "Kode otorisasi tidak ditemukan."}`, 400);
+  }
+
+  let port = 47821;
+  const match = state.match(/^(\d{4,5}):/);
+  if (match) {
+    const parsed = Number(match[1]);
+    if (parsed >= 1024 && parsed <= 65535) {
+      port = parsed;
+    }
+  }
+
+  if (env.TIKTOK_CLIENT_KEY && env.TIKTOK_CLIENT_SECRET) {
+    const tokenRes = await fetch("https://open.tiktokapis.com/v2/oauth/token/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_key: env.TIKTOK_CLIENT_KEY,
+        client_secret: env.TIKTOK_CLIENT_SECRET,
+        code,
+        grant_type: "authorization_code",
+        redirect_uri: `${url.origin}/callback`,
+      }),
+    });
+
+    const tokenData = await tokenRes.json().catch(() => ({}));
+    if (!tokenRes.ok || !tokenData.access_token) {
+      return htmlResponse("Gagal Login", "Gagal menukar token ke TikTok.", 400);
+    }
+
+    let displayName = "";
+    try {
+      const userRes = await fetch(
+        "https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,avatar_url",
+        { headers: { Authorization: `Bearer ${tokenData.access_token}` } }
+      );
+      if (userRes.ok) {
+        const userJson = await userRes.json();
+        displayName = userJson?.data?.user?.display_name || "";
+      }
+    } catch {}
+
+    const localParams = new URLSearchParams({
+      access_token: tokenData.access_token,
+      open_id: tokenData.open_id || "",
+      display_name: displayName,
+      state,
+    });
+    return Response.redirect(`http://127.0.0.1:${port}/callback?${localParams.toString()}`, 302);
+  }
+
+  const relayParams = new URLSearchParams({ code, state });
+  return Response.redirect(`http://127.0.0.1:${port}/callback?${relayParams.toString()}`, 302);
+}
+
+function htmlResponse(title, message, status = 200) {
+  return new Response(
+    `<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>${title}</title></head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px;background:#0f172a;color:#f8fafc;">
+  <h2>${title}</h2>
+  <p style="color:#94a3b8;">${message}</p>
+</body>
+</html>`,
+    { status, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+}
 
 const ADMIN_HTML = `<!DOCTYPE html>
 <html lang="id">
