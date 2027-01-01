@@ -226,11 +226,25 @@ fn start_bridge_server(app: AppHandle) -> Option<u16> {
     Some(port)
 }
 
+fn clean_path(p: PathBuf) -> PathBuf {
+    #[cfg(target_os = "windows")]
+    {
+        if let Some(s) = p.to_str() {
+            if let Some(stripped) = s.strip_prefix(r"\\?\") {
+                return PathBuf::from(stripped);
+            }
+        }
+    }
+    p
+}
+
 fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
-    let exe_dir = std::env::current_exe()
-        .ok()
-        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
-        .unwrap_or_else(|| PathBuf::from("."));
+    let exe_dir = clean_path(
+        std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+            .unwrap_or_else(|| PathBuf::from(".")),
+    );
 
     // Sidecar node binary sits next to the main executable in Tauri bundles
     let sidecar_node = exe_dir.join("node.exe");
@@ -240,13 +254,13 @@ fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
         PathBuf::from("node")
     };
 
-    let res_root = app.path().resource_dir().ok();
+    let res_root = app.path().resource_dir().ok().map(clean_path);
     let candidates: Vec<PathBuf> = [
+        Some(exe_dir.join("_up_")),
         res_root.as_ref().map(|d| d.join("_up_")),
         res_root,
-        Some(exe_dir.join("_up_")),
         Some(exe_dir.clone()),
-        std::env::current_dir().ok(),
+        std::env::current_dir().ok().map(clean_path),
     ]
     .into_iter()
     .flatten()
@@ -260,6 +274,7 @@ fn resolve_backend_paths(app: &AppHandle) -> (PathBuf, PathBuf, PathBuf) {
     let data_dir = app
         .path()
         .app_data_dir()
+        .map(clean_path)
         .unwrap_or_else(|_| resource_dir.clone());
 
     (node_bin, resource_dir, data_dir)

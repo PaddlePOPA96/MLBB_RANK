@@ -1,6 +1,6 @@
 {
   "name": "mlbb-rank-tracker",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "MLBB Rank Tracker — React 19 + Meta Astryx + Direct Moonton API",
   "main": "server.js",
   "scripts": {
