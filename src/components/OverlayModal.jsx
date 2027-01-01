@@ -55,7 +55,8 @@ export default function OverlayModal({ isOpen, onOpenChange, state, onAction, sh
             />
           </HStack>
           <HStack gap={2}>
-            <Button label="Salin URL" variant="secondary" size="sm" onClick={() => copyText(overlayUrl, showToast, 'URL Overlay tersalin!')} />
+            <Button label="Salin Link TikTok" variant="secondary" size="sm" onClick={() => copyText('https://mlbb.scoreboss.my.id/overlay', showToast, 'Link TikTok Overlay tersalin!')} />
+            <Button label="Salin URL Lokal" variant="secondary" size="sm" onClick={() => copyText(overlayUrl, showToast, 'URL Overlay tersalin!')} />
             <Button label="Buka Overlay" variant="primary" size="sm" href="/overlay" target="_blank" rel="noopener noreferrer" />
           </HStack>
         </HStack>

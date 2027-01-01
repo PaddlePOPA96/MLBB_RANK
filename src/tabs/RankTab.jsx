@@ -181,10 +181,39 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
           </div>
 
           <HStack justify="between" align="center" wrap="wrap" gap={3}>
-            <HStack gap={2} align="center">
-              <Text type="body" color="secondary">Koreksi Bintang:</Text>
-              <Button label="-1★" variant="secondary" size="md" onClick={() => onAction({ type: 'star', delta: -1, hero: activeHero }, 'Log: -1★')} />
-              <Button label="+1★" variant="secondary" size="md" onClick={() => onAction({ type: 'star', delta: 1, hero: activeHero }, 'Log: +1★')} />
+            <HStack gap={3} align="center" wrap="wrap">
+              <HStack gap={2} align="center">
+                <Text type="body" color="secondary">Koreksi Bintang:</Text>
+                <Button label="-1★" variant="secondary" size="md" onClick={() => onAction({ type: 'star', delta: -1, hero: activeHero }, 'Log: -1★')} />
+                <Button label="+1★" variant="secondary" size="md" onClick={() => onAction({ type: 'star', delta: 1, hero: activeHero }, 'Log: +1★')} />
+              </HStack>
+              <HStack gap={2} align="center">
+                <Text type="body" color="secondary">Koreksi W/L:</Text>
+                <Button
+                  label="-1 W"
+                  variant="secondary"
+                  size="md"
+                  onClick={() => onAction({ type: 'set-wl', wins: Math.max(0, (state?.wins ?? 0) - 1), losses: state?.losses ?? 0 }, 'Win dikurangi 1')}
+                />
+                <Button
+                  label="+1 W"
+                  variant="secondary"
+                  size="md"
+                  onClick={() => onAction({ type: 'set-wl', wins: (state?.wins ?? 0) + 1, losses: state?.losses ?? 0 }, 'Win ditambah 1')}
+                />
+                <Button
+                  label="-1 L"
+                  variant="secondary"
+                  size="md"
+                  onClick={() => onAction({ type: 'set-wl', wins: state?.wins ?? 0, losses: Math.max(0, (state?.losses ?? 0) - 1) }, 'Lose dikurangi 1')}
+                />
+                <Button
+                  label="+1 L"
+                  variant="secondary"
+                  size="md"
+                  onClick={() => onAction({ type: 'set-wl', wins: state?.wins ?? 0, losses: (state?.losses ?? 0) + 1 }, 'Lose ditambah 1')}
+                />
+              </HStack>
             </HStack>
             <Button label="Reset Sesi" variant="secondary" size="md" onClick={() => setConfirmReset(true)} />
           </HStack>
