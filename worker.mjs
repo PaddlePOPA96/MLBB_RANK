@@ -3,20 +3,6 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    if (request.method === "GET" && pathname === "/") {
-      return new Response(
-        `<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>MLBB Rank Tracker - Access Control</title></head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px;background:#0f172a;color:#f8fafc;">
-  <h2>MLBB Rank Tracker Access Control</h2>
-  <p style="color:#94a3b8;">Worker aktif.</p>
-</body>
-</html>`,
-        { headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
-    }
-
     if (request.method === "GET" && pathname === "/api/check") {
       const key = (url.searchParams.get("key") || "").trim();
       const device = (url.searchParams.get("device") || "").trim().slice(0, 64);
@@ -45,7 +31,7 @@ export default {
     }
 
     if (pathname.startsWith("/api/admin/")) {
-      if (request.headers.get("Authorization") !== `Bearer ${env.ADMIN_SECRET}`) {
+      if (!env.ADMIN_SECRET || request.headers.get("Authorization") !== `Bearer ${env.ADMIN_SECRET}`) {
         return Response.json({ error: "Unauthorized" }, { status: 401 });
       }
 
