@@ -99,20 +99,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Prepare Universal Node.js sidecar binary (Intel + Apple Silicon)
+      - name: Prepare Universal Node.js sidecar binaries (Intel + Apple Silicon)
         run: |
           NODE_VER="$(node -v)"
           TMP_DIR="$(mktemp -d)"
           curl -fsSL "https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-darwin-arm64.tar.gz" | tar -xz -C "$TMP_DIR"
           curl -fsSL "https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-darwin-x64.tar.gz" | tar -xz -C "$TMP_DIR"
           mkdir -p src-tauri/binaries
-          lipo -create \
-            "${TMP_DIR}/node-${NODE_VER}-darwin-arm64/bin/node" \
-            "${TMP_DIR}/node-${NODE_VER}-darwin-x64/bin/node" \
-            -output "src-tauri/binaries/node-universal-apple-darwin"
-          chmod +x "src-tauri/binaries/node-universal-apple-darwin"
-          codesign --force --sign - "src-tauri/binaries/node-universal-apple-darwin"
-          file "src-tauri/binaries/node-universal-apple-darwin"
+          cp "${TMP_DIR}/node-${NODE_VER}-darwin-arm64/bin/node" "src-tauri/binaries/node-aarch64-apple-darwin"
+          cp "${TMP_DIR}/node-${NODE_VER}-darwin-x64/bin/node" "src-tauri/binaries/node-x86_64-apple-darwin"
+          chmod +x "src-tauri/binaries/node-aarch64-apple-darwin" "src-tauri/binaries/node-x86_64-apple-darwin"
+          codesign --force --sign - "src-tauri/binaries/node-aarch64-apple-darwin"
+          codesign --force --sign - "src-tauri/binaries/node-x86_64-apple-darwin"
+          file "src-tauri/binaries/node-aarch64-apple-darwin" "src-tauri/binaries/node-x86_64-apple-darwin"
           rm -rf "$TMP_DIR"
 
       - name: Build Tauri & Publish Release (macOS Universal)
