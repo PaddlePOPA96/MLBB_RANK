@@ -1,7 +1,7 @@
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
-use std::process::{Child, Command};
+use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_updater::UpdaterExt;
@@ -287,6 +287,7 @@ fn spawn_backend(app: &AppHandle, trigger_port: Option<u16>) -> Option<Child> {
     let mut cmd = Command::new(node_bin);
     cmd.arg(server_js)
         .current_dir(&resource_dir)
+        .stdin(Stdio::piped())
         .env("PORT", APP_PORT.to_string())
         .env("HOST", "127.0.0.1")
         .env("MLBB_DATA_DIR", data_dir);
