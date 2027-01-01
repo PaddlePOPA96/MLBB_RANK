@@ -26,7 +26,7 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [targetOpen, setTargetOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const overlayUrl = `${window.location.origin}/overlay`;
+  const overlayUrl = 'https://mlbb.scoreboss.my.id/overlay';
 
   const copyOverlayUrl = async () => {
     await copyText(overlayUrl, showToast, `Link overlay disalin: ${overlayUrl}`);
@@ -75,7 +75,7 @@ export default function RankTab({ state, ranks, activeHero, setActiveHero, onAct
         <HStack gap={2} align="center" wrap="wrap">
           <Button label="Atur Target" variant="secondary" size="md" onClick={() => setTargetOpen(true)} />
           <Button label="Overlay OBS" variant="secondary" size="md" onClick={() => setOverlayOpen(true)} />
-          <Button label={copied ? 'Tersalin!' : 'Salin ke OBS'} variant="primary" size="md" onClick={copyOverlayUrl} />
+          <Button label={copied ? 'Tersalin ✓' : 'Salin ke TikTok/OBS'} variant="primary" size="md" onClick={copyOverlayUrl} />
         </HStack>
       </div>
 

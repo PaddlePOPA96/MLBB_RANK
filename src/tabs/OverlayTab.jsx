@@ -18,7 +18,7 @@ const OVERLAY_THEMES = [
 ];
 
 export default function OverlayTab({ state, onAction, showToast }) {
-  const overlayUrl = `${window.location.origin}/overlay`;
+  const overlayUrl = 'https://mlbb.scoreboss.my.id/overlay';
 
   return (
     <div className="ml-page">
