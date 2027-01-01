@@ -92,32 +92,28 @@ body,
   background: transparent !important;
 }
 
-/* Subtle glass transparency so the dashboard background shines through */
+/* Crisp semi-opaque surfaces without heavy backdrop-filter blur */
 [data-theme='dark'] .astryx-card[data-variant='default'] {
-  background: rgba(15, 23, 38, 0.54) !important;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(15, 23, 38, 0.84) !important;
   border-color: rgba(148, 197, 255, 0.18) !important;
 }
 
 [data-theme='light'] .astryx-card[data-variant='default'] {
-  background: rgba(255, 255, 255, 0.68) !important;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.88) !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
 [data-theme='dark'] .ml-kpi,
 [data-theme='dark'] .ml-adjust-box,
 [data-theme='dark'] .ml-rank-box {
-  background: rgba(13, 21, 36, 0.48);
+  background: rgba(13, 21, 36, 0.72);
   border-color: rgba(148, 197, 255, 0.16);
 }
 
 [data-theme='light'] .ml-kpi,
 [data-theme='light'] .ml-adjust-box,
 [data-theme='light'] .ml-rank-box {
-  background: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.78);
   border-color: rgba(15, 23, 42, 0.12);
 }
 
@@ -125,46 +121,34 @@ body,
   padding: 14px 18px;
   border-radius: 14px;
   border: 1px solid rgba(148, 197, 255, 0.18);
-  background: rgba(15, 23, 38, 0.48);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(15, 23, 38, 0.82);
 }
 
 [data-theme='light'] .ml-page-head {
   padding: 14px 18px;
   border-radius: 14px;
   border: 1px solid rgba(15, 23, 42, 0.12);
-  background: rgba(255, 255, 255, 0.68);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.88);
 }
 
-/* Frosted Glass TopNav & SideNav */
+/* Semi-opaque TopNav & SideNav */
 [data-theme='dark'] .astryx-app-shell-header {
-  background: rgba(10, 16, 28, 0.46) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  backdrop-filter: blur(16px) !important;
+  background: rgba(10, 16, 28, 0.86) !important;
   border-bottom: 1px solid rgba(148, 197, 255, 0.16) !important;
 }
 
 [data-theme='dark'] .astryx-layout-panel {
-  background: rgba(10, 16, 28, 0.46) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  backdrop-filter: blur(16px) !important;
+  background: rgba(10, 16, 28, 0.86) !important;
   border-right: 1px solid rgba(148, 197, 255, 0.16) !important;
 }
 
 [data-theme='light'] .astryx-app-shell-header {
-  background: rgba(255, 255, 255, 0.56) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  backdrop-filter: blur(16px) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
 }
 
 [data-theme='light'] .astryx-layout-panel {
-  background: rgba(255, 255, 255, 0.52) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  backdrop-filter: blur(16px) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
   border-right: 1px solid rgba(15, 23, 42, 0.12) !important;
 }
 
@@ -1000,7 +984,6 @@ body,
   pointer-events: none;
   background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), transparent 55%),
     radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.16), transparent 50%);
-  animation: mlAmbientFloat 12s ease-in-out infinite alternate;
   z-index: 0;
 }
 

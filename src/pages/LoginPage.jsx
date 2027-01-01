@@ -35,6 +35,13 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
   const roleRef = useRef('');
   const zoneRef = useRef('');
   const aliBtnRef = useRef(null);
+  const autoPollRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (autoPollRef.current) clearInterval(autoPollRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     roleRef.current = roleId.trim();
@@ -176,15 +183,18 @@ export default function LoginPage({ colorMode = 'light', onChangeColorMode }) {
         setAutoBusy(false);
         return;
       }
+      if (autoPollRef.current) clearInterval(autoPollRef.current);
       const deadline = Date.now() + 300_000;
-      const iv = setInterval(async () => {
+      autoPollRef.current = setInterval(async () => {
         try {
           const st = await apiFetch('/api/auth/status');
           if (st.loggedIn) {
-            clearInterval(iv);
+            clearInterval(autoPollRef.current);
+            autoPollRef.current = null;
             goToDashboard();
           } else if (Date.now() > deadline) {
-            clearInterval(iv);
+            clearInterval(autoPollRef.current);
+            autoPollRef.current = null;
             setAutoAlert({ status: 'error', msg: 'Timeout 5 menit, belum ada token.' });
             setAutoBusy(false);
           }

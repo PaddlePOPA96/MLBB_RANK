@@ -310,28 +310,25 @@ pub fn run() {
                 *guard = backend;
             }
 
-            // Wait briefly for local Node server to bind before navigating
-            for _ in 0..60 {
-                if TcpStream::connect(("127.0.0.1", APP_PORT)).is_ok() {
-                    break;
-                }
-                std::thread::sleep(std::time::Duration::from_millis(50));
-            }
-
-            if let Some(win) = app.get_webview_window("main") {
-                let url = format!("http://127.0.0.1:{}", APP_PORT);
-                if let Ok(parsed) = url.parse() {
-                    let _ = win.navigate(parsed);
-                }
-            }
-
-            let update_handle = app.handle().clone();
-            tauri::async_runtime::spawn(async move {
-                if let Ok(updater) = update_handle.updater() {
-                    if let Ok(Some(update)) = updater.check().await {
-                        let _ = update.download_and_install(|_, _| {}, || {}).await;
+            // Wait for local Node server in background so the UI main thread never blocks/hangs
+            let nav_handle = app.handle().clone();
+            std::thread::spawn(move || {
+                let addr: std::net::SocketAddr = ([127, 0, 0, 1], APP_PORT).into();
+                for _ in 0..300 {
+                    if TcpStream::connect_timeout(&addr, std::time::Duration::from_millis(80)).is_ok() {
+                        break;
                     }
+                    std::thread::sleep(std::time::Duration::from_millis(50));
                 }
+                let main_handle = nav_handle.clone();
+                let _ = nav_handle.run_on_main_thread(move || {
+                    if let Some(win) = main_handle.get_webview_window("main") {
+                        let url = format!("http://127.0.0.1:{}", APP_PORT);
+                        if let Ok(parsed) = url.parse() {
+                            let _ = win.navigate(parsed);
+                        }
+                    }
+                });
             });
             Ok(())
         })
