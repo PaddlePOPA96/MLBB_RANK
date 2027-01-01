@@ -201,83 +201,209 @@ const OVERLAY_HTML = `<!DOCTYPE html>
   <title>MLBB Rank Overlay</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: transparent; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #f8fafc; }
-    .wrap { display: inline-flex; flex-direction: column; gap: 8px; padding: 12px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 14px;
-      padding: 10px 16px; border-radius: 14px;
-      background: rgba(11, 18, 32, 0.88);
-      border: 1px solid rgba(148, 197, 255, 0.28);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    html, body { background: transparent !important; overflow: hidden; }
+    .ml-ov-root {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      padding: 10px; background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
-    .icon { width: 52px; height: 52px; object-fit: contain; }
-    .info { display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
-    .rank-name { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; color: #f8fafc; }
-    .stars-row { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #ffd84d; }
-    .streak { font-size: 12px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .streak.win { background: rgba(22, 163, 74, 0.25); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.35); }
-    .streak.lose { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
-    .divider { width: 1px; height: 34px; background: rgba(148, 163, 184, 0.25); }
-    .wl-box { display: flex; gap: 12px; align-items: center; }
-    .wl-item { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
-    .wl-lbl { font-size: 11px; font-weight: 700; opacity: 0.8; }
-    .wl-val { font-size: 17px; font-weight: 800; }
-    .wl-item.win { color: #86efac; }
-    .wl-item.lose { color: #fca5a5; }
-    .goal-pill {
-      display: flex; align-items: center; gap: 10px;
-      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-      background: rgba(11, 18, 32, 0.84); border: 1px solid rgba(148, 197, 255, 0.2);
+    .ml-ov-root .wrap { display: flex; flex-direction: column; align-items: center; gap: 7px; position: relative; }
+    .ml-ov-root .badge {
+      --glow: rgba(245, 185, 66, 0.45); --accent: #facc15; --border: rgba(255, 255, 255, 0.16);
+      position: relative; display: inline-flex; align-items: center; gap: 14px; color: #ffffff; transition: all 0.25s ease;
     }
-    .goal-track { flex: 1; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; min-width: 80px; }
-    .goal-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width 0.3s ease; }
-    .status { font-size: 12px; color: #94a3b8; }
+    .ml-ov-root .badge.tier-warrior     { --glow: rgba(180, 130, 90, 0.48);  --accent: #e0a97a; }
+    .ml-ov-root .badge.tier-elite       { --glow: rgba(148, 163, 184, 0.48); --accent: #cbd5e1; }
+    .ml-ov-root .badge.tier-master      { --glow: rgba(234, 179, 8, 0.48);   --accent: #facc15; }
+    .ml-ov-root .badge.tier-grandmaster { --glow: rgba(56, 189, 248, 0.5);   --accent: #7dd3fc; }
+    .ml-ov-root .badge.tier-epic        { --glow: rgba(52, 211, 153, 0.5);   --accent: #6ee7b7; }
+    .ml-ov-root .badge.tier-legend      { --glow: rgba(251, 191, 36, 0.56);  --accent: #fde047; --border: rgba(251, 191, 36, 0.42); }
+    .ml-ov-root .badge.tier-mythic      { --glow: rgba(192, 132, 252, 0.58); --accent: #e9d5ff; --border: rgba(192, 132, 252, 0.45); }
+    .ml-ov-root .badge.tier-honor       { --glow: rgba(96, 165, 250, 0.62);  --accent: #93c5fd; --border: rgba(96, 165, 250, 0.48); }
+    .ml-ov-root .badge.tier-glory       { --glow: rgba(251, 113, 133, 0.62); --accent: #fda4af; --border: rgba(251, 146, 60, 0.52); }
+    .ml-ov-root .badge.tier-immortal    { --glow: rgba(244, 114, 182, 0.66); --accent: #fde68a; --border: rgba(244, 114, 182, 0.55); }
+    .ml-ov-root .icon-wrap { width: 80px; height: 80px; display: grid; place-items: center; flex-shrink: 0; position: relative; z-index: 1; }
+    .ml-ov-root .icon-wrap img { width: 80px; height: 80px; object-fit: contain; }
+    .ml-ov-root .info { display: flex; flex-direction: column; gap: 2px; position: relative; z-index: 1; }
+    .ml-ov-root .rank-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+    .ml-ov-root .stars-row { display: inline-flex; align-items: center; gap: 8px; }
+    .ml-ov-root .stars { display: inline-flex; align-items: center; gap: 6px; font-size: 1.36rem; font-weight: 800; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .ml-ov-root .star-svg { width: 21px; height: 21px; fill: #facc15; flex-shrink: 0; }
+    .ml-ov-root .star-pixel { display: none; width: 20px; height: 20px; flex-shrink: 0; }
+    .ml-ov-root .streak-tag { padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+    .ml-ov-root .streak-tag.win { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .ml-ov-root .streak-tag.lose { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .ml-ov-root .divider { width: 1px; height: 42px; background: rgba(255, 255, 255, 0.16); flex-shrink: 0; position: relative; z-index: 1; }
+    .ml-ov-root .wl-box { display: flex; align-items: center; gap: 12px; padding-right: 4px; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+    .ml-ov-root .wl-item { display: flex; flex-direction: column; align-items: center; min-width: 28px; line-height: 1.05; }
+    .ml-ov-root .wl-lbl { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; opacity: 0.85; }
+    .ml-ov-root .wl-val { font-size: 1.32rem; font-weight: 800; margin-top: 2px; }
+    .ml-ov-root .wl-item.win .wl-lbl, .ml-ov-root .wl-item.win .wl-val { color: #4ade80; }
+    .ml-ov-root .wl-item.lose .wl-lbl, .ml-ov-root .wl-item.lose .wl-val { color: #f87171; }
+    .ml-ov-root .goal-pill { width: 100%; min-width: 240px; padding: 5px 12px; display: flex; align-items: center; gap: 10px; color: #eef2ff; font-size: 0.72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ml-ov-root .goal-track { flex: 1; height: 6px; overflow: hidden; }
+    .ml-ov-root .goal-fill { height: 100%; transition: width 0.3s ease; }
+    .ml-ov-root .ornament { display: none; }
+
+    /* THEME 1: ESPORTS */
+    .ml-ov-root.theme-esports .badge { padding: 10px 22px 10px 12px; border-radius: 999px; background: linear-gradient(135deg, rgba(14, 19, 30, 0.9), rgba(22, 30, 48, 0.82)); border: 1.5px solid var(--border); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); }
+    .ml-ov-root.theme-esports .icon-wrap { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
+    .ml-ov-root.theme-esports .rank-name, .ml-ov-root.theme-esports .stars, .ml-ov-root.theme-esports .wl-val { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
+    .ml-ov-root.theme-esports .star-svg { filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.72)); }
+    .ml-ov-root.theme-esports .goal-pill { border-radius: 999px; background: rgba(14, 19, 30, 0.86); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38); }
+    .ml-ov-root.theme-esports .goal-track { border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+    .ml-ov-root.theme-esports .goal-fill { border-radius: 999px; background: linear-gradient(90deg, #facc15, #fb923c); }
+
+    /* THEME 2: PIXEL */
+    .ml-ov-root.theme-pixel { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+    .ml-ov-root.theme-pixel .badge { padding: 10px 18px 10px 10px; border-radius: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 4px), #161b33; border: 2px solid #f2c94c; outline: 3px solid #0b0d1b; box-shadow: inset 0 2px 0 #ffe999, inset 2px 0 0 #ffe999, inset 0 -2px 0 #8a6412, inset -2px 0 0 #8a6412, 0 0 0 5px #2e3866, 0 0 0 7px #0b0d1b; gap: 12px; }
+    .ml-ov-root.theme-pixel .icon-wrap { width: 68px; height: 68px; background: #0e1224; border: 2px solid #495796; box-shadow: inset 0 2px 0 #070914, inset 0 -2px 0 #26305a; padding: 4px; }
+    .ml-ov-root.theme-pixel .icon-wrap img { width: 56px; height: 56px; image-rendering: pixelated; }
+    .ml-ov-root.theme-pixel .rank-name { font-size: 1.08rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #fff6d6; text-shadow: 2px 2px 0 #090b16; }
+    .ml-ov-root.theme-pixel .stars { font-size: 1.24rem; font-weight: 900; color: #ffd84d; text-shadow: 2px 2px 0 #090b16; letter-spacing: 0.04em; }
+    .ml-ov-root.theme-pixel .star-svg { display: none; }
+    .ml-ov-root.theme-pixel .star-pixel { display: block; }
+    .ml-ov-root.theme-pixel .streak-tag { border-radius: 0; border-width: 2px; font-size: 0.68rem; text-shadow: 1px 1px 0 #090b16; }
+    .ml-ov-root.theme-pixel .divider { width: 2px; height: 40px; background: #495796; }
+    .ml-ov-root.theme-pixel .wl-lbl { font-size: 0.64rem; color: #9fb0f5; }
+    .ml-ov-root.theme-pixel .wl-val { font-size: 1.22rem; text-shadow: 2px 2px 0 #090b16; }
+    .ml-ov-root.theme-pixel .wl-item.win .wl-val { color: #5ef27c; }
+    .ml-ov-root.theme-pixel .wl-item.lose .wl-val { color: #ff6b6b; }
+    .ml-ov-root.theme-pixel .goal-pill { margin-top: 4px; border-radius: 0; background: #161b33; border: 2px solid #f2c94c; box-shadow: inset 0 -2px 0 #8a6412, 0 0 0 2px #0b0d1b; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.66rem; }
+    .ml-ov-root.theme-pixel .goal-track { height: 10px; background: #0a0d1d; border: 2px solid #495796; border-radius: 0; }
+    .ml-ov-root.theme-pixel .goal-fill { background: repeating-linear-gradient(90deg, #5ef27c 0px, #5ef27c 8px, #229e3f 8px, #229e3f 10px); border-radius: 0; }
+
+    /* THEME 3: MINIMAL */
+    .ml-ov-root.theme-minimal .badge { padding: 6px 14px 6px 4px; background: transparent; border: 0; box-shadow: none; gap: 12px; border-bottom: 1.5px solid rgba(255,255,255,0.28); }
+    .ml-ov-root.theme-minimal .icon-wrap { width: 74px; height: 74px; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.65)); }
+    .ml-ov-root.theme-minimal .icon-wrap img { width: 74px; height: 74px; }
+    .ml-ov-root.theme-minimal .rank-name { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.95); text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+    .ml-ov-root.theme-minimal .stars { font-size: 1.6rem; font-weight: 300; color: #ffffff; text-shadow: 0 2px 12px rgba(0,0,0,0.85); letter-spacing: -0.02em; }
+    .ml-ov-root.theme-minimal .star-svg { width: 17px; height: 17px; fill: var(--accent); opacity: 0.95; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7)); }
+    .ml-ov-root.theme-minimal .divider { height: 30px; background: rgba(255,255,255,0.26); }
+    .ml-ov-root.theme-minimal .wl-item { flex-direction: row; gap: 4px; align-items: baseline; min-width: auto; }
+    .ml-ov-root.theme-minimal .wl-box { gap: 10px; }
+    .ml-ov-root.theme-minimal .wl-lbl { font-size: 0.72rem; letter-spacing: 0.04em; text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+    .ml-ov-root.theme-minimal .wl-val { font-size: 1.18rem; font-weight: 600; margin-top: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+    .ml-ov-root.theme-minimal .streak-tag { background: rgba(0,0,0,0.45); }
+    .ml-ov-root.theme-minimal .goal-pill { background: transparent; padding: 2px 4px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+    .ml-ov-root.theme-minimal .goal-track { height: 2px; background: rgba(255,255,255,0.28); }
+    .ml-ov-root.theme-minimal .goal-fill { background: #ffffff; }
+
+    /* THEME 4: CYBER */
+    .ml-ov-root.theme-cyber .badge { padding: 10px 26px 10px 14px; background: linear-gradient(125deg, rgba(6,18,28,0.92), rgba(10,26,40,0.84)); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); box-shadow: inset 0 0 26px rgba(34,211,238,0.14); }
+    .ml-ov-root.theme-cyber .badge::before { content: ""; position: absolute; inset: 0; padding: 1.5px; background: linear-gradient(135deg, #22d3ee, rgba(34,211,238,0.2) 45%, #a855f7 85%, #22d3ee); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); pointer-events: none; }
+    .ml-ov-root.theme-cyber .badge::after { content: ""; position: absolute; top: 0; left: 18px; width: 42px; height: 2px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; pointer-events: none; }
+    .ml-ov-root.theme-cyber .wrap { filter: drop-shadow(0 8px 22px rgba(0,0,0,0.6)) drop-shadow(0 0 12px rgba(34,211,238,0.28)); }
+    .ml-ov-root.theme-cyber .icon-wrap { width: 74px; height: 74px; background: radial-gradient(circle, rgba(34,211,238,0.16), transparent 72%); filter: drop-shadow(0 0 10px rgba(34,211,238,0.45)); }
+    .ml-ov-root.theme-cyber .rank-name { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.08em; color: #e0f9ff; text-shadow: 0 0 10px rgba(34,211,238,0.55); }
+    .ml-ov-root.theme-cyber .stars { font-size: 1.32rem; color: #67e8f9; text-shadow: 0 0 12px rgba(34,211,238,0.65); letter-spacing: 0.04em; }
+    .ml-ov-root.theme-cyber .star-svg { fill: #22d3ee; filter: drop-shadow(0 0 6px #22d3ee); }
+    .ml-ov-root.theme-cyber .divider { width: 1px; height: 42px; background: linear-gradient(180deg, transparent, #22d3ee, transparent); }
+    .ml-ov-root.theme-cyber .wl-lbl { color: rgba(165,243,252,0.72); letter-spacing: 0.12em; }
+    .ml-ov-root.theme-cyber .wl-item.win .wl-val { color: #34d399; text-shadow: 0 0 10px rgba(52,211,153,0.55); }
+    .ml-ov-root.theme-cyber .wl-item.lose .wl-val { color: #fb7185; text-shadow: 0 0 10px rgba(251,113,133,0.55); }
+    .ml-ov-root.theme-cyber .streak-tag { border-radius: 3px; }
+    .ml-ov-root.theme-cyber .goal-pill { background: rgba(6,18,28,0.9); border-left: 2px solid #22d3ee; border-right: 2px solid #a855f7; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding: 5px 16px; text-transform: uppercase; letter-spacing: 0.06em; color: #cffafe; }
+    .ml-ov-root.theme-cyber .goal-track { height: 5px; background: rgba(34,211,238,0.16); transform: skewX(-20deg); }
+    .ml-ov-root.theme-cyber .goal-fill { background: linear-gradient(90deg, #22d3ee, #a855f7); box-shadow: 0 0 8px #22d3ee; }
+
+    /* THEME 5: ROYAL */
+    .ml-ov-root.theme-royal .badge { padding: 11px 26px 11px 16px; border-radius: 10px; background: radial-gradient(circle at 46px 50%, rgba(245,197,99,0.24), transparent 58%), linear-gradient(180deg, #1b1730 0%, #100e20 100%); border: 1.5px solid #d4a64a; box-shadow: 0 10px 26px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,232,168,0.5), inset 0 0 0 3px rgba(212,166,74,0.18), 0 0 22px rgba(212,166,74,0.28); }
+    .ml-ov-root.theme-royal .ornament { display: block; position: absolute; width: 9px; height: 9px; background: linear-gradient(135deg, #ffe7a3, #c9922b); transform: rotate(45deg); box-shadow: 0 0 6px rgba(245,197,99,0.65); }
+    .ml-ov-root.theme-royal .ornament.tl { top: -5px; left: 16px; }
+    .ml-ov-root.theme-royal .ornament.br { bottom: -5px; right: 16px; }
+    .ml-ov-root.theme-royal .icon-wrap { filter: drop-shadow(0 0 12px rgba(245,197,99,0.45)); }
+    .ml-ov-root.theme-royal .rank-name { font-family: Georgia, "Times New Roman", serif; font-size: 1.32rem; font-weight: 700; letter-spacing: 0.03em; background: linear-gradient(180deg, #fff4d2 0%, #e4b653 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7)); }
+    .ml-ov-root.theme-royal .stars { font-size: 1.32rem; color: #fde68a; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+    .ml-ov-root.theme-royal .star-svg { fill: #f5c563; filter: drop-shadow(0 0 6px rgba(245,197,99,0.75)); }
+    .ml-ov-root.theme-royal .divider { width: 1px; height: 44px; background: linear-gradient(180deg, transparent, rgba(212,166,74,0.75), transparent); }
+    .ml-ov-root.theme-royal .wl-lbl { font-family: Georgia, "Times New Roman", serif; color: #d6b66f; letter-spacing: 0.1em; }
+    .ml-ov-root.theme-royal .wl-val { text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+    .ml-ov-root.theme-royal .wl-item.win .wl-val { color: #7ee7a6; }
+    .ml-ov-root.theme-royal .wl-item.lose .wl-val { color: #f69696; }
+    .ml-ov-root.theme-royal .streak-tag { border-radius: 6px; }
+    .ml-ov-root.theme-royal .goal-pill { border-radius: 8px; background: linear-gradient(180deg, #1b1730 0%, #100e20 100%); border: 1px solid rgba(212,166,74,0.65); box-shadow: 0 6px 16px rgba(0,0,0,0.45); font-family: Georgia, "Times New Roman", serif; color: #f8e5b0; letter-spacing: 0.04em; }
+    .ml-ov-root.theme-royal .goal-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(212,166,74,0.35); }
+    .ml-ov-root.theme-royal .goal-fill { border-radius: 999px; background: linear-gradient(90deg, #c9922b, #ffe7a3, #d4a64a); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="badge" id="badge">
-      <img id="icon" class="icon" alt="" style="display:none;" />
-      <div class="info">
-        <div class="rank-name" id="rankName">Menghubungkan...</div>
-        <div class="stars-row">
-          <span id="stars">★ 0</span>
-          <span id="streak" class="streak" style="display:none;"></span>
+  <div id="root" class="ml-ov-root theme-esports">
+    <div class="wrap">
+      <div class="badge tier-mythic" id="badge">
+        <span class="ornament tl" aria-hidden="true"></span>
+        <span class="ornament br" aria-hidden="true"></span>
+        <div class="icon-wrap">
+          <img id="icon" alt="" style="display:none;" />
+        </div>
+        <div class="info">
+          <div class="rank-name" id="rankName">Menghubungkan...</div>
+          <div class="stars-row">
+            <div class="stars">
+              <svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+              </svg>
+              <svg class="star-pixel" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="0" width="1" height="2" fill="#ffe999" />
+                <rect x="4" y="2" width="3" height="2" fill="#ffd84d" />
+                <rect x="0" y="4" width="11" height="1" fill="#ffd84d" />
+                <rect x="1" y="5" width="9" height="1" fill="#ffd84d" />
+                <rect x="2" y="6" width="7" height="1" fill="#f2b824" />
+                <rect x="3" y="7" width="5" height="1" fill="#f2b824" />
+                <rect x="2" y="8" width="2" height="1" fill="#e09a12" />
+                <rect x="7" y="8" width="2" height="1" fill="#e09a12" />
+                <rect x="1" y="9" width="2" height="1" fill="#c97e0a" />
+                <rect x="8" y="9" width="2" height="1" fill="#c97e0a" />
+              </svg>
+              <span id="stars">0</span>
+            </div>
+            <span id="streak" class="streak-tag" style="display:none;"></span>
+          </div>
+        </div>
+        <div class="divider" id="wlDiv" style="display:none;"></div>
+        <div class="wl-box" id="wlBox" style="display:none;">
+          <div class="wl-item win"><span class="wl-lbl">W</span><span class="wl-val" id="wins">0</span></div>
+          <div class="wl-item lose"><span class="wl-lbl">L</span><span class="wl-val" id="losses">0</span></div>
         </div>
       </div>
-      <div class="divider" id="wlDiv" style="display:none;"></div>
-      <div class="wl-box" id="wlBox" style="display:none;">
-        <div class="wl-item win"><span class="wl-lbl">W</span><span class="wl-val" id="wins">0</span></div>
-        <div class="wl-item lose"><span class="wl-lbl">L</span><span class="wl-val" id="losses">0</span></div>
+      <div class="goal-pill" id="goalPill" style="display:none;">
+        <span id="goalLabel">Road to Glory</span>
+        <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+        <span id="goalText">0/50★</span>
       </div>
-    </div>
-    <div class="goal-pill" id="goalPill" style="display:none;">
-      <span id="goalLabel">Road to Glory</span>
-      <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
-      <span id="goalText">0/50★</span>
     </div>
   </div>
   <script>
     const qs = new URLSearchParams(location.search);
     const p = Number(qs.get('port')) || 47821;
+    const lockedTheme = qs.get('theme');
+    const VALID_THEMES = new Set(['esports', 'pixel', 'minimal', 'cyber', 'royal']);
     const BASE = 'http://127.0.0.1:' + p;
 
     function render(state) {
       if (!state) return;
-      const r = state.rank || { name: 'Mythic', stars: 0, icon: '/icons/mythic.png' };
+      const theme = lockedTheme && VALID_THEMES.has(lockedTheme)
+        ? lockedTheme
+        : (VALID_THEMES.has(state.theme) ? state.theme : 'esports');
+      document.getElementById('root').className = 'ml-ov-root theme-' + theme;
+
+      const r = state.rank || { name: 'Mythic', stars: 0, icon: '/icons/mythic.png', tierClass: 'mythic' };
+      document.getElementById('badge').className = 'badge tier-' + (r.tierClass || 'mythic');
+
       const iconEl = document.getElementById('icon');
       if (r.icon) {
         iconEl.src = r.icon.startsWith('http') ? r.icon : BASE + r.icon;
         iconEl.style.display = 'block';
       }
       document.getElementById('rankName').textContent = r.name || 'Mythic';
-      document.getElementById('stars').textContent = '★ ' + (r.stars ?? 0);
+      document.getElementById('stars').textContent = String(r.stars ?? 0);
 
       const st = state.streak || 0;
       const streakEl = document.getElementById('streak');
       if (state.showStreak && st !== 0) {
         streakEl.style.display = 'inline-block';
-        streakEl.className = 'streak ' + (st > 0 ? 'win' : 'lose');
+        streakEl.className = 'streak-tag ' + (st > 0 ? 'win' : 'lose');
         streakEl.textContent = st > 0 ? st + 'W' : Math.abs(st) + 'L';
       } else {
         streakEl.style.display = 'none';

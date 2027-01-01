@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
@@ -16,14 +16,22 @@ const OVERLAY_THEMES = [
   { id: 'royal', name: 'Royal Gold', desc: 'Crest emas klasik' },
 ];
 
+const TIKTOK_OVERLAY_URL = 'https://mlbb.scoreboss.my.id/overlay';
+
 export default function OverlayModal({ isOpen, onOpenChange, state, onAction, showToast }) {
-  const overlayUrl = `${window.location.origin}/overlay`;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    await copyText(TIKTOK_OVERLAY_URL, showToast, 'Link Overlay tersalin!');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange} width={880} padding={5}>
       <DialogHeader
-        title="Overlay OBS"
-        subtitle={overlayUrl}
+        title="Overlay TikTok & OBS"
+        subtitle={TIKTOK_OVERLAY_URL}
         onOpenChange={onOpenChange}
         hasDivider
       />
@@ -55,9 +63,8 @@ export default function OverlayModal({ isOpen, onOpenChange, state, onAction, sh
             />
           </HStack>
           <HStack gap={2}>
-            <Button label="Salin Link TikTok" variant="secondary" size="sm" onClick={() => copyText('https://mlbb.scoreboss.my.id/overlay', showToast, 'Link TikTok Overlay tersalin!')} />
-            <Button label="Salin URL Lokal" variant="secondary" size="sm" onClick={() => copyText(overlayUrl, showToast, 'URL Overlay tersalin!')} />
-            <Button label="Buka Overlay" variant="primary" size="sm" href="/overlay" target="_blank" rel="noopener noreferrer" />
+            <Button label={copied ? 'Tersalin ✓' : 'Salin Link'} variant="primary" size="sm" onClick={handleCopy} />
+            <Button label="Buka Overlay" variant="secondary" size="sm" href={TIKTOK_OVERLAY_URL} target="_blank" rel="noopener noreferrer" />
           </HStack>
         </HStack>
 
