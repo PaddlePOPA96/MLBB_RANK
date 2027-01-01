@@ -3,6 +3,12 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    if (request.method === "GET" && pathname === "/admin") {
+      return new Response(ADMIN_HTML, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+
     if (request.method === "GET" && pathname === "/api/check") {
       const key = (url.searchParams.get("key") || "").trim();
       const device = (url.searchParams.get("device") || "").trim().slice(0, 64);
@@ -12,17 +18,24 @@ export default {
       }
 
       const row = await env.DB.prepare(
-        "SELECT key_code, label, status FROM access_keys WHERE key_code = ?"
+        "SELECT key_code, label, status, device_id FROM access_keys WHERE key_code = ?"
       )
         .bind(key)
         .first();
 
       if (!row || row.status !== "active") {
-        return Response.json({ active: false }, { status: 403 });
+        return Response.json({ active: false, error: "Key tidak valid atau sudah dinonaktifkan" }, { status: 403 });
+      }
+
+      if (row.device_id && device && row.device_id !== device) {
+        return Response.json(
+          { active: false, error: "Key sudah terikat di perangkat lain" },
+          { status: 403 }
+        );
       }
 
       await env.DB.prepare(
-        "UPDATE access_keys SET last_seen_at = datetime('now'), device_id = COALESCE(NULLIF(?, ''), device_id) WHERE key_code = ?"
+        "UPDATE access_keys SET last_seen_at = datetime('now'), device_id = COALESCE(NULLIF(device_id, ''), NULLIF(?, '')) WHERE key_code = ?"
       )
         .bind(device, key)
         .run();
@@ -68,6 +81,16 @@ export default {
           return Response.json({ error: "key_code wajib diisi" }, { status: 400 });
         }
 
+        if (body.reset_device) {
+          const res = await env.DB.prepare("UPDATE access_keys SET device_id = NULL WHERE key_code = ?")
+            .bind(keyCode)
+            .run();
+          if (!res.meta?.changes) {
+            return Response.json({ error: "Key tidak ditemukan" }, { status: 404 });
+          }
+          return Response.json({ ok: true, key_code: keyCode, reset_device: true });
+        }
+
         const nextStatus = body.status === "active" ? "active" : "revoked";
         const res = await env.DB.prepare("UPDATE access_keys SET status = ? WHERE key_code = ?")
           .bind(nextStatus, keyCode)
@@ -84,3 +107,207 @@ export default {
     return Response.json({ error: "Not found" }, { status: 404 });
   },
 };
+
+const ADMIN_HTML = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Access Control</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1220; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .card { background: #111a2e; border: 1px solid #24324d; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    h2 { font-size: 16px; margin: 0 0 12px; color: #cbd5e1; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input { background: #0b1220; border: 1px solid #334155; color: #f8fafc; padding: 9px 12px; border-radius: 8px; font-size: 14px; }
+    button { border: 0; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+    button.sec { background: #334155; }
+    button.danger { background: #dc2626; }
+    button.ok { background: #16a34a; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1e293b; }
+    th { color: #94a3b8; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge.active { background: #14532d; color: #86efac; }
+    .badge.revoked { background: #7f1d1d; color: #fca5a5; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .err { color: #f87171; font-size: 13px; margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginBox" class="card" style="max-width:420px;margin:60px auto;">
+      <h1>Admin Access Control</h1>
+      <p class="muted">Masukkan Admin Secret untuk mengelola user.</p>
+      <div class="row">
+        <input id="secretInput" type="password" placeholder="ADMIN_SECRET" style="flex:1;" />
+        <button id="loginBtn">Masuk</button>
+      </div>
+      <div id="loginErr" class="err"></div>
+    </div>
+
+    <div id="appBox" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h1 style="margin:0;">MLBB Access Control</h1>
+          <div class="row">
+            <button id="refreshBtn" class="sec">Refresh</button>
+            <button id="logoutBtn" class="sec">Keluar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Buat Key Baru</h2>
+        <div class="row">
+          <input id="labelInput" type="text" placeholder="Nama user (misal: Budi)" style="flex:1;min-width:200px;" />
+          <input id="customKeyInput" type="text" placeholder="Key custom (opsional)" style="min-width:180px;" />
+          <button id="createBtn">Buat Key</button>
+        </div>
+        <div id="createMsg" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <h2>Daftar User (<span id="userCount">0</span>)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Key</th>
+              <th>Status</th>
+              <th>Device</th>
+              <th>Terakhir Aktif</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    const loginBox = document.getElementById('loginBox');
+    const appBox = document.getElementById('appBox');
+    const secretInput = document.getElementById('secretInput');
+    const loginErr = document.getElementById('loginErr');
+    const usersBody = document.getElementById('usersBody');
+    const userCount = document.getElementById('userCount');
+    const createMsg = document.getElementById('createMsg');
+
+    function getSecret() { return sessionStorage.getItem('mlbb_admin_secret') || ''; }
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        ...opts,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + getSecret(),
+          ...(opts.headers || {}),
+        },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    }
+
+    async function loadUsers() {
+      const data = await api('/api/admin/users');
+      const users = data.users || [];
+      userCount.textContent = String(users.length);
+      usersBody.innerHTML = '';
+      for (const u of users) {
+        const tr = document.createElement('tr');
+        const isActive = u.status === 'active';
+        tr.innerHTML =
+          '<td>' + esc(u.label) + '</td>' +
+          '<td class="mono">' + esc(u.key_code) + ' <button class="sec" data-copy="' + esc(u.key_code) + '" style="padding:3px 8px;font-size:11px;">Copy</button></td>' +
+          '<td><span class="badge ' + (isActive ? 'active' : 'revoked') + '">' + esc(u.status) + '</span></td>' +
+          '<td class="mono">' + esc(u.device_id || '-') + '</td>' +
+          '<td>' + esc(u.last_seen_at || '-') + '</td>' +
+          '<td class="row" style="gap:6px;">' +
+            '<button class="' + (isActive ? 'danger' : 'ok') + '" data-toggle="' + esc(u.key_code) + '" data-next="' + (isActive ? 'revoked' : 'active') + '">' + (isActive ? 'Revoke' : 'Aktifkan') + '</button>' +
+            (u.device_id ? '<button class="sec" data-reset="' + esc(u.key_code) + '">Reset PC</button>' : '') +
+          '</td>';
+        usersBody.appendChild(tr);
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function tryLogin(secret) {
+      loginErr.textContent = '';
+      sessionStorage.setItem('mlbb_admin_secret', secret);
+      try {
+        await loadUsers();
+        loginBox.classList.add('hidden');
+        appBox.classList.remove('hidden');
+      } catch (e) {
+        sessionStorage.removeItem('mlbb_admin_secret');
+        loginErr.textContent = e.message || 'Password salah';
+      }
+    }
+
+    document.getElementById('loginBtn').onclick = () => tryLogin(secretInput.value.trim());
+    secretInput.onkeydown = (e) => { if (e.key === 'Enter') tryLogin(secretInput.value.trim()); };
+    document.getElementById('refreshBtn').onclick = () => loadUsers().catch((e) => alert(e.message));
+    document.getElementById('logoutBtn').onclick = () => {
+      sessionStorage.removeItem('mlbb_admin_secret');
+      location.reload();
+    };
+
+    document.getElementById('createBtn').onclick = async () => {
+      const label = document.getElementById('labelInput').value.trim();
+      const key_code = document.getElementById('customKeyInput').value.trim();
+      if (!label) return;
+      createMsg.textContent = 'Membuat key...';
+      try {
+        const res = await api('/api/admin/create', {
+          method: 'POST',
+          body: JSON.stringify({ label, key_code: key_code || undefined }),
+        });
+        document.getElementById('labelInput').value = '';
+        document.getElementById('customKeyInput').value = '';
+        createMsg.textContent = 'Berhasil dibuat: ' + res.key_code + ' (' + res.label + ')';
+        await loadUsers();
+      } catch (e) {
+        createMsg.textContent = 'Gagal: ' + e.message;
+      }
+    };
+
+    usersBody.onclick = async (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.copy) {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 1000);
+        return;
+      }
+      if (btn.dataset.toggle) {
+        await api('/api/admin/revoke', {
+          method: 'POST',
+          body: JSON.stringify({ key_code: btn.dataset.toggle, status: btn.dataset.next }),
+        });
+        await loadUsers();
+        return;
+      }
+      if (btn.dataset.reset) {
+        await api('/api/admin/revoke', {
+          method: 'POST',
+          body: JSON.stringify({ key_code: btn.dataset.reset, reset_device: true }),
+        });
+        await loadUsers();
+      }
+    };
+
+    if (getSecret()) tryLogin(getSecret());
+  </script>
+</body>
+</html>`;
