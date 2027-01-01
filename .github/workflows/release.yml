@@ -108,10 +108,18 @@ jobs:
           mkdir -p src-tauri/binaries
           cp "${TMP_DIR}/node-${NODE_VER}-darwin-arm64/bin/node" "src-tauri/binaries/node-aarch64-apple-darwin"
           cp "${TMP_DIR}/node-${NODE_VER}-darwin-x64/bin/node" "src-tauri/binaries/node-x86_64-apple-darwin"
-          chmod +x "src-tauri/binaries/node-aarch64-apple-darwin" "src-tauri/binaries/node-x86_64-apple-darwin"
+          lipo -create \
+            "src-tauri/binaries/node-aarch64-apple-darwin" \
+            "src-tauri/binaries/node-x86_64-apple-darwin" \
+            -output "src-tauri/binaries/node-universal-apple-darwin"
+          chmod +x \
+            "src-tauri/binaries/node-aarch64-apple-darwin" \
+            "src-tauri/binaries/node-x86_64-apple-darwin" \
+            "src-tauri/binaries/node-universal-apple-darwin"
           codesign --force --sign - "src-tauri/binaries/node-aarch64-apple-darwin"
           codesign --force --sign - "src-tauri/binaries/node-x86_64-apple-darwin"
-          file "src-tauri/binaries/node-aarch64-apple-darwin" "src-tauri/binaries/node-x86_64-apple-darwin"
+          codesign --force --sign - "src-tauri/binaries/node-universal-apple-darwin"
+          file src-tauri/binaries/node-*
           rm -rf "$TMP_DIR"
 
       - name: Build Tauri & Publish Release (macOS Universal)
