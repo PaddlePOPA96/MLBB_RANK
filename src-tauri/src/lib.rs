@@ -65,14 +65,32 @@ const LOGIN_CAPTURE_SCRIPT: &str = r#"
   if (window.__mlbbJwtHooked) return;
   window.__mlbbJwtHooked = true;
   const JWT_RE = /[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g;
+  const tried = new Set();
   let sent = false;
+
+  function isValidJwtPayload(token) {
+    try {
+      const parts = token.split('.');
+      if (parts.length !== 3 || token.length <= 40) return false;
+      const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+      const payload = JSON.parse(atob(pad));
+      if (!payload || typeof payload !== 'object') return false;
+      if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) return false;
+      return Boolean(payload.roleId || payload.RoleId || payload.ext || payload.Ext || payload.exp);
+    } catch {
+      return false;
+    }
+  }
 
   function trySubmit(raw) {
     if (sent || !raw) return;
     const matches = String(raw).match(JWT_RE);
     if (!matches) return;
     for (const token of matches) {
-      if (token.split('.').length === 3 && token.length > 40) {
+      if (tried.has(token)) continue;
+      tried.add(token);
+      if (isValidJwtPayload(token)) {
         sent = true;
         window.location.href = 'http://127.0.0.1:47821/__tauri_jwt_callback?jwt=' + encodeURIComponent(token);
         return;
@@ -80,8 +98,29 @@ const LOGIN_CAPTURE_SCRIPT: &str = r#"
     }
   }
 
+  function checkHeaders(headers) {
+    if (!headers) return;
+    try {
+      if (typeof headers.get === 'function') {
+        for (const k of ['authorization', 'x-token', 'token', 'x_token']) {
+          const v = headers.get(k);
+          if (v) trySubmit(v);
+        }
+      } else if (Array.isArray(headers)) {
+        for (const [k, v] of headers) {
+          if (/^(authorization|x-token|token|x_token)$/i.test(String(k))) trySubmit(v);
+        }
+      } else if (typeof headers === 'object') {
+        for (const k of Object.keys(headers)) {
+          if (/^(authorization|x-token|token|x_token)$/i.test(k)) trySubmit(headers[k]);
+        }
+      }
+    } catch {}
+  }
+
   function scanStorage() {
     try {
+      if (document.cookie) trySubmit(document.cookie);
       for (const store of [window.localStorage, window.sessionStorage]) {
         if (!store) continue;
         for (let i = 0; i < store.length; i++) {
@@ -94,6 +133,10 @@ const LOGIN_CAPTURE_SCRIPT: &str = r#"
   const origFetch = window.fetch;
   if (origFetch) {
     window.fetch = async function(...args) {
+      try {
+        if (args[0] && typeof args[0] === 'object' && args[0].headers) checkHeaders(args[0].headers);
+        if (args[1] && args[1].headers) checkHeaders(args[1].headers);
+      } catch {}
       const res = await origFetch.apply(this, args);
       try {
         const clone = res.clone();
@@ -102,6 +145,14 @@ const LOGIN_CAPTURE_SCRIPT: &str = r#"
       return res;
     };
   }
+
+  const origSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
+    try {
+      if (/^(authorization|x-token|token|x_token)$/i.test(String(name))) trySubmit(value);
+    } catch {}
+    return origSetHeader.apply(this, arguments);
+  };
 
   const origOpen = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function(...args) {
