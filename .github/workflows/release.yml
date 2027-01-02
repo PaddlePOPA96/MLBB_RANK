@@ -53,7 +53,7 @@ jobs:
           releaseDraft: false
           prerelease: false
 
-      - name: Clean Windows release assets
+      - name: Clean Windows release assets & patch latest.json
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
@@ -71,6 +71,20 @@ jobs:
             if ($name -like "*-setup.exe") {
               gh release delete-asset "${{ github.ref_name }}" "$name" --yes
             }
+          }
+          if (gh release download "${{ github.ref_name }}" -p "latest.json" -O "latest.json" --clobber) {
+            node -e "
+              const fs = require('fs');
+              const data = JSON.parse(fs.readFileSync('latest.json', 'utf8'));
+              for (const k of ['windows-x86_64', 'windows-x86_64-nsis']) {
+                if (data.platforms && data.platforms[k] && typeof data.platforms[k].url === 'string') {
+                  data.platforms[k].url = data.platforms[k].url.replace(/[^/]+-setup\.exe$/, 'MLBB.Tracker.exe');
+                }
+              }
+              fs.writeFileSync('latest.json', JSON.stringify(data, null, 2));
+            "
+            gh release upload "${{ github.ref_name }}" "latest.json" --clobber
+            Remove-Item "latest.json" -Force
           }
 
   build-macos:
