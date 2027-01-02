@@ -432,9 +432,16 @@ function applyAccountRankToOverlay(source = 'Auto-sync Moonton', { baseline = fa
     state.rankLevel = nextLevel;
 
     const delta = calcStarDelta(prevLevel, nextLevel);
-    // Auto-sync hanya menyamakan rank & log bintang. W/L dan streak tidak bisa
-    // diturunkan dari selisih bintang karena ada double star, star protection, dll.
-    pushHistory(delta > 0 ? '+' : '-', delta, '', source, prev);
+    if (source === 'Auto-sync Moonton') {
+      if (delta > 0) {
+        state.wins += 1;
+        state.streak = state.streak >= 0 ? state.streak + 1 : 1;
+      } else if (delta < 0) {
+        state.losses += 1;
+        state.streak = state.streak <= 0 ? state.streak - 1 : -1;
+      }
+    }
+    pushHistory(delta > 0 ? 'W' : 'L', delta, '', source, prev);
     saveState();
     broadcastState();
     return true;
