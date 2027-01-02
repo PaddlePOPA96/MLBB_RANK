@@ -90,9 +90,10 @@ async function scanStorage(page) {
 }
 
 (async () => {
+  const headless = process.env.LOGIN_HEADLESS === '1';
   const browser = await puppeteer.launch({
     executablePath: CHROME_PATH,
-    headless: false,
+    headless,
     userDataDir: PROFILE_DIR,
     defaultViewport: null,
     args: ['--no-first-run', '--no-default-browser-check'],
@@ -155,8 +156,10 @@ async function scanStorage(page) {
     finish();
   }, TIMEOUT_MS);
 
-  log('Membuka Chrome...');
-  log('Silakan LOGIN di jendela Chrome yang muncul (Google/Facebook/Moonton).');
+  log(headless ? 'Membuka Chrome headless untuk refresh token...' : 'Membuka Chrome...');
+  log(headless
+    ? 'Mencari JWT dari sesi login tersimpan...'
+    : 'Silakan LOGIN di jendela Chrome yang muncul (Google/Facebook/Moonton).');
   log('Token akan terdeteksi otomatis dan dikirim ke server.');
   await page.goto(LOGIN_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch((e) => {
     log(`Navigasi gagal (tapi lanjut): ${e.message}`);

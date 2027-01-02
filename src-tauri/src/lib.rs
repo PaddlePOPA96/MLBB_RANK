@@ -166,11 +166,13 @@ const LOGIN_CAPTURE_SCRIPT: &str = r#"
 })();
 "#;
 
-fn open_moonton_login_window(app: &AppHandle) {
-    if let Some(existing) = app.get_webview_window("moonton-login") {
-        let _ = existing.unminimize();
-        let _ = existing.show();
-        let _ = existing.set_focus();
+fn open_moonton_window(app: &AppHandle, label: &'static str, visible: bool, auto_close_ms: Option<u64>) {
+    if let Some(existing) = app.get_webview_window(label) {
+        if visible {
+            let _ = existing.unminimize();
+            let _ = existing.show();
+            let _ = existing.set_focus();
+        }
         return;
     }
 
@@ -180,10 +182,17 @@ fn open_moonton_login_window(app: &AppHandle) {
     };
 
     let app_for_nav = app.clone();
-    let _ = WebviewWindowBuilder::new(app, "moonton-login", WebviewUrl::External(url))
-        .title("Login Akun Moonton — MLBB Tracker")
+    let visible_for_nav = visible;
+    let built = WebviewWindowBuilder::new(app, label, WebviewUrl::External(url))
+        .title(if visible {
+            "Login Akun Moonton — MLBB Tracker"
+        } else {
+            "Refresh Sesi Moonton"
+        })
         .inner_size(1020.0, 740.0)
         .resizable(true)
+        .visible(visible)
+        .skip_taskbar(!visible)
         .initialization_script(LOGIN_CAPTURE_SCRIPT)
         .on_navigation(move |nav_url| {
             let s = nav_url.as_str();
@@ -191,12 +200,15 @@ fn open_moonton_login_window(app: &AppHandle) {
                 let jwt = percent_decode(encoded_jwt);
                 post_token_to_backend(&jwt);
                 let handle = app_for_nav.clone();
+                let win_label = label.to_string();
                 std::thread::spawn(move || {
-                    if let Some(win) = handle.get_webview_window("moonton-login") {
+                    if let Some(win) = handle.get_webview_window(&win_label) {
                         let _ = win.close();
                     }
-                    if let Some(main_win) = handle.get_webview_window("main") {
-                        let _ = main_win.set_focus();
+                    if visible_for_nav {
+                        if let Some(main_win) = handle.get_webview_window("main") {
+                            let _ = main_win.set_focus();
+                        }
                     }
                 });
                 return false;
@@ -204,6 +216,19 @@ fn open_moonton_login_window(app: &AppHandle) {
             true
         })
         .build();
+
+    if built.is_ok() {
+        if let Some(ms) = auto_close_ms {
+            let handle = app.clone();
+            let close_label = label.to_string();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(ms));
+                if let Some(win) = handle.get_webview_window(&close_label) {
+                    let _ = win.close();
+                }
+            });
+        }
+    }
 }
 
 fn start_bridge_server(app: AppHandle) -> Option<u16> {
@@ -266,11 +291,27 @@ fn start_bridge_server(app: AppHandle) -> Option<u16> {
                 continue;
             }
 
+            if req.contains("POST /refresh-jwt") {
+                let handle = app.clone();
+                let _ = app.run_on_main_thread(move || {
+                    open_moonton_window(&handle, "moonton-refresh", false, Some(30_000));
+                });
+                let res_json = r#"{"ok":true,"status":"refresh-started"}"#;
+                let http_res = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    res_json.len(),
+                    res_json
+                );
+                let _ = s.write_all(http_res.as_bytes());
+                let _ = s.flush();
+                continue;
+            }
+
             let _ = s.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok");
             let _ = s.flush();
             let handle = app.clone();
             let _ = app.run_on_main_thread(move || {
-                open_moonton_login_window(&handle);
+                open_moonton_window(&handle, "moonton-login", true, None);
             });
         }
     });

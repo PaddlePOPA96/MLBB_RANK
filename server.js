@@ -227,6 +227,7 @@ function decodeJwtMeta(jwt) {
     const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
     return {
       expIso: payload.exp ? new Date(Number(payload.exp) * 1000).toISOString() : null,
+      expMs: payload.exp ? Number(payload.exp) * 1000 : null,
       roleId: payload.Ext?.roleId ?? null,
       zoneId: payload.Ext?.zoneId ?? null,
     };
@@ -245,6 +246,57 @@ let authData = {
 let authPollTimer = null;
 let authBusy = false;
 let loginLaunchedAt = 0;
+let jwtRefreshLastAt = 0;
+let jwtRefreshBusy = false;
+let jwtRefreshFailTimer = null;
+const JWT_REFRESH_BEFORE_MS = Number(process.env.JWT_REFRESH_BEFORE_MS) || 5 * 60_000;
+const JWT_REFRESH_COOLDOWN_MS = 30_000;
+
+async function triggerJwtRefresh(reason = 'auto') {
+  if (jwtRefreshBusy) return false;
+  const now = Date.now();
+  if (now - jwtRefreshLastAt < JWT_REFRESH_COOLDOWN_MS) return true;
+  jwtRefreshBusy = true;
+  jwtRefreshLastAt = now;
+  try {
+    if (process.env.TAURI_BRIDGE_URL) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      try {
+        const res = await fetch(`${process.env.TAURI_BRIDGE_URL}/refresh-jwt`, {
+          method: 'POST',
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return true;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const loginScript = path.join(__dirname, 'login.js');
+    if (!fs.existsSync(loginScript)) return false;
+    const child = spawn(process.execPath, [loginScript], {
+      cwd: __dirname,
+      env: {
+        ...process.env,
+        PORT: String(PORT),
+        SERVER_HOST: '127.0.0.1',
+        LOGIN_HEADLESS: '1',
+        LOGIN_TIMEOUT_MS: '25000',
+      },
+      detached: true,
+      stdio: 'ignore',
+    });
+    child.unref();
+    return true;
+  } catch (err) {
+    jwtRefreshLastAt = 0;
+    console.error(`[auth] Gagal trigger refresh JWT (${reason}):`, err.message);
+    return false;
+  } finally {
+    jwtRefreshBusy = false;
+  }
+}
 
 async function fetchMoontonBaseInfo(jwt) {
   const controller = new AbortController();
@@ -394,21 +446,37 @@ function applyAccountRankToOverlay(source = 'Auto-sync Moonton', { baseline = fa
 
 async function fetchAccountData({ baseline = false } = {}) {
   if (!session?.jwt || authBusy) return getPublicAuthStatus();
+  const jwtMeta = decodeJwtMeta(session.jwt);
+  if (jwtMeta.expMs && jwtMeta.expMs - Date.now() <= JWT_REFRESH_BEFORE_MS) {
+    triggerJwtRefresh('expiring');
+  }
   authBusy = true;
   try {
     const infoRes = await fetchMoontonBaseInfo(session.jwt);
     const code = infoRes.json?.code;
     const isAuthError = infoRes.status === 401 || infoRes.status === 403 || code === 10001 || code === 10002 || /token|login|expire|auth/i.test(String(infoRes.json?.msg || ''));
     if (isAuthError) {
+      const refreshStarted = await triggerJwtRefresh('expired');
       clearSession();
       stopAuthPolling();
       authData = {
         profile: null,
         lastSynced: null,
-        error: 'Sesi JWT berakhir atau ditolak Moonton. Silakan login ulang di mobilelegends.com lalu simpan JWT baru.',
+        error: refreshStarted
+          ? 'Sesi JWT berakhir. Mencoba refresh otomatis dari sesi browser/login tersimpan...'
+          : 'Sesi JWT berakhir atau ditolak Moonton. Silakan login ulang di mobilelegends.com lalu simpan JWT baru.',
         sessionExpired: true,
       };
       broadcastAuth();
+      if (refreshStarted) {
+        if (jwtRefreshFailTimer) clearTimeout(jwtRefreshFailTimer);
+        jwtRefreshFailTimer = setTimeout(() => {
+          if (!session?.jwt && authData.sessionExpired) {
+            authData.error = 'Sesi JWT berakhir dan refresh otomatis gagal. Silakan login ulang lewat tombol Login Moonton.';
+            broadcastAuth();
+          }
+        }, 32_000);
+      }
       return getPublicAuthStatus();
     }
 
@@ -1113,6 +1181,11 @@ const server = http.createServer(async (req, res) => {
 
 function onAuthSuccess(d, jwt) {
   const meta = decodeJwtMeta(jwt);
+  if (jwtRefreshFailTimer) {
+    clearTimeout(jwtRefreshFailTimer);
+    jwtRefreshFailTimer = null;
+  }
+  jwtRefreshLastAt = 0;
   saveSession({
     jwt,
     roleId: d.roleId ?? meta.roleId ?? null,
@@ -1241,6 +1314,17 @@ function onAuthSuccess(d, jwt) {
       }
       const status = await fetchAccountData();
       sendJson(res, 200, { ok: !status.error, auth: status });
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/auth/auto-refresh') {
+      const started = await triggerJwtRefresh('manual');
+      sendJson(res, started ? 200 : 429, {
+        ok: started,
+        message: started
+          ? 'Refresh JWT otomatis dimulai dari sesi browser/login tersimpan.'
+          : 'Refresh JWT otomatis sedang berjalan atau belum bisa dimulai.',
+      });
       return;
     }
 
