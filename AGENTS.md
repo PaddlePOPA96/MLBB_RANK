@@ -20,3 +20,4 @@
   - Dashboard (`public/dashboard.html`) is full-width (no `max-width` centered column on `main`) with large icons (`116px` rank box, `60px` avatars).
   - 10 local rank icons live in `public/icons/*.png`; 5 overlay themes live in `public/overlay.html` (`?preview=1` uses `postMessage` instead of SSE to avoid Chrome's 6-connection limit).
   - `data/snapshot.json` contains 12 fixed Battle Spells and 180 cleaned equipment items (no `(removed)` / empty icons).
+- **Riwayat logic & keputusan penting:** lihat `HISTORY.md` (sync W/L, auto-refresh JWT, alur Stream Deck, catatan rilis v1.1.0).
